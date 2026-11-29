@@ -48,14 +48,14 @@ The original developer is github.com/GrafSchwarz i couldnt wait on the next rele
 
 - This system is developed for Foundry Virtual Tabletop and complies with the Limited License Agreement for Package development as provided by Foundry Gaming LLC.
 
-### Preview
-<img width="1273" height="755" alt="grafik" src="https://github.com/user-attachments/assets/43f2f5f1-6b0e-4aa1-835b-4725e225c3d4" />
+### Preview (Zip)
 
-<img width="1614" height="1293" alt="grafik" src="https://github.com/user-attachments/assets/f00bdbdd-2275-49e9-90c6-ef229b445660" />
+<img width="1600" height="645" alt="WhatsApp Image 2026-11-29 at 11117 33 54" src="https://github.com/user-attachments/assets/88e89946-a99b-4b61-810b-d398140fddcc" />
+<img width="1284" height="792" alt="WhatsApp Image 2026-11-29 at 17 3110 17" src="https://github.com/user-attachments/assets/fcd490d4-78d4-4f5b-b74a-edc6c1fc348c" />
+<img width="1567" height="894" alt="WhatsApp Image 2026-11-29 at 17 310 17" src="https://github.com/user-attachments/assets/26ed389d-2518-4458-934b-40a0ce616980" />
+<img width="1562" height="250" alt="WhatsApp Image 2026-11-29 at 17 30 17" src="https://github.com/user-attachments/assets/90e3a735-691e-4aad-9a8e-029e3ea300cd" />
+<img width="1543" height="832" alt="WhatsApp Image 2026-11-29 1at 17 30 17" src="https://github.com/user-attachments/assets/082fada4-bb07-4224-8316-62e9376f5c52" />
 
-<img width="677" height="614" alt="grafik" src="https://github.com/user-attachments/assets/46e1994b-ddfd-48ed-bbd0-ca8027be38b3" />
-
-<img width="1292" height="866" alt="grafik" src="https://github.com/user-attachments/assets/df419b68-fba5-4684-964e-e462f587db57" />
 
 
 
