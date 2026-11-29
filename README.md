@@ -1,4 +1,4 @@
-# How to Be a Hero - FoundryVTT Game System  
+# How to Be a Hero - FoundryVTT Game System  (ladet die Zip runter da is das aktuellste drin)
 
 **"How to Be a Hero"** is an intuitive and flexible tabletop RPG system designed for both beginners and experienced players. It provides a streamlined yet adaptable framework, allowing for endless creativity and storytelling.  
 
