@@ -1,0 +1,19 @@
+<form class="htbah-move-item-form">
+  <p>{{localize "HTBAH.MoveItemPrompt" item=itemName}}</p>
+  <div class="form-group">
+    <label for="htbah-move-item-destination">{{localize "HTBAH.MoveItemDestination"}}</label>
+    <select id="htbah-move-item-destination" name="destinationId" required>
+      {{#each destinations}}
+      <option value="{{value}}">{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <footer class="form-footer flexrow">
+    <button type="button" data-action="move" class="default">
+      <span class="htbah-font-icon htbah-font-icon--chevron" aria-hidden="true"></span> {{localize "HTBAH.ContextMenuActionMove"}}
+    </button>
+    <button type="button" data-action="cancel">
+      <span class="htbah-font-icon htbah-font-icon--close" aria-hidden="true"></span> {{localize "HTBAH.Cancel"}}
+    </button>
+  </footer>
+</form>

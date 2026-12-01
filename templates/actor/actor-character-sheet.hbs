@@ -24,7 +24,15 @@
         <div class="header-stat-column">
           <div class="stat-header">{{ localize "HTBAH.Initiative" }}</div>
           <div class="stat-content">
-            <i class="fas fa-dice-d20" {{#if (or actor.isOwner user.isGM)}}data-action="rollInitiative" role="button"{{/if}} aria-label="{{ localize 'HTBAH.RollInitiative' }}"></i>
+            <button type="button" class="initiative-die-button"
+                    {{#if (or actor.isOwner user.isGM)}}data-action="rollInitiative"{{else}}disabled{{/if}}
+                    aria-label="{{ localize 'HTBAH.RollInitiative' }}"
+                    title="{{ localize 'HTBAH.RollInitiative' }}">
+              <span class="htbah-d20-icon htbah-d20-icon--initiative" aria-hidden="true">
+                <img class="htbah-d20-face--idle" src="systems/how-to-be-a-hero/ui/icons/dice/d20-face-20.png" alt="">
+                <img class="htbah-d20-face--hover" src="systems/how-to-be-a-hero/ui/icons/dice/d20-face-1.png" alt="">
+              </span>
+            </button>
           </div>
         </div>
 
@@ -32,8 +40,8 @@
           <div class="stat-header">{{ localize "HTBAH.Skill" }}</div>
           <div class="stat-content">
             {{#if headerItems.ability}}
-              <div class="header-item {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.ability.id}}" {{#if (or actor.isOwner user.isGM)}}data-action="rollHeaderAbility"{{/if}}>
-                <img src="{{headerItems.ability.img}}" alt="{{headerItems.ability.name}}" title="{{headerItems.ability.name}}">
+              <div class="header-item header-item--text {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.ability.id}}" style="--header-name-size: {{headerItems.ability.fontSize}}px" {{#if (or actor.isOwner user.isGM)}}data-action="rollHeaderAbility"{{/if}}>
+                <span class="header-slot-name" title="{{headerItems.ability.name}}">{{headerItems.ability.name}}</span>
                 {{#if editable}}
                 <a class="item-remove" data-action="removeSkill" data-tooltip="{{ localize "HTBAH.Remove" }}">
                   <i class="fas fa-times"></i>
@@ -51,7 +59,12 @@
           <div class="stat-content">
             {{#if headerItems.weapon}}
               <div class="header-item {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.weapon.id}}" {{#if (or actor.isOwner user.isGM)}}data-action="rollHeaderWeapon"{{/if}}>
+                {{#if headerItems.weapon.fontGlyph}}
+                <span class="htbah-font-icon header-item-font-icon htbah-font-icon--{{headerItems.weapon.fontGlyph}}" role="img" aria-label="{{headerItems.weapon.name}}" title="{{headerItems.weapon.name}}"></span>
+                {{else}}
                 <img src="{{headerItems.weapon.img}}" alt="{{headerItems.weapon.name}}" title="{{headerItems.weapon.name}}">
+                {{/if}}
+                <span class="header-slot-name" style="--header-name-size: {{headerItems.weapon.fontSize}}px" title="{{headerItems.weapon.name}}">{{headerItems.weapon.name}}</span>
                 {{#if editable}}
                 <a class="item-remove" data-action="removeWeapon" data-tooltip="{{ localize "HTBAH.Remove" }}">
                   <i class="fas fa-times"></i>
@@ -68,8 +81,18 @@
           <div class="stat-header">{{ localize "HTBAH.Parry" }}</div>
           <div class="stat-content">
             {{#if headerItems.parry}}
-              <div class="header-item {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.parry.id}}" {{#if (or actor.isOwner user.isGM)}}data-action="rollHeaderParry"{{/if}}>
-                <img src="{{headerItems.parry.img}}" alt="{{headerItems.parry.name}}" title="{{headerItems.parry.name}}">
+              <div class="header-item {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.parry.id}}" style="--header-name-size: {{headerItems.parry.fontSize}}px" {{#if (or actor.isOwner user.isGM)}}{{#if headerItems.parry.isSkillSet}}data-action="rollHeaderParrySkillSet" data-skillset="{{headerItems.parry.skillSetId}}"{{else}}data-action="rollHeaderParry"{{/if}}{{/if}}>
+                {{#if headerItems.parry.isSkillSet}}
+                  <span class="header-slot-name" title="{{headerItems.parry.name}}">{{headerItems.parry.name}}</span>
+                  <span class="header-slot-value" title="Handeln-Modifikator">{{numberFormat headerItems.parry.value signDisplay="always"}}</span>
+                {{else}}
+                  {{#if headerItems.parry.fontGlyph}}
+                  <span class="htbah-font-icon header-item-font-icon htbah-font-icon--{{headerItems.parry.fontGlyph}}" role="img" aria-label="{{headerItems.parry.name}}" title="{{headerItems.parry.name}}"></span>
+                  {{else}}
+                  <img src="{{headerItems.parry.img}}" alt="{{headerItems.parry.name}}" title="{{headerItems.parry.name}}">
+                  {{/if}}
+                  <span class="header-slot-name" title="{{headerItems.parry.name}}">{{headerItems.parry.name}}</span>
+                {{/if}}
                 {{#if editable}}
                 <a class="item-remove" data-action="removeParry" data-tooltip="{{ localize "HTBAH.Remove" }}">
                   <i class="fas fa-times"></i>
@@ -92,15 +115,24 @@
 
   {{!-- Quick skill-set rolls remain available while the sheet is in compact/combat mode. --}}
   <div class="compact-skillset-bar" aria-label="{{localize 'HTBAH.SKILLSETS'}}">
-    <button type="button" class="compact-skillset-button" data-action="rollSkillSet" data-skillset="action">
-      {{localize "HTBAH.SKILLSETACTION"}}
-    </button>
-    <button type="button" class="compact-skillset-button" data-action="rollSkillSet" data-skillset="knowledge">
-      {{localize "HTBAH.SKILLSETKNOWLEDGE"}}
-    </button>
-    <button type="button" class="compact-skillset-button" data-action="rollSkillSet" data-skillset="social">
-      {{localize "HTBAH.SKILLSETSOCIAL"}}
-    </button>
+    <div class="compact-skillset-control">
+      <button type="button" class="compact-skillset-button" data-action="rollSkillSet" data-skillset="action">
+        <span class="compact-skillset-label">{{localize "HTBAH.SKILLSETACTION"}}</span>
+      </button>
+      <span class="compact-skillset-value" aria-label="{{skillSets.action.mod}}">{{skillSets.action.mod}}</span>
+    </div>
+    <div class="compact-skillset-control">
+      <button type="button" class="compact-skillset-button" data-action="rollSkillSet" data-skillset="knowledge">
+        <span class="compact-skillset-label">{{localize "HTBAH.SKILLSETKNOWLEDGE"}}</span>
+      </button>
+      <span class="compact-skillset-value" aria-label="{{skillSets.knowledge.mod}}">{{skillSets.knowledge.mod}}</span>
+    </div>
+    <div class="compact-skillset-control">
+      <button type="button" class="compact-skillset-button" data-action="rollSkillSet" data-skillset="social">
+        <span class="compact-skillset-label">{{localize "HTBAH.SKILLSETSOCIAL"}}</span>
+      </button>
+      <span class="compact-skillset-value" aria-label="{{skillSets.social.mod}}">{{skillSets.social.mod}}</span>
+    </div>
   </div>
 
   {{!-- Navigation Tabs --}}
@@ -109,6 +141,7 @@
     <a class="item control {{#if (eq ../activeTab tab)}}active{{/if}}" data-group="primary" data-tab="{{tab}}" data-tooltip="{{localize label}}">
       {{#if icon}}<i class="{{icon}}"></i>{{/if}}
       {{#if svg}}<htbah-icon src="systems/how-to-be-a-hero/ui/icons/svg/{{svg}}.svg"></htbah-icon>{{/if}}
+      {{#if fontGlyph}}<span class="htbah-font-icon htbah-font-icon--{{fontGlyph}}" aria-hidden="true"></span>{{/if}}
     </a>
     {{/each}}
   </nav>
@@ -301,7 +334,11 @@
 
               {{!-- Icon --}}
               <figure>
+                {{#if fontGlyph}}
+                <span class="htbah-font-icon item-font-icon htbah-font-icon--{{fontGlyph}}" role="img" aria-label="{{title}}" title="{{title}}"></span>
+                {{else}}
                 <img class="gold-icon" alt="{{ title }}" src="{{ img }}">
+                {{/if}}
                 {{#if @root.editable}}
                 <a class="deletion-control" data-action="removeFavorite" 
                    data-tooltip="{{ localize "HTBAH.FavoriteRemove" }}"

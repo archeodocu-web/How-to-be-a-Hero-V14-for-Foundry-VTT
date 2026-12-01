@@ -4,8 +4,12 @@
     <button type="button" class="htbah-item-icon-trigger" data-action="openItemIconGallery"
             title="{{localize 'HTBAH.ItemIconChoose'}}" aria-label="{{localize 'HTBAH.ItemIconChoose'}}"
             {{#unless editable}}disabled{{/unless}}>
+      <span class="htbah-font-icon htbah-item-sheet-preview htbah-font-icon--{{#if selectedIconGlyph}}{{selectedIconGlyph}}{{else}}bag{{/if}}"
+            data-item-icon-font-preview role="img" aria-label="{{document.name}}"
+            {{#unless selectedIconGlyph}}hidden{{/unless}}></span>
       <img class="profile-img" data-item-icon-preview
-           src="{{#if system.icon}}{{system.icon}}{{else}}{{document.img}}{{/if}}" alt="{{document.name}}" />
+           src="{{#if system.icon}}{{system.icon}}{{else}}{{document.img}}{{/if}}" alt="{{document.name}}"
+           {{#if selectedIconGlyph}}hidden{{/if}} />
     </button>
     <div class="header-fields">
       <h1 class="charname"><input name="name" type="text" value="{{document.name}}" placeholder="Name" /></h1>

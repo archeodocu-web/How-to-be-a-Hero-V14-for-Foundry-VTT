@@ -1,10 +1,19 @@
 {{!-- templates/actor/tabs/character-details.hbs --}}
 {{#*inline "item-list"}}
     <li class="item flexrow" data-item-id="{{_id}}">
-        <a class="item-name {{ ctx.rollableClass }} item-roll flex1" 
-           data-action="itemAction" data-sub-action="roll" data-item-id="{{_id}}" draggable="true">
+        {{#if @root.owner}}
+        <button type="button" class="ability-roll-button" data-action="itemAction" data-sub-action="roll"
+                data-item-id="{{_id}}" title="{{localize 'HTBAH.RollAbility'}}"
+                aria-label="{{localize 'HTBAH.RollAbility'}}: {{name}}">
+            <span class="htbah-d20-icon" aria-hidden="true">
+              <img class="htbah-d20-face--idle" src="systems/how-to-be-a-hero/ui/icons/dice/d20-face-20.png" alt="">
+              <img class="htbah-d20-face--hover" src="systems/how-to-be-a-hero/ui/icons/dice/d20-face-1.png" alt="">
+            </span>
+        </button>
+        {{/if}}
+        <span class="item-name flex1" draggable="true">
             <h3>{{name}}</h3>
-        </a>
+        </span>
         <div class="item-ability-value flex1">
             <div class="ability-value-input-group">
                 <input
@@ -34,9 +43,14 @@
         <filigree-box class="skillSets header" filigree-type="typeSkillSetsHeader">
             <div class="header-content flexrow">
                 <h3 class="flex1">
-                    <a class="label {{ @root.rollableClass }} skillSet-check" 
-                       data-action="rollSkillSet" data-skillset="{{ skillSet.key }}">
-                        {{skillSet.label}}    
+                    <a class="label {{ @root.rollableClass }} skillSet-check"
+                       draggable="true" data-drag-skillset="{{ skillSet.key }}"
+                       data-action="rollSkillSet" data-skillset="{{ skillSet.key }}"
+                       aria-label="{{skillSet.label}} verschieben oder würfeln">
+                        {{#if (eq skillSet.key "action")}}<span class="htbah-font-icon htbah-font-icon--hand skillset-heading-icon" aria-hidden="true"></span>{{/if}}
+                        {{#if (eq skillSet.key "knowledge")}}<span class="htbah-font-icon htbah-font-icon--book-open skillset-heading-icon" aria-hidden="true"></span>{{/if}}
+                        {{#if (eq skillSet.key "social")}}<span class="htbah-font-icon htbah-font-icon--group skillset-heading-icon" aria-hidden="true"></span>{{/if}}
+                        {{skillSet.label}}
                     </a>
                 </h3>
                 <div class="total-column flex1">
@@ -62,7 +76,7 @@
                         {{skillSet.eureka.max}}
                     </div>
                     <div class="eureka-icon flex1">
-                        <htbah-icon src="systems/how-to-be-a-hero/ui/icons/svg/brainstorm.svg" title="{{localize "HTBAH.Eureka"}}"></htbah-icon>
+                        <span class="htbah-font-icon htbah-font-icon--brain" title="{{localize "HTBAH.Eureka"}}" aria-hidden="true"></span>
                     </div>
                     {{/if}}
                     {{/if}}

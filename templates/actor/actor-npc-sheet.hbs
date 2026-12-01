@@ -35,7 +35,15 @@
         <div class="header-stat-column">
           <div class="stat-header">{{ localize "HTBAH.Initiative" }}</div>
           <div class="stat-content">
-            <i class="fas fa-dice-d20" {{#if (or actor.isOwner user.isGM)}}data-action="rollInitiative" role="button"{{/if}} aria-label="{{ localize 'HTBAH.RollInitiative' }}"></i>
+            <button type="button" class="initiative-die-button"
+                    {{#if (or actor.isOwner user.isGM)}}data-action="rollInitiative"{{else}}disabled{{/if}}
+                    aria-label="{{ localize 'HTBAH.RollInitiative' }}"
+                    title="{{ localize 'HTBAH.RollInitiative' }}">
+              <span class="htbah-d20-icon htbah-d20-icon--initiative" aria-hidden="true">
+                <img class="htbah-d20-face--idle" src="systems/how-to-be-a-hero/ui/icons/dice/d20-face-20.png" alt="">
+                <img class="htbah-d20-face--hover" src="systems/how-to-be-a-hero/ui/icons/dice/d20-face-1.png" alt="">
+              </span>
+            </button>
           </div>
         </div>
 
@@ -43,8 +51,11 @@
           <div class="stat-header">{{ localize "HTBAH.Skill" }}</div>
           <div class="stat-content">
             {{#if headerItems.ability}}
-              <div class="header-item {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.ability._id}}" {{#if (or actor.isOwner user.isGM)}}data-action="rollSkill"{{/if}}>
-                <img src="{{headerItems.ability.img}}" alt="{{headerItems.ability.name}}" title="{{headerItems.ability.name}}">
+              <div class="header-item {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.ability.id}}" {{#if (or actor.isOwner user.isGM)}}data-action="rollHeaderAbility"{{/if}}>
+                <span class="htbah-d20-icon htbah-d20-icon--header" role="img" aria-label="{{headerItems.ability.name}}" title="{{headerItems.ability.name}}">
+                  <img class="htbah-d20-face--idle" src="systems/how-to-be-a-hero/ui/icons/dice/d20-face-20.png" alt="">
+                  <img class="htbah-d20-face--hover" src="systems/how-to-be-a-hero/ui/icons/dice/d20-face-1.png" alt="">
+                </span>
                 {{#if editable}}
                 <a class="item-remove" data-action="removeSkill" data-tooltip="{{ localize "HTBAH.Remove" }}">
                   <i class="fas fa-times"></i>
@@ -62,8 +73,12 @@
           <div class="stat-header">{{ localize "HTBAH.Weapon" }}</div>
           <div class="stat-content">
             {{#if headerItems.weapon}}
-              <div class="header-item {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.weapon._id}}" {{#if (or actor.isOwner user.isGM)}}data-action="rollWeapon"{{/if}}>
+              <div class="header-item {{#if (or actor.isOwner user.isGM)}}rollable{{/if}}" data-item-id="{{headerItems.weapon.id}}" {{#if (or actor.isOwner user.isGM)}}data-action="rollHeaderWeapon"{{/if}}>
+                {{#if headerItems.weapon.fontGlyph}}
+                <span class="htbah-font-icon header-item-font-icon htbah-font-icon--{{headerItems.weapon.fontGlyph}}" role="img" aria-label="{{headerItems.weapon.name}}" title="{{headerItems.weapon.name}}"></span>
+                {{else}}
                 <img src="{{headerItems.weapon.img}}" alt="{{headerItems.weapon.name}}" title="{{headerItems.weapon.name}}">
+                {{/if}}
                 {{#if editable}}
                 <a class="item-remove" data-action="removeWeapon" data-tooltip="{{ localize "HTBAH.Remove" }}">
                   <i class="fas fa-times"></i>

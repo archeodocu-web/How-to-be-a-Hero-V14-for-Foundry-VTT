@@ -1,5 +1,5 @@
 {{!-- templates/actor/tabs/character-effects.hbs --}}
-<htbah-effects>
+<htbah-effects data-document-uuid="{{actor.uuid}}">
     <item-list-controls for="effects" label="{{ localize "HTBAH.EffectsSearch" }}" sort="a"
                         collection="effects" hidden></item-list-controls>
 
@@ -52,11 +52,11 @@
                         {{#if @root.editable}}
                         <a class="effect-control item-control" data-action="effectAction" data-sub-action="edit"
                            aria-label="{{ localize "HTBAH.EffectEdit" }}">
-                            <i class="fas fa-pen-to-square"></i>
+                            <span class="htbah-font-icon htbah-font-icon--edit" aria-hidden="true"></span>
                         </a>
                         <a class="effect-control item-control" data-action="effectAction" data-sub-action="delete"
                            aria-label="{{ localize "HTBAH.EffectDelete" }}">
-                            <i class="fas fa-trash"></i>
+                            <span class="htbah-font-icon htbah-font-icon--trash" aria-hidden="true"></span>
                         </a>
                         {{else if toggleable}}
                         <a class="effect-control item-control {{#unless disabled}}active{{/unless}}"
@@ -67,6 +67,13 @@
                             {{else}}
                             <i class="fas fa-toggle-on"></i>
                             {{/if}}
+                        </a>
+                        {{/if}}
+                        {{#if @root.owner}}
+                        <a class="effect-control item-control effect-end-control" data-action="effectAction" data-sub-action="end"
+                           title="{{ localize "HTBAH.EffectEnd" }}"
+                           aria-label="{{ localize "HTBAH.EffectEnd" }}">
+                            <span class="htbah-font-icon htbah-font-icon--close" aria-hidden="true"></span>
                         </a>
                         {{/if}}
 
