@@ -1,7 +1,7 @@
 import { HowToBeAHeroActor } from '../documents/actor.mjs';
 import { HowToBeAHeroDragDropHandler } from '../helpers/drag-drop-handler.mjs';
 import { initializeCustomElements } from '../components/_module.mjs';
-import { ITEM_ICON_CATALOG } from '../helpers/item-icons.mjs';
+import { ITEM_ICON_CATALOG, getItemFontGlyph } from '../helpers/item-icons.mjs';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -104,7 +104,7 @@ class NameInputDialog extends foundry.applications.api.HandlebarsApplicationMixi
     return {
       defaultName: this.defaultName,
       showItemPicker: this.itemPicker,
-      iconCatalog: ITEM_ICON_CATALOG,
+      iconCatalog: ITEM_ICON_CATALOG.map(icon => ({ ...icon, fontGlyph: getItemFontGlyph(icon.path, icon.type) })),
       categories: [
         { type: "weapon", label: game.i18n.localize("HTBAH.CreateCategoryWeapon") },
         { type: "consumable", label: game.i18n.localize("HTBAH.CreateCategoryConsumable") },
@@ -216,6 +216,7 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       rollHeaderAbility: this.prototype._onRollHeaderAbility,
       rollHeaderWeapon: this.prototype._onRollHeaderWeapon,
       rollHeaderParry: this.prototype._onRollHeaderParry,
+      rollHeaderParrySkillSet: this.prototype._onRollHeaderParrySkillSet,
       toggleEditHP: this.prototype._onToggleEditHP,
       toggleEditMana: this.prototype._onToggleEditMana,
       toggleCompactMode: this.prototype._onToggleCompactMode
@@ -233,11 +234,11 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
   static MODES = { PLAY: 1, EDIT: 2 };
   
   static TABS = [
-    { tab: "details", label: "HTBAH.Details", icon: "fas fa-cog" },
-    { tab: "inventory", label: "HTBAH.Inventory", svg: "hand-bag" },
-    { tab: "effects", label: "HTBAH.Effects", icon: "fas fa-bolt" },
-    { tab: "magic", label: "HTBAH.Magic.Title", icon: "fas fa-wand-magic-sparkles" },
-    { tab: "biography", label: "HTBAH.Biography", icon: "fas fa-feather" }
+    { tab: "details", label: "HTBAH.Details", fontGlyph: "person" },
+    { tab: "inventory", label: "HTBAH.Inventory", fontGlyph: "backpack" },
+    { tab: "effects", label: "HTBAH.Effects", fontGlyph: "bolt" },
+    { tab: "magic", label: "HTBAH.Magic.Title", fontGlyph: "wand" },
+    { tab: "biography", label: "HTBAH.Biography", fontGlyph: "feather" }
   ];
 
   get title() {
@@ -540,9 +541,23 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       .how-to-be-a-hero .fas.fa-feather::before {
         content: "✒" !important;
       }
-      .how-to-be-a-hero .fas.fa-dice-d20::before {
-        content: "🎲" !important;
+      .how-to-be-a-hero .fas.fa-dice-d20 {
+        display: inline-block !important;
+        width: 1.15em !important;
+        height: 1.15em !important;
+        color: var(--htbah-color-gold, #c5a873) !important;
       }
+      .how-to-be-a-hero .fas.fa-dice-d20::before {
+        content: "" !important;
+        display: block !important;
+        width: 100%;
+        height: 100%;
+        background-color: currentColor;
+        background: url("systems/how-to-be-a-hero/ui/icons/dice/d20-face-20.png") center / contain no-repeat;
+        -webkit-mask: none;
+        mask: none;
+      }
+      .how-to-be-a-hero .fas.fa-dice-d20.htbah-dice-critical-failure { color: #c65a5a !important; }
       .how-to-be-a-hero htbah-icon:not(:empty) {
         display: inline-block;
         width: 1em;
@@ -743,10 +758,19 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
    */
   async _prepareHeaderItems() {
     const headerItems = { ability: null, weapon: null, parry: null };
+    const nameFontSize = (name) => {
+      const length = [...String(name ?? "").trim()].length;
+      if (length <= 12) return 12;
+      if (length <= 16) return 10.5;
+      if (length <= 22) return 9.5;
+      if (length <= 30) return 8.5;
+      return 8;
+    };
 
     const abilityId = this.document.getFlag("how-to-be-a-hero", "headerAbility");
     const weaponId = this.document.getFlag("how-to-be-a-hero", "headerWeapon");
     const parryId = this.document.getFlag("how-to-be-a-hero", "headerParry");
+    const parrySkillSetId = this.document.getFlag("how-to-be-a-hero", "headerParrySkillSet");
 
     if (abilityId) {
       const item = this.document.items.get(abilityId);
@@ -754,7 +778,9 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
         headerItems.ability = {
           id: item.id,
           name: item.name,
-          img: item.img,
+          fontSize: nameFontSize(item.name),
+          img: item.system?.icon || item.img,
+          fontGlyph: getItemFontGlyph(item.system?.icon || item.img, item.type),
           type: item.type
         };
       }
@@ -762,23 +788,43 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
 
     if (weaponId) {
       const item = this.document.items.get(weaponId);
-      if (item && !item.system?.containerId) {
+      // A weapon remains selectable when it is stored inside a Koffer.
+      if (item && item.type === "weapon") {
         headerItems.weapon = {
           id: item.id,
           name: item.name,
-          img: item.img,
+          fontSize: nameFontSize(item.name),
+          img: item.system?.icon || item.img,
+          fontGlyph: getItemFontGlyph(item.system?.icon || item.img, item.type),
           type: item.type
         };
       }
     }
 
-    if (parryId) {
+    if (parrySkillSetId) {
+      const skillSet = this.document.skillSetData?.[parrySkillSetId];
+      if (skillSet) {
+        headerItems.parry = {
+          isSkillSet: true,
+          skillSetId: parrySkillSetId,
+          name: skillSet.label,
+          value: skillSet.mod,
+          fontSize: nameFontSize(skillSet.label),
+          type: "skillSet"
+        };
+      }
+    }
+
+    // Keep the original ability-item parry slot compatible with existing worlds.
+    if (!headerItems.parry && parryId) {
       const item = this.document.items.get(parryId);
       if (item) {
         headerItems.parry = {
           id: item.id,
           name: item.name,
-          img: item.img,
+          fontSize: nameFontSize(item.name),
+          img: item.system?.icon || item.img,
+          fontGlyph: getItemFontGlyph(item.system?.icon || item.img, item.type),
           type: item.type
         };
       }
@@ -824,6 +870,9 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
     // normal Foundry Item document APIs.
     for (const item of allItems) {
       item.img ||= Item.DEFAULT_ICON;
+      // A catalog icon is rendered with the bundled WOFF2 font in the sheet.
+      // The persisted SVG path remains untouched for backward compatibility.
+      item.fontGlyph = getItemFontGlyph(item.system?.icon || item.img, item.type);
       item.ctx = this._prepareItemContext(item);
     }
 
@@ -927,7 +976,8 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       else data = await this._getFavoriteData(type, id);
       if (!data) return null;
 
-      const { img, title, subtitle, value, uses, quantity, modifier, passive, save, range, reference, toggle, suppressed, level } = data;
+      let { img, title, subtitle, value, uses, quantity, modifier, passive, save, range, reference, toggle, suppressed, level } = data;
+      const fontGlyph = getItemFontGlyph(favorite.system?.icon || img, favorite.type);
 
       const css = [];
       if (uses) css.push("uses");
@@ -956,7 +1006,7 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       const finalRollableClass = rollableClass.filterJoin(" ");
       
       return {
-        id, img, type, title, value, uses, sort, save, modifier, passive, range, reference, suppressed, level,
+        id, img, fontGlyph, type, title, value, uses, sort, save, modifier, passive, range, reference, suppressed, level,
         itemId: type === "item" ? favorite.id : null,
         effectId: type === "effect" ? favorite.id : null,
         parentId: (type === "effect") && (favorite.parent !== favorite.target) ? favorite.parent.id : null,
@@ -994,7 +1044,8 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
         const item = await fromUuid(id);
         if (!item) return null;
         return {
-          img: item.img,
+          img: item.system?.icon || item.img,
+          fontGlyph: getItemFontGlyph(item.system?.icon || item.img, item.type),
           title: item.name,
           subtitle: this._getItemSubtitle(item),
           value: item.system.value,
@@ -1111,7 +1162,7 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
    * Initialize drag and drop
    */
   _initializeDragDrop() {
-    this.element.querySelectorAll('li.item').forEach(li => {
+    this.element.querySelectorAll('li.item[data-item-id], .container-inventory-panel li.item[data-item-id]').forEach(li => {
       if (!li.classList.contains('inventory-header')) {
         li.setAttribute('draggable', true);
         li.addEventListener('dragstart', this.dragDropHandler.onDragStart.bind(this.dragDropHandler), false);
@@ -1119,10 +1170,23 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       }
     });
 
+    // Category headings are explicit drag sources. Capture-phase listeners make
+    // the custom category payload run before Foundry's generic Item drag hooks.
+    this.element.querySelectorAll('.skillSet-check[data-skillset], .compact-skillset-button[data-skillset]').forEach(source => {
+      source.setAttribute('draggable', 'true');
+      if (!source.dataset.htbahDragBound) {
+        source.addEventListener('dragstart', this.dragDropHandler.onDragStart.bind(this.dragDropHandler), true);
+        source.addEventListener('dragend', this.dragDropHandler.onDragEnd.bind(this.dragDropHandler), true);
+        source.dataset.htbahDragBound = 'true';
+      }
+    });
+
     this.element.querySelectorAll('.favorites, .header-stat-column[data-slot], .skillSet-category, .items-section').forEach(zone => {
-      zone.addEventListener('dragover', this.dragDropHandler.onDragOver.bind(this.dragDropHandler));
-      zone.addEventListener('dragleave', this.dragDropHandler.onDragLeave.bind(this.dragDropHandler));
-      zone.addEventListener('drop', this.dragDropHandler.onDrop.bind(this.dragDropHandler));
+      if (zone.dataset.htbahDropBound) return;
+      zone.addEventListener('dragover', this.dragDropHandler.onDragOver.bind(this.dragDropHandler), true);
+      zone.addEventListener('dragleave', this.dragDropHandler.onDragLeave.bind(this.dragDropHandler), true);
+      zone.addEventListener('drop', this.dragDropHandler.onDrop.bind(this.dragDropHandler), true);
+      zone.dataset.htbahDropBound = 'true';
     });
 
     // Add the entire sheet as a drop zone for item exchanges with other characters
@@ -1338,7 +1402,9 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       case "roll":
       case "rollItem":
         if (!this.document.isOwner && !game.user.isGM) return;
-        if (item) item.roll();
+        // The small die button in each ability row routes through the same
+        // item roll workflow as the other roll controls (bonus dialog + D100).
+        if (item) return item.roll();
         break;
       case "equip":
         if (item && !item.system?.containerId && ['weapon', 'armor'].includes(item.type)) {
@@ -1365,9 +1431,12 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
    * Handle effect actions
    */
   _onEffectAction(event, target) {
-    const effectId = target.closest("[data-effect-id]")?.dataset.effectId;
+    const effectData = target.closest("[data-effect-id]")?.dataset ?? {};
+    const effectId = effectData.effectId;
     const action = target.dataset.subAction || target.dataset.action;
-    const effect = this.document.effects.get(effectId);
+    const effect = effectData.parentId
+      ? this.document.items.get(effectData.parentId)?.effects?.get(effectId)
+      : this.document.effects.get(effectId);
 
     if (!effect) return;
 
@@ -1377,6 +1446,9 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
         break;
       case "delete":
         effect.deleteDialog();
+        break;
+      case "end":
+        effect.delete();
         break;
       case "toggle":
         effect.update({ disabled: !effect.disabled });
@@ -1445,6 +1517,9 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       flagKey = "headerParry";
     }
     
+    if (action === "removeParry") {
+      await this.document.unsetFlag("how-to-be-a-hero", "headerParrySkillSet");
+    }
     return this.document.unsetFlag("how-to-be-a-hero", flagKey);
   }
 
@@ -1487,8 +1562,27 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
     if (slot === "ability") flagKey = "headerAbility";
     else if (slot === "weapon") flagKey = "headerWeapon";
     else if (slot === "parry") flagKey = "headerParry";
-    
+
+    if (slot === "parry") {
+      await this.document.unsetFlag("how-to-be-a-hero", "headerParrySkillSet");
+    }
     return this.document.setFlag("how-to-be-a-hero", flagKey, itemId);
+  }
+
+  /**
+   * Set a category value (Handeln/Wissen/Soziales) in the Parade header slot.
+   * Only the three real skill-set keys are accepted; no game data is rewritten.
+   */
+  async _setHeaderSkillSet(slot, skillSetId) {
+    if (slot !== "parry") return false;
+    const allowed = new Set(["action", "knowledge", "social"]);
+    if (!allowed.has(String(skillSetId))) return false;
+    if (!this.document.skillSetData?.[skillSetId]) {
+      ui.notifications.warn("Diese Kategorie ist für den Charakter nicht verfügbar.");
+      return false;
+    }
+    await this.document.unsetFlag("how-to-be-a-hero", "headerParry");
+    return this.document.setFlag("how-to-be-a-hero", "headerParrySkillSet", skillSetId);
   }
 
   /**
@@ -1734,6 +1828,13 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
     const item = this.document.items.get(this.document.getFlag("how-to-be-a-hero", "headerParry"));
     if (!item) return;
     return item.roll({ isParry: true });
+  }
+
+  async _onRollHeaderParrySkillSet(event, target) {
+    if (!this.document.isOwner && !game.user.isGM) return;
+    const skillSetId = this.document.getFlag("how-to-be-a-hero", "headerParrySkillSet");
+    if (!skillSetId) return;
+    return this.document.rollSkillSet(skillSetId, { isParry: true });
   }
 
   /**

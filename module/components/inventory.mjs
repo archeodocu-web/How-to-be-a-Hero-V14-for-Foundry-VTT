@@ -2,6 +2,7 @@ import {parseInputDelta} from "../helpers/utils.mjs";
 //import CurrencyManager from "../currency-manager.mjs";
 import ContextMenuHTBAH from "../helpers/context-menu.mjs";
 import { ActorSelectorDialog } from "../helpers/actor-selector-dialog.mjs";
+import { HowToBeAHeroMoveItemDialog } from "../apps/move-item-dialog.mjs";
 
 /**
  * Custom element that handles displaying actor & container inventories.
@@ -290,6 +291,12 @@ export default class InventoryElement extends HTMLElement {
           return canEditItem && transferableTypes.includes(item.type);
         },
         callback: li => this._onAction(li, "giveItem")
+      },
+      {
+        label: game.i18n.localize("HTBAH.CONTEXTMENUACTIONMOVE"),
+        icon: "<i class='fas fa-arrows-up-down-left-right fa-fw'></i>",
+        visible: () => canEditItem && this._getMoveDestinations(item).length > 0,
+        callback: li => this._onAction(li, "move")
       }
     ];
 
@@ -318,6 +325,96 @@ export default class InventoryElement extends HTMLElement {
     }
 
     return options;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Build the valid same-character destinations for an inventory item.
+   * Items can be moved between the main inventory and root-level containers.
+   * Nested containers and container items themselves are intentionally excluded.
+   * @param {Item} item
+   * @returns {{value: string, label: string}[]}
+   * @protected
+   */
+  _getMoveDestinations(item) {
+    const actor = item?.actor ?? this.actor;
+    const movableTypes = ["item", "consumable", "weapon", "armor", "tool"];
+    if (!actor || actor.type === "group" || !movableTypes.includes(item?.type)) return [];
+
+    const currentContainerId = item.system?.containerId ?? "";
+    const destinations = [];
+
+    if (currentContainerId) {
+      destinations.push({
+        value: "",
+        label: game.i18n.localize("HTBAH.MainInventory")
+      });
+    }
+
+    const containers = [...actor.items].filter(container =>
+      container.type === "container" &&
+      !container.system?.containerId &&
+      container.id !== currentContainerId
+    );
+
+    for (const container of containers) {
+      destinations.push({ value: container.id, label: container.name });
+    }
+
+    return destinations;
+  }
+
+  /**
+   * Open the destination picker and move the existing embedded Item document.
+   * @param {Item} item
+   * @returns {Promise<ApplicationV2|undefined>}
+   * @protected
+   */
+  async _onMoveItem(item) {
+    const actor = item?.actor ?? this.actor;
+    if (!actor || (!game.user.isGM && !actor.isOwner)) {
+      ui.notifications.warn(game.i18n.localize("HTBAH.ItemEditPermissionDenied"));
+      return;
+    }
+
+    const destinations = this._getMoveDestinations(item);
+    if (!destinations.length) return;
+
+    return HowToBeAHeroMoveItemDialog.show({
+      itemName: item.name,
+      destinations,
+      onMove: async destinationId => {
+        const ownedItem = actor.items.get(item.id);
+        if (!ownedItem) {
+          ui.notifications.warn(game.i18n.localize("HTBAH.ContainerMissing"));
+          return false;
+        }
+
+        const destination = destinationId ? actor.items.get(destinationId) : null;
+        if (destinationId && (!destination || destination.type !== "container" || destination.system?.containerId)) {
+          ui.notifications.warn(game.i18n.localize("HTBAH.ContainerMissing"));
+          return false;
+        }
+
+        const currentContainerId = ownedItem.system?.containerId ?? "";
+        if (currentContainerId === destinationId) return true;
+
+        const updateData = { "system.containerId": destinationId };
+        // Items stored in a container are not carried or readied weapons/armor.
+        if (destinationId && ["weapon", "armor"].includes(ownedItem.type)) {
+          updateData["system.equipped"] = false;
+        }
+
+        await ownedItem.update(updateData);
+
+        // A weapon moved into a container must no longer occupy the quick-access slot.
+        if (destinationId && ownedItem.type === "weapon" && actor.getFlag("how-to-be-a-hero", "headerWeapon") === ownedItem.id) {
+          await actor.unsetFlag("how-to-be-a-hero", "headerWeapon");
+        }
+        return true;
+      }
+    });
   }
 
   /* -------------------------------------------- */
@@ -399,7 +496,7 @@ export default class InventoryElement extends HTMLElement {
     const itemId = target.closest("[data-item-id]")?.dataset.itemId;
     const item = await this.getItem(itemId);
     if ( !["create", "currency"].includes(action) && !item ) return;
-    const itemMutationActions = new Set(["edit", "delete", "duplicate", "giveItem", "equip", "favorite", "unfavorite"]);
+    const itemMutationActions = new Set(["edit", "delete", "duplicate", "giveItem", "move", "equip", "favorite", "unfavorite"]);
     if (item && itemMutationActions.has(action) && !this._canEditItem(item)) {
       ui.notifications.warn(game.i18n.localize("HTBAH.ItemEditPermissionDenied"));
       return;
@@ -435,6 +532,8 @@ export default class InventoryElement extends HTMLElement {
         return item.use({}, { event });
       case "giveItem":
         return this._onGiveItem(item);
+      case "move":
+        return this._onMoveItem(item);
     }
   }
 

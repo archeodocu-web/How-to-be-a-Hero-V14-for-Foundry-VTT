@@ -5,7 +5,10 @@ import ContextMenu from "../helpers/context-menu.mjs";
 
 export default class EffectsElement extends HTMLElement {
   connectedCallback() {
-    this.#app = ui.windows[this.closest(".app")?.dataset.appid];
+    // In AppV2, the custom element can connect before ui.windows is populated.
+    // The actor sheet injects `sheet` after render; the getter below resolves it
+    // lazily and the UUID attribute is a final fallback for synthetic actors.
+    this.#app = this.sheet ?? ui.windows[this.closest(".app")?.dataset.appid] ?? null;
 
     this.setupEventListeners();
     this.setupContextMenu();
@@ -14,7 +17,19 @@ export default class EffectsElement extends HTMLElement {
   setupEventListeners() {
     this.querySelectorAll("[data-action]").forEach(control => {
       control.addEventListener("click", event => {
-        this._onAction(event.currentTarget, event.currentTarget.dataset.action);
+        const target = event.currentTarget;
+        const declaredAction = target.dataset.action;
+        const action = declaredAction === "effectAction"
+          ? (target.dataset.subAction || declaredAction)
+          : declaredAction;
+
+        // The custom element owns effect/condition actions. Stop AppV2's
+        // outer action router from running a second handler for the same click.
+        if (declaredAction === "effectAction" || declaredAction === "toggleCondition") {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        this._onAction(target, action);
       });
     });
 
@@ -44,7 +59,14 @@ export default class EffectsElement extends HTMLElement {
   get _app() { return this.#app; }
 
   get document() {
-    return this._app?.document;
+    const sheetDocument = this.sheet?.document ?? this._app?.document ?? this.closest(".how-to-be-a-hero")?._sheet?.document;
+    if (sheetDocument) return sheetDocument;
+    const uuid = this.dataset.documentUuid;
+    if (uuid && typeof fromUuidSync === "function") {
+      try { return fromUuidSync(uuid) ?? null; }
+      catch (error) { console.warn("HowToBeAHero | Could not resolve effects owner:", error); }
+    }
+    return null;
   }
 
   static prepareCategories(effects) {
@@ -100,6 +122,12 @@ export default class EffectsElement extends HTMLElement {
         icon: effect.disabled ? "<i class='fas fa-check fa-fw'></i>" : "<i class='fas fa-times fa-fw'></i>",
         visible: () => effect.isOwner,
         callback: li => this._onAction(li[0], "toggle")
+      },
+      {
+        label: game.i18n.localize("HTBAH.EffectEnd"),
+        icon: "<span class='htbah-font-icon htbah-font-icon--close'></span>",
+        visible: () => effect.isOwner && !effect.disabled,
+        callback: li => this._onAction(li[0], "end")
       }
     ];
 
@@ -146,6 +174,8 @@ export default class EffectsElement extends HTMLElement {
         return this._onCreate(target);
       case "delete":
         return effect.deleteDialog();
+      case "end":
+        return effect.delete();
       case "duplicate":
         return effect.clone({name: game.i18n.format("DOCUMENT.CopyOf", {name: effect.name})}, {save: true});
       case "edit":
@@ -197,7 +227,9 @@ export default class EffectsElement extends HTMLElement {
   }
 
   getEffect({ effectId, parentId }={}) {
-    if (!parentId) return this.document.effects.get(effectId);
-    return this.document.items.get(parentId).effects.get(effectId);
+    const document = this.document;
+    if (!document || !effectId) return null;
+    if (!parentId) return document.effects?.get(effectId) ?? null;
+    return document.items?.get(parentId)?.effects?.get(effectId) ?? null;
   }
 }

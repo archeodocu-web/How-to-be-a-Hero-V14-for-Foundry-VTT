@@ -87,8 +87,11 @@ export class HowToBeAHeroDragDropHandler {
       // Inventory sections are dedicated drop zones. Stop their dragover from
       // bubbling to the whole sheet, whose generic handler would clear the
       // section's visual feedback immediately afterward.
-      if (event.currentTarget?.matches?.(".items-section")) event.stopPropagation();
-      event.dataTransfer.dropEffect = 'move';
+      if (event.currentTarget?.matches?.(".items-section, .header-stat-column[data-slot], .skillSet-category, .favorites")) event.stopPropagation();
+      // Category headings are non-document references and use a copy-style
+      // assignment. Their drag source advertises effectAllowed='copy'; asking
+      // for 'move' here cancels the browser drag operation before drop fires.
+      event.dataTransfer.dropEffect = currentDragSource?.skillSetId ? 'copy' : 'move';
 
       // Add visual feedback for drop zones
       const dropTarget = event.currentTarget;
@@ -126,36 +129,49 @@ export class HowToBeAHeroDragDropHandler {
      * @param {DragEvent} event - The drag event
      */
     onDragStart(event) {
-      console.log("Drag started with data:", {
-        itemId: event.currentTarget.dataset.itemId,
-        item: this.actor.items.get(event.currentTarget.dataset.itemId)
-      });
       requestAnimationFrame(() => game.tooltip.deactivate());
       game.tooltip.deactivate();
 
-      const li = event.currentTarget;
-      const item = this.actor.items.get(li.dataset.itemId);
+      const source = event.currentTarget;
+      const skillSetId = source?.dataset?.dragSkillset
+        || source?.dataset?.skillset
+        || source?.closest?.('[data-drag-skillset]')?.dataset?.dragSkillset
+        || source?.closest?.('.skillSet-check[data-skillset]')?.dataset?.skillset;
 
-      if (item) {
-        // Store the source actor ID globally for drag tracking
-        currentDragSource = {
-          actorId: this.actor.id,
-          itemId: item.id
-        };
-
-        // Add dragging class to all actor sheets to show dropzone indicators
-        document.querySelectorAll('.how-to-be-a-hero.sheet.actor').forEach(sheet => {
-          sheet.classList.add('dragging-item');
-        });
-
-        const dragData = {
-          type: "Item",
-          uuid: item.uuid,
-          data: item.toObject(),
-          sourceActorId: this.actor.id  // Add source actor ID to drag data
-        };
-        event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+      // Category headers use a dedicated payload, not a fabricated Item.
+      // Use the sheet document as the authoritative source (ActorSheetV2's
+      // actor alias is not guaranteed to be populated in every Foundry build).
+      if (skillSetId && ["action", "knowledge", "social"].includes(String(skillSetId))) {
+        const actor = this.sheet?.document ?? this.actor;
+        const sourceActorId = actor?.id ?? this.actor?.id ?? null;
+        currentDragSource = { actorId: sourceActorId, skillSetId };
+        document.querySelectorAll('.how-to-be-a-hero.sheet.actor').forEach(sheet => sheet.classList.add('dragging-item'));
+        const payload = { type: "HTBAHSkillSet", subtype: "category", skillSetId: String(skillSetId), sourceActorId };
+        if (event.dataTransfer) {
+          event.dataTransfer.effectAllowed = "copy";
+          // Set both common formats. The module-level drag state below is a
+          // fallback because some Foundry/TouchVTT wrappers rewrite data types.
+          event.dataTransfer.setData("application/json", JSON.stringify(payload));
+          event.dataTransfer.setData("text/plain", JSON.stringify(payload));
+        }
+        return;
       }
+
+      const item = this.actor?.items?.get(source.dataset.itemId);
+      if (!item) return;
+
+      currentDragSource = { actorId: this.actor.id, itemId: item.id };
+      document.querySelectorAll('.how-to-be-a-hero.sheet.actor').forEach(sheet => sheet.classList.add('dragging-item'));
+
+      const dragData = {
+        type: "Item",
+        uuid: item.uuid,
+        data: item.toObject(),
+        sourceActorId: this.actor.id
+      };
+      event.dataTransfer.effectAllowed = "copyMove";
+      event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+      event.dataTransfer.setData("application/json", JSON.stringify(dragData));
     }
     
     /**
@@ -220,21 +236,58 @@ export class HowToBeAHeroDragDropHandler {
       // Reset global drag tracking
       currentDragSource = null;
       
-      let data;
+      let data = null;
       try {
-        data = JSON.parse(event.dataTransfer.getData("text/plain"));
-        console.log("Drop data parsed:", data);
-      } catch(e) {
-        console.error("Failed to parse drag data:", e);
-        return false;
+        // Prefer the explicit JSON type before plain text because Foundry and
+        // installed drag/drop modules may populate text/plain independently.
+        const serialized = event.dataTransfer?.getData("application/json")
+          || event.dataTransfer?.getData("text/plain")
+          || "";
+        if (serialized) data = JSON.parse(serialized);
+      } catch (e) {
+        console.warn("HowToBeAHero | Drag payload could not be parsed; checking internal drag state.", e);
       }
-      
+
+      // Reliable fallback for our own category drag source. This avoids losing
+      // Handeln/Wissen/Soziales when a wrapper strips the custom MIME payload.
+      if ((!data || data.type !== "HTBAHSkillSet") && dragSource?.skillSetId) {
+        data = {
+          type: "HTBAHSkillSet",
+          subtype: "category",
+          skillSetId: dragSource.skillSetId,
+          sourceActorId: dragSource.actorId
+        };
+      }
+
       if (!data) {
-        console.log("No drag data received");
+        console.warn("HowToBeAHero | No usable drag data received.");
         return false;
       }
     
-      const actionConfig = this._getDragActionType(event.target);
+      const directZone = event.currentTarget?.matches?.(".header-stat-column[data-slot], .skillSet-category, .items-section, .favorites");
+      const actionTarget = directZone ? event.currentTarget : event.target;
+      const actionConfig = this._getDragActionType(actionTarget);
+
+      // A dragged category heading can be assigned to Parade. It is intentionally
+      // limited to the Parade slot because it represents a defence/skill-set roll.
+      if (data.type === "HTBAHSkillSet") {
+        // Resolve the header slot from the element currently receiving the drop.
+        const slotElement = event.currentTarget?.closest?.('.header-stat-column[data-slot]')
+          ?? event.target?.closest?.('.header-stat-column[data-slot]');
+        const slot = slotElement?.dataset?.slot ?? actionConfig.type;
+        if (slot !== "parry") {
+          ui.notifications.warn("Handeln, Wissen oder Soziales kann nur im Parade-Feld abgelegt werden.");
+          return false;
+        }
+        const targetActorId = this.sheet?.document?.id ?? this.actor?.id;
+        if (data.sourceActorId && targetActorId && data.sourceActorId !== targetActorId) {
+          ui.notifications.warn("Bitte eine Kategorie vom selben Charakterbogen verwenden.");
+          return false;
+        }
+        const allowed = ["action", "knowledge", "social"];
+        if (!allowed.includes(String(data.skillSetId))) return false;
+        return this.sheet._setHeaderSkillSet("parry", String(data.skillSetId));
+      }
 
       // A Koffer drop changes the item's container reference instead of creating
       // a copy. Handle it before cross-actor exchange and the default drop path.
@@ -273,30 +326,48 @@ export class HowToBeAHeroDragDropHandler {
             id: itemId
           });
     
-        case "headerSlot":
-          // Handle header slot drops
+        case "headerSlot": {
           if (data.type !== "Item") return false;
-          const droppedItem = await Item.implementation.fromDropData(data);
-          if (!droppedItem) return false;
-    
-          // Validate item type based on slot
-          if (actionConfig.type === "ability" && droppedItem.type !== "ability") {
-            ui.notifications.warn(game.i18n.localize("HTBAH.WarningOnlyAbilitiesAllowed"));
+          let droppedDocument;
+          try {
+            droppedDocument = await Item.implementation.fromDropData(data);
+          } catch (error) {
+            console.error("HowToBeAHero | Could not resolve header drop:", error);
+            ui.notifications.warn("Der Gegenstand konnte nicht gelesen werden.");
             return false;
           }
-          
-          if (actionConfig.type === "weapon" && droppedItem.type !== "weapon") {
-            ui.notifications.warn(game.i18n.localize("HTBAH.WarningOnlyWeaponsAllowed"));
+          if (!droppedDocument) return false;
+
+          const expectedType = actionConfig.type === "weapon" ? "weapon" : "ability";
+          if (droppedDocument.type !== expectedType) {
+            if (actionConfig.type === "weapon") ui.notifications.warn(game.i18n.localize("HTBAH.WarningOnlyWeaponsAllowed"));
+            else ui.notifications.warn(game.i18n.localize("HTBAH.WarningOnlyAbilitiesAllowed"));
             return false;
           }
 
-          if (actionConfig.type === "parry" && droppedItem.type !== "ability") {
-            ui.notifications.warn(game.i18n.localize("HTBAH.WarningOnlyAbilitiesAllowed"));
-            return false;
+          // Reuse an embedded item only when the payload really originated from
+          // this actor. A compendium/other-actor item is imported even if its random
+          // id happens to collide with an existing item id on the target actor.
+          const sourceUuid = String(data.uuid ?? "");
+          const belongsToTargetActor = data.sourceActorId === this.actor.id
+            || sourceUuid.startsWith(`Actor.${this.actor.id}.Item.`);
+          let droppedItem = belongsToTargetActor ? this.actor.items.get(droppedDocument.id) : null;
+          if (!droppedItem) {
+            try {
+              const source = droppedDocument.toObject();
+              delete source._id;
+              if (source.system) source.system.containerId = "";
+              const created = await this.actor.createEmbeddedDocuments("Item", [source]);
+              droppedItem = created?.[0] ?? null;
+            } catch (error) {
+              console.error("HowToBeAHero | Could not import dropped header item:", error);
+              ui.notifications.error("Der Gegenstand konnte nicht in den Charakter übernommen werden.");
+              return false;
+            }
           }
-    
-          // Update the header slot
+          if (!droppedItem) return false;
           return this.sheet._setHeaderItem(actionConfig.type, droppedItem.id);
+        }
 
         case "skillSet":
           // Handle skillset category drops

@@ -1,5 +1,8 @@
 import { SYSTEM_ID } from "../helpers/config.mjs";
+import { classifyAbilityOutcome, renderAbilityOutcome } from "../helpers/roll-outcomes.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
+
+const EUREKA_SKILL_SETS = new Set(["action", "knowledge", "social"]);
 
 /**
  * AppV2-based roll dialog for How To Be A Hero system
@@ -42,6 +45,8 @@ export class HowToBeAHeroRollDialog extends HandlebarsApplicationMixin(foundry.a
     }, { inplace: false });
     super(appOptions);
     this.item = options.item;
+    this.actor = options.actor ?? options.item?.actor ?? null;
+    this.skillSetId = options.skillSetId ?? options.item?.system?.skillSet ?? null;
     this.baseFormula = options.baseFormula || "1d10";
     this.rollType = options.rollType || "check";
     this.isParry = options.isParry || false;
@@ -244,14 +249,46 @@ export class HowToBeAHeroRollDialog extends HandlebarsApplicationMixin(foundry.a
         flags[SYSTEM_ID] = { magicUse: this.magicUseData };
       }
 
+      // Eureka rerolls are offered only for a normal Failure on a character's
+      // Handeln/Wissen/Soziales ability check. Critical results never qualify.
+      if (this.item?.type === "ability" && !this.isParry) {
+        const actor = this.actor ?? this.item?.actor ?? null;
+        const skillSet = String(this.skillSetId ?? this.item?.system?.skillSet ?? "").trim().toLowerCase();
+        const validActor = actor?.type === "character" && typeof actor.uuid === "string";
+        if (validActor && EUREKA_SKILL_SETS.has(skillSet)) {
+          const baseTargetValue = this.item.system?.total || this.item.system?.value || 100;
+          const targetValue = Number(baseTargetValue) + Number(this.bonus || 0);
+          const outcome = classifyAbilityOutcome(roll.total, targetValue);
+          if (outcome === "failure") {
+            flags[SYSTEM_ID] ??= {};
+            flags[SYSTEM_ID].eurekaReroll = {
+              actorUuid: actor.uuid,
+              skillSet,
+              itemName: this.item.name || game.i18n.localize("HTBAH.Check"),
+              formula: this.baseFormula || "1d100",
+              targetValue,
+              bonus: Number(this.bonus || 0),
+              outcome,
+              attempt: 0
+            };
+          }
+        }
+      }
+
+      const speakerActor = this.actor ?? this.item?.actor ?? null;
+      const speaker = speakerActor ? ChatMessage.getSpeaker({ actor: speakerActor }) : ChatMessage.getSpeaker();
       const messageData = {
         user: game.user.id,
-        speaker: this.item?.actor ? ChatMessage.getSpeaker({ actor: this.item.actor }) : ChatMessage.getSpeaker(),
+        speaker,
         content: messageContent,
         sound: CONFIG.sounds.dice,
+        // Dice So Nice automatically animates the actual Foundry Roll from
+        // this array. This works for native 1d100 checks and damage formulas
+        // such as 1d10, without a second synthetic animation.
+        rolls: [roll],
         ...(Object.keys(flags).length ? { flags } : {})
       };
-      
+
       await ChatMessage.create(messageData);
       
       if (this.#resolve) this.#resolve(roll);
@@ -333,10 +370,8 @@ export class HowToBeAHeroRollDialog extends HandlebarsApplicationMixin(foundry.a
     const criticalThreshold = Math.floor(targetValue * 0.1);
     const fumbleThreshold = Math.ceil(100 - (100 - targetValue) * 0.1);
     
-    // Determine success/failure
-    const isSuccess = rollTotal <= targetValue;
-    const isCriticalSuccess = rollTotal <= criticalThreshold;
-    const isCriticalFailure = rollTotal >= fumbleThreshold;
+    // Determine the result with the system's existing critical thresholds.
+    const outcome = classifyAbilityOutcome(rollTotal, targetValue);
     
     // Define header icons and titles based on skill set
     const headerConfig = {
@@ -360,11 +395,8 @@ export class HowToBeAHeroRollDialog extends HandlebarsApplicationMixin(foundry.a
 
     const header = headerConfig[skillSet] || headerConfig.default;
 
-    // Result message with colors
-    let resultMessage = isCriticalSuccess ? '<span style="color: #00ff00;"><strong>Critical Success!</strong></span>'
-      : isCriticalFailure ? '<span style="color: #ff0000;"><strong>Critical Failure!</strong></span>'
-      : isSuccess ? '<span style="color: #0000ff;"><strong>Success</strong></span>'
-      : '<span style="color: #ff8800;"><strong>Failure</strong></span>';
+    // Result color and leading critical marker are controlled by scoped CSS.
+    const resultMessage = renderAbilityOutcome(outcome);
 
     const bonusDisplay = bonus === 0 ? '' : (bonus > 0 ? ` +${bonus}` : ` ${bonus}`);
     
@@ -378,7 +410,7 @@ export class HowToBeAHeroRollDialog extends HandlebarsApplicationMixin(foundry.a
       <div class="htbah-ability-roll" style="text-align: center;">
         <div class="roll-header">${item.name} (${header.title}) ${header.icon}</div>
         <h3 class="roll-result">
-          <i class="fas fa-dice-d20"></i> ${rollTotal} vs. ${targetDisplay}
+          <i class="fas fa-dice-d20 ${outcome === "critical-failure" ? "htbah-dice-critical-failure" : ""}"></i> ${rollTotal} vs. ${targetDisplay}
         </h3>
         <div>${resultMessage}</div>
       </div>
@@ -460,20 +492,15 @@ export class HowToBeAHeroRollDialog extends HandlebarsApplicationMixin(foundry.a
     const criticalThreshold = Math.floor(targetValue * 0.1);
     const fumbleThreshold = Math.ceil(100 - (100 - targetValue) * 0.1);
     
-    // Determine success/failure
-    const isSuccess = rollTotal <= targetValue;
-    const isCriticalSuccess = rollTotal <= criticalThreshold;
-    const isCriticalFailure = rollTotal >= fumbleThreshold;
+    // Determine the result with the system's existing critical thresholds.
+    const outcome = classifyAbilityOutcome(rollTotal, targetValue);
     
     // Parry-specific styling
     const parryIcon = '<i class="fas fa-shield-alt" style="color: #4169E1;"></i>';
     const parryTitle = game.i18n.localize("HTBAH.ParryAttempt");
     
     const bonusDisplay = bonus === 0 ? '' : (bonus > 0 ? ` +${bonus}` : ` ${bonus}`);
-    const resultText = isCriticalSuccess ? '<span style="color: #00ff00;"><strong>Critical Success!</strong></span>'
-      : isCriticalFailure ? '<span style="color: #ff0000;"><strong>Critical Failure!</strong></span>'
-      : isSuccess ? '<span style="color: #0000ff;"><strong>Success</strong></span>'
-      : '<span style="color: #ff8800;"><strong>Failure</strong></span>';
+    const resultText = renderAbilityOutcome(outcome);
     
     // Create a target value display with Foundry tooltip
     let targetDisplay = targetValue.toString();
@@ -488,7 +515,7 @@ export class HowToBeAHeroRollDialog extends HandlebarsApplicationMixin(foundry.a
           ${parryTitle}: ${item.name}
         </div>
         <h3 class="roll-result">
-          <i class="fas fa-dice-d20"></i> ${rollTotal} vs. ${targetDisplay}
+          <i class="fas fa-dice-d20 ${outcome === "critical-failure" ? "htbah-dice-critical-failure" : ""}"></i> ${rollTotal} vs. ${targetDisplay}
         </h3>
         <div>${resultText}</div>
       </div>

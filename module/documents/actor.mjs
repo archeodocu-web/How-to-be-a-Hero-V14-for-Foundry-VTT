@@ -220,8 +220,11 @@ export class HowToBeAHeroActor extends Actor {
     // Show the roll dialog
     const roll = await HowToBeAHeroRollDialog.show({
       item: fakeAbilityItem,
+      actor: this,
+      skillSetId,
       baseFormula: "1d100",
-      rollType: "skillSet"
+      rollType: "skillSet",
+      isParry: options.isParry === true
     });
     
     if (!roll) return null; // User cancelled
@@ -293,6 +296,7 @@ export class HowToBeAHeroActor extends Actor {
         user: game.user.id,
         speaker: ChatMessage.getSpeaker({actor: this}),
         content: messageContent,
+        rolls: [roll],
         sound: CONFIG.sounds.dice
       };
       

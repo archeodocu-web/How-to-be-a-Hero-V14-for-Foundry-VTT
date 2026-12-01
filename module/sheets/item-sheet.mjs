@@ -1,5 +1,5 @@
 import { HowToBeAHeroItem } from '../documents/item.mjs';
-import { ITEM_ICON_CATALOG } from '../helpers/item-icons.mjs';
+import { ITEM_ICON_CATALOG, getItemFontGlyph } from '../helpers/item-icons.mjs';
 import { MAGIC_ICON_CATALOG } from '../helpers/magic-icons.mjs';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -89,8 +89,9 @@ export class HowToBeAHeroItemSheet extends HandlebarsApplicationMixin(foundry.ap
       context.itemType = this._getLocalizedItemType(item);
       context.document = this.document; // Ensure document is available in template
       context.editable = this.isEditable;
-      context.iconCatalog = this._getAvailableIcons(item.type);
+      context.iconCatalog = this._getAvailableIcons(item.type).map(icon => ({ ...icon, fontGlyph: getItemFontGlyph(icon.path, icon.type) }));
       context.selectedIcon = item.system?.icon ?? "";
+      context.selectedIconGlyph = getItemFontGlyph(item.system?.icon || item.img, item.type);
 
       // Ensure rollable property exists with proper default for template rendering
       if (this.document.system.rollable === undefined) {
@@ -412,13 +413,22 @@ export class HowToBeAHeroItemSheet extends HandlebarsApplicationMixin(foundry.ap
       button.setAttribute("aria-pressed", String(icon.path === selectedPath));
       button.title = icon.name;
 
-      const image = document.createElement("img");
-      image.src = icon.path;
-      image.alt = "";
-      image.loading = "lazy";
+      const glyph = getItemFontGlyph(icon.path, icon.type);
+      if (glyph) {
+        const iconPreview = document.createElement("span");
+        iconPreview.className = `htbah-font-icon htbah-item-gallery-font-icon htbah-font-icon--${glyph}`;
+        iconPreview.setAttribute("aria-hidden", "true");
+        button.append(iconPreview);
+      } else {
+        const image = document.createElement("img");
+        image.src = icon.path;
+        image.alt = "";
+        image.loading = "lazy";
+        button.append(image);
+      }
       const label = document.createElement("span");
       label.textContent = icon.name;
-      button.append(image, label);
+      button.append(label);
       button.addEventListener("click", async () => {
         await this._saveItemIcon(icon.path);
         dialog.close();
@@ -450,8 +460,14 @@ export class HowToBeAHeroItemSheet extends HandlebarsApplicationMixin(foundry.ap
     try {
       await this.document.update({ "system.icon": iconPath });
       const previewPath = iconPath || this.document.img;
+      const glyph = getItemFontGlyph(previewPath, this.document.type);
       this.element.querySelectorAll("[data-item-icon-preview]").forEach(image => {
         image.src = previewPath;
+        image.hidden = Boolean(glyph);
+      });
+      this.element.querySelectorAll("[data-item-icon-font-preview]").forEach(icon => {
+        icon.className = `htbah-font-icon htbah-item-sheet-preview htbah-font-icon--${glyph || "bag"}`;
+        icon.hidden = !glyph;
       });
       this.element.querySelectorAll("[data-action='selectItemIcon']").forEach(button => {
         const selected = (button.dataset.iconPath || "") === iconPath;

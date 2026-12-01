@@ -1,4 +1,13 @@
 import { SYSTEM_ID } from "../helpers/config.mjs";
+import { renderAbilityOutcome } from "../helpers/roll-outcomes.mjs";
+
+/* -------------------------------------------- */
+/* Dice So Nice integration                    */
+/* -------------------------------------------- */
+// Dice So Nice automatically animates evaluated Foundry Roll objects when
+// they are included in a ChatMessage `rolls` array (or sent with roll.toMessage).
+// Keep the real system roll intact; do not suppress it or create a second,
+// hand-built visual throw. This preserves the exact result and native D100 die.
 
 /* -------------------------------------------- */
 /* D100 Roll                                     */
@@ -71,10 +80,11 @@ export async function d100Roll({
 
     const bonusDisplay = bonusValue === 0 ? '' : (bonusValue > 0 ? ` +${bonusValue}` : ` ${bonusValue}`);
     
-    let resultMessage = roll.isCriticalSuccess ? '<span style="color: #00ff00;"><strong>Critical Success!</strong></span>'
-      : roll.isCriticalFailure ? '<span style="color: #ff0000;"><strong>Critical Failure!</strong></span>'
-      : roll.isSuccess ? '<span style="color: #0000ff;"><strong>Success</strong></span>'
-      : '<span style="color: #ff8800;"><strong>Failure</strong></span>';
+    const outcome = roll.isCriticalSuccess ? "critical-success"
+      : roll.isCriticalFailure ? "critical-failure"
+      : roll.isSuccess ? "success"
+      : "failure";
+    const resultMessage = renderAbilityOutcome(outcome);
 
     const totalTargetValue = targetValue + bonusValue;
     
@@ -88,13 +98,16 @@ export async function d100Roll({
       <div class="htbah-skill-roll" style="text-align: center;">
         <div class="roll-header">${header.title} ${header.icon}</div>
         <h3 class="roll-result">
-          <i class="fas fa-dice-d20"></i> ${total} vs. ${targetDisplay}
+          <i class="fas fa-dice-d20 ${roll.isCriticalFailure ? "htbah-dice-critical-failure" : ""}"></i> ${total} vs. ${targetDisplay}
         </h3>
         <div>${resultMessage}</div>
       </div>
     `;
 
     messageData.content = (messageData.content || "") + rollDetails;
+
+    // roll.toMessage includes the evaluated D100 in the ChatMessage `rolls`
+    // array. Dice So Nice detects and animates this native Foundry roll itself.
     await roll.toMessage(messageData);
   }
 

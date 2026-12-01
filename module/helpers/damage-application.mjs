@@ -1,4 +1,5 @@
 import { SYSTEM_ID } from "./config.mjs";
+import { classifyAbilityOutcome, renderAbilityOutcome } from "./roll-outcomes.mjs";
 
 let activeDamageMenu = null;
 const messageListenerControllers = new WeakMap();
@@ -11,6 +12,132 @@ const applyingMagicEffectMessages = new Set();
 function getSystemMessageFlags(message) {
   const flags = message?.flags ?? message?._source?.flags ?? {};
   return flags[SYSTEM_ID] ?? flags.howtobeahero ?? {};
+}
+
+const EUREKA_SKILL_SET_KEYS = new Set(["action", "knowledge", "social"]);
+
+/** Only normal Failure messages created by an eligible character check qualify. */
+function getEurekaRerollData(message) {
+  if (!message) return null;
+  const flags = getSystemMessageFlags(message);
+  const data = flags.eurekaReroll;
+  if (!data || data.outcome !== "failure" || flags.eurekaRerollUsed) return null;
+  if (typeof data.actorUuid !== "string" || !data.actorUuid) return null;
+  if (!EUREKA_SKILL_SET_KEYS.has(String(data.skillSet || "").toLowerCase())) return null;
+  const targetValue = Number(data.targetValue);
+  if (!Number.isFinite(targetValue)) return null;
+  return { ...data, skillSet: String(data.skillSet).toLowerCase(), targetValue };
+}
+
+async function resolveEurekaActor(data) {
+  try {
+    const actor = await fromUuid(data.actorUuid);
+    if (!actor || actor.documentName !== "Actor" || actor.type !== "character") return null;
+    if (!actor.isOwner && !game.user?.isGM) return null;
+    return actor;
+  } catch (error) {
+    console.warn("HowToBeAHero | Could not resolve Eureka actor for ChatMessage.", error);
+    return null;
+  }
+}
+
+function getEurekaPoints(actor, skillSet) {
+  const value = Number(actor?.system?.attributes?.skillSets?.[skillSet]?.eureka ?? 0);
+  return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+}
+
+async function spendEurekaAndReroll(message, data) {
+  const currentData = getEurekaRerollData(message);
+  if (!currentData) {
+    ui.notifications.warn(game.i18n.localize("HTBAH.EurekaRerollUnavailable"));
+    return;
+  }
+
+  const actor = await resolveEurekaActor(currentData);
+  if (!actor) {
+    ui.notifications.warn(game.i18n.localize("HTBAH.EurekaRerollUnavailable"));
+    return;
+  }
+
+  const pointsBefore = getEurekaPoints(actor, currentData.skillSet);
+  if (pointsBefore < 1) {
+    ui.notifications.warn(game.i18n.localize("HTBAH.EurekaNoPoints"));
+    return;
+  }
+
+  // Claim the source message before spending to prevent duplicate right-clicks
+  // or multiple clients from consuming the same Failure card more than once.
+  await message.setFlag(SYSTEM_ID, "eurekaRerollUsed", true);
+  const pointsPath = `system.attributes.skillSets.${currentData.skillSet}.eureka`;
+  let spent = false;
+
+  try {
+    // Re-read the current value after claiming the message.
+    const latestPoints = getEurekaPoints(actor, currentData.skillSet);
+    if (latestPoints < 1) throw new Error("No Eureka points remain in this category.");
+    await actor.update({ [pointsPath]: latestPoints - 1 });
+    spent = true;
+
+    const formula = typeof currentData.formula === "string" && currentData.formula.trim()
+      ? currentData.formula.trim()
+      : "1d100";
+    const roll = new Roll(formula);
+    await roll.evaluate();
+    const outcome = classifyAbilityOutcome(roll.total, currentData.targetValue);
+    const checkLabels = {
+      action: game.i18n.localize("HTBAH.ActionCheck"),
+      knowledge: game.i18n.localize("HTBAH.KnowledgeCheck"),
+      social: game.i18n.localize("HTBAH.SocialCheck")
+    };
+    const itemName = Handlebars.escapeExpression(currentData.itemName || checkLabels[currentData.skillSet]);
+    const bonus = Number(currentData.bonus || 0);
+    const baseTarget = currentData.targetValue - bonus;
+    const targetDisplay = bonus === 0
+      ? String(currentData.targetValue)
+      : `<span class="dice-total" data-tooltip="${baseTarget}${bonus > 0 ? ` +${bonus}` : ` ${bonus}`}">${currentData.targetValue}</span>`;
+    const resultMarkup = renderAbilityOutcome(outcome);
+    const content = `
+      <div class="htbah-ability-roll htbah-eureka-reroll" style="text-align:center;">
+        <div class="roll-header">${itemName} (${checkLabels[currentData.skillSet]}) – ${game.i18n.localize("HTBAH.EurekaRerollResult")}</div>
+        <h3 class="roll-result"><i class="fas fa-dice-d20 ${outcome === "critical-failure" ? "htbah-dice-critical-failure" : ""}"></i> ${roll.total} vs. ${targetDisplay}</h3>
+        <div>${resultMarkup}</div>
+      </div>`;
+
+    const flags = {};
+    // A reroll that is itself a normal Failure is a new, separate failure
+    // result and may use another point, if the character still has one.
+    if (outcome === "failure") {
+      flags[SYSTEM_ID] = {
+        eurekaReroll: {
+          ...currentData,
+          outcome,
+          attempt: Number(currentData.attempt || 0) + 1
+        }
+      };
+    }
+
+    await ChatMessage.create({
+      user: game.user.id,
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content,
+      sound: CONFIG.sounds.dice,
+      rolls: [roll],
+      ...(Object.keys(flags).length ? { flags } : {})
+    });
+
+    ui.notifications.info(game.i18n.format("HTBAH.EurekaRerollSpent", {
+      actor: actor.name,
+      remaining: getEurekaPoints(actor, currentData.skillSet)
+    }));
+  } catch (error) {
+    if (spent) {
+      const current = getEurekaPoints(actor, currentData.skillSet);
+      await actor.update({ [pointsPath]: current + 1 }).catch(() => {});
+    }
+    await message.setFlag(SYSTEM_ID, "eurekaRerollUsed", false).catch(() => {});
+    console.error("HowToBeAHero | Eureka reroll failed.", error);
+    ui.notifications.error(game.i18n.localize("HTBAH.EurekaRerollFailed"));
+  }
 }
 
 /** Return the final damage amount stored on a weapon/damage ChatMessage. */
@@ -344,7 +471,7 @@ function closeDamageActionMenu() {
  * not instantiate Foundry's ContextMenu class: the right-click handler belongs
  * to the ChatMessage HTMLElement supplied by renderChatMessageHTML.
  */
-function openDamageActionMenu(event, message) {
+async function openDamageActionMenu(event, message) {
   closeDamageActionMenu();
 
   const menu = document.createElement("div");
@@ -366,6 +493,19 @@ function openDamageActionMenu(event, message) {
     }
   }
 
+  const eurekaData = getEurekaRerollData(message);
+  if (eurekaData) {
+    const actor = await resolveEurekaActor(eurekaData);
+    if (actor && getEurekaPoints(actor, eurekaData.skillSet) > 0) {
+      actions.push({
+        icon: "fa-solid fa-rotate-left",
+        label: game.i18n.localize("HTBAH.EurekaReroll"),
+        failureKey: "HTBAH.EurekaRerollFailed",
+        run: () => spendEurekaAndReroll(message, eurekaData)
+      });
+    }
+  }
+
   for (const entry of actions) {
     const action = document.createElement("button");
     action.type = "button";
@@ -383,7 +523,7 @@ function openDamageActionMenu(event, message) {
         await entry.run();
       } catch (error) {
         console.error("HowToBeAHero | Could not execute ChatMessage action.", error);
-        ui.notifications.error(game.i18n.localize("HTBAH.ApplyDamageFailed"));
+        ui.notifications.error(game.i18n.localize(entry.failureKey || "HTBAH.ApplyDamageFailed"));
       }
     });
     menu.append(action);
@@ -432,7 +572,7 @@ function onRenderChatMessageHTML(message, html) {
   previousController?.abort();
   messageElement.classList.remove("htbah-damage-context-target");
 
-  if (getDamageAmount(message) === null && !getMagicUseData(message)) return;
+  if (getDamageAmount(message) === null && !getMagicUseData(message) && !getEurekaRerollData(message)) return;
 
   messageElement.classList.add("htbah-damage-context-target");
   if (message.id) messageElement.dataset.messageId = message.id;
@@ -442,7 +582,7 @@ function onRenderChatMessageHTML(message, html) {
   messageElement.addEventListener("contextmenu", event => {
     event.preventDefault();
     event.stopPropagation();
-    openDamageActionMenu(event, message);
+    void openDamageActionMenu(event, message);
   }, { capture: true, signal: controller.signal });
 }
 

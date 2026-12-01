@@ -1,3 +1,5 @@
+import { MAGIC_ICON_CATALOG } from "./magic-icons.mjs";
+
 /** Shared SVG silhouette catalog used by item creation and item editing. */
 export const ITEM_ICON_CATALOG = [
   {
@@ -206,7 +208,7 @@ export const ITEM_ICON_CATALOG = [
   },
   {
     "type": "tool",
-    "name": "Zange",
+    "name": "Feuerzange",
     "path": "systems/how-to-be-a-hero/ui/icons/svg/items/tongs.svg",
     "slug": "tongs"
   },
@@ -611,5 +613,485 @@ export const ITEM_ICON_CATALOG = [
     "name": "Tagebuch",
     "path": "systems/how-to-be-a-hero/ui/icons/svg/items/journal.svg",
     "slug": "journal"
+  },
+  {
+    "type": "tool",
+    "name": "Schmiedehammer",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/3d-hammer.svg",
+    "slug": "3d-hammer"
+  },
+  {
+    "type": "consumable",
+    "name": "Gegengift",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/antidote.svg",
+    "slug": "antidote"
+  },
+  {
+    "type": "consumable",
+    "name": "Apfel",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/apple.svg",
+    "slug": "apple"
+  },
+  {
+    "type": "armor",
+    "name": "Weste",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/armor-vest.svg",
+    "slug": "armor-vest"
+  },
+  {
+    "type": "item",
+    "name": "Buchumschlag",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/book-cover.svg",
+    "slug": "book-cover"
+  },
+  {
+    "type": "item",
+    "name": "Flasche",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/bottle.svg",
+    "slug": "bottle"
+  },
+  {
+    "type": "consumable",
+    "name": "Brot",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/bread.svg",
+    "slug": "bread"
+  },
+  {
+    "type": "consumable",
+    "name": "Karotte",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/carrot.svg",
+    "slug": "carrot"
+  },
+  {
+    "type": "consumable",
+    "name": "Käse",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/cheese.svg",
+    "slug": "cheese"
+  },
+  {
+    "type": "consumable",
+    "name": "Hähnchenkeule",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/chicken-leg.svg",
+    "slug": "chicken-leg"
+  },
+  {
+    "type": "item",
+    "name": "Münzstapel",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/coin-stack.svg",
+    "slug": "coin-stack"
+  },
+  {
+    "type": "consumable",
+    "name": "Mais",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/corn.svg",
+    "slug": "corn"
+  },
+  {
+    "type": "consumable",
+    "name": "Getrocknete Kräuter",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/dried-herbs.svg",
+    "slug": "dried-herbs"
+  },
+  {
+    "type": "consumable",
+    "name": "Fisch",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/fish.svg",
+    "slug": "fish"
+  },
+  {
+    "type": "consumable",
+    "name": "Kolben",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/flask.svg",
+    "slug": "flask"
+  },
+  {
+    "type": "item",
+    "name": "Flöte",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/flute.svg",
+    "slug": "flute"
+  },
+  {
+    "type": "tool",
+    "name": "Globus",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/globe.svg",
+    "slug": "globe"
+  },
+  {
+    "type": "item",
+    "name": "Kelch",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/goblet.svg",
+    "slug": "goblet"
+  },
+  {
+    "type": "consumable",
+    "name": "Trauben",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/grapes.svg",
+    "slug": "grapes"
+  },
+  {
+    "type": "weapon",
+    "name": "Hellebarde",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/halberd.svg",
+    "slug": "halberd"
+  },
+  {
+    "type": "consumable",
+    "name": "Kräuter",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/herb.svg",
+    "slug": "herb"
+  },
+  {
+    "type": "consumable",
+    "name": "Fleischkeule",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/meat-leg.svg",
+    "slug": "meat-leg"
+  },
+  {
+    "type": "item",
+    "name": "Becher",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/mug.svg",
+    "slug": "mug"
+  },
+  {
+    "type": "consumable",
+    "name": "Pilz",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/mushroom.svg",
+    "slug": "mushroom"
+  },
+  {
+    "type": "consumable",
+    "name": "Ölfläschchen",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/oil-flask.svg",
+    "slug": "oil-flask"
+  },
+  {
+    "type": "consumable",
+    "name": "Birne",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/pear.svg",
+    "slug": "pear"
+  },
+  {
+    "type": "consumable",
+    "name": "Kugelflasche",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/potion-ball.svg",
+    "slug": "potion-ball"
+  },
+  {
+    "type": "consumable",
+    "name": "Salbentiegel",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/salve-jar.svg",
+    "slug": "salve-jar"
+  },
+  {
+    "type": "weapon",
+    "name": "Breitaxt",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/sharp-axe.svg",
+    "slug": "sharp-axe"
+  },
+  {
+    "type": "consumable",
+    "name": "Seife",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/soap.svg",
+    "slug": "soap"
+  },
+  {
+    "type": "consumable",
+    "name": "Eintopf",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/stew-bowl.svg",
+    "slug": "stew-bowl"
+  },
+  {
+    "type": "container",
+    "name": "Tauschbeutel",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/swap-bag.svg",
+    "slug": "swap-bag"
+  },
+  {
+    "type": "consumable",
+    "name": "Spritze",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/syringe.svg",
+    "slug": "syringe"
+  },
+  {
+    "type": "consumable",
+    "name": "Reagenzglas",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/test-tube.svg",
+    "slug": "test-tube"
+  },
+  {
+    "type": "item",
+    "name": "Wanduhr",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/wall-clock.svg",
+    "slug": "wall-clock"
+  },
+  {
+    "type": "consumable",
+    "name": "Feldflasche",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/waterskin.svg",
+    "slug": "waterskin"
+  },
+  {
+    "type": "item",
+    "name": "Weißes Buch",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/white-book.svg",
+    "slug": "white-book"
+  },
+  {
+    "type": "weapon",
+    "name": "Katana",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/katana.svg",
+    "slug": "katana"
+  },
+  {
+    "type": "weapon",
+    "name": "Säbel",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/saber.svg",
+    "slug": "saber"
+  },
+  {
+    "type": "weapon",
+    "name": "Dreizack",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/trident.svg",
+    "slug": "trident"
+  },
+  {
+    "type": "weapon",
+    "name": "Handaxt",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/hand-axe.svg",
+    "slug": "hand-axe"
+  },
+  {
+    "type": "weapon",
+    "name": "Steinschlosspistole",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/flintlock-pistol.svg",
+    "slug": "flintlock-pistol"
+  },
+  {
+    "type": "weapon",
+    "name": "Blasrohr",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/blowpipe.svg",
+    "slug": "blowpipe"
+  },
+  {
+    "type": "armor",
+    "name": "Hörnerhelm",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/helmet-horned.svg",
+    "slug": "helmet-horned"
+  },
+  {
+    "type": "armor",
+    "name": "Lederhandschuhe",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/leather-gloves.svg",
+    "slug": "leather-gloves"
+  },
+  {
+    "type": "armor",
+    "name": "Robe",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/robe.svg",
+    "slug": "robe"
+  },
+  {
+    "type": "armor",
+    "name": "Gambeson",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/quilted-armor.svg",
+    "slug": "quilted-armor"
+  },
+  {
+    "type": "tool",
+    "name": "Fackel",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/torch.svg",
+    "slug": "torch"
+  },
+  {
+    "type": "tool",
+    "name": "Kerze",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/candle.svg",
+    "slug": "candle"
+  },
+  {
+    "type": "tool",
+    "name": "Mörser mit Stößel",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/mortar-pestle.svg",
+    "slug": "mortar-pestle"
+  },
+  {
+    "type": "tool",
+    "name": "Werkzeugkasten",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/toolbox.svg",
+    "slug": "toolbox"
+  },
+  {
+    "type": "tool",
+    "name": "Nähzeug",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/sewing-kit.svg",
+    "slug": "sewing-kit"
+  },
+  {
+    "type": "tool",
+    "name": "Kochtopf",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/cooking-pot.svg",
+    "slug": "cooking-pot"
+  },
+  {
+    "type": "item",
+    "name": "Signalhorn",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/horn.svg",
+    "slug": "horn"
+  },
+  {
+    "type": "item",
+    "name": "Köcher",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/quiver.svg",
+    "slug": "quiver"
+  },
+  {
+    "type": "item",
+    "name": "Zelt",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/tent.svg",
+    "slug": "tent"
+  },
+  {
+    "type": "item",
+    "name": "Schlafrolle",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/bedroll.svg",
+    "slug": "bedroll"
+  },
+  {
+    "type": "item",
+    "name": "Sattel",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/saddle.svg",
+    "slug": "saddle"
+  },
+  {
+    "type": "item",
+    "name": "Hufeisen",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/horseshoe.svg",
+    "slug": "horseshoe"
+  },
+  {
+    "type": "item",
+    "name": "Talisman",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/talisman.svg",
+    "slug": "talisman"
+  },
+  {
+    "type": "item",
+    "name": "Gebetskette",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/prayer-beads.svg",
+    "slug": "prayer-beads"
+  },
+  {
+    "type": "item",
+    "name": "Feder",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/feather.svg",
+    "slug": "feather"
+  },
+  {
+    "type": "item",
+    "name": "Tintenfass",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/inkwell.svg",
+    "slug": "inkwell"
+  },
+  {
+    "type": "tool",
+    "name": "Fernrohr",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/spyglass.svg",
+    "slug": "spyglass"
+  },
+  {
+    "type": "tool",
+    "name": "Sextant",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/sextant.svg",
+    "slug": "sextant"
+  },
+  {
+    "type": "item",
+    "name": "Spieluhr",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/music-box.svg",
+    "slug": "music-box"
+  },
+  {
+    "type": "consumable",
+    "name": "Honigglas",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/honey-jar.svg",
+    "slug": "honey-jar"
+  },
+  {
+    "type": "ability",
+    "name": "Fertigkeiten",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/skills.svg",
+    "slug": "skills"
+  },
+  {
+    "type": "ability",
+    "name": "Sprint",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/sprint.svg",
+    "slug": "sprint"
+  },
+  {
+    "type": "item",
+    "name": "Gruppe",
+    "path": "systems/how-to-be-a-hero/ui/icons/svg/items/three-friends.svg",
+    "slug": "three-friends"
   }
 ];
+
+
+/**
+ * WOFF2 font glyph lookup for every built-in item and magic SVG icon.
+ * The original system.icon path remains stored, so existing worlds, item
+ * sheets and user-authored documents remain backward compatible.
+ */
+const CATALOG_FONT_GLYPHS = new Map(
+  [...ITEM_ICON_CATALOG, ...MAGIC_ICON_CATALOG].map(icon => {
+    const kind = icon.type === "magic" ? "magic" : "item";
+    return [icon.path, `${kind}-${icon.slug}`];
+  })
+);
+const CATALOG_FONT_GLYPHS_BY_BASENAME = new Map(
+  [...ITEM_ICON_CATALOG, ...MAGIC_ICON_CATALOG].map(icon => {
+    const kind = icon.type === "magic" ? "magic" : "item";
+    return [icon.path.split("/").pop(), `${kind}-${icon.slug}`];
+  })
+);
+
+const DEFAULT_TYPE_GLYPHS = Object.freeze({
+  weapon: "item-sword",
+  armor: "item-shield",
+  consumable: "item-potion",
+  tool: "item-wrench",
+  container: "item-treasure-chest",
+  item: "item-pouch",
+  ability: "item-dice",
+  magic: "magic-fire"
+});
+
+/**
+ * Return the exact WOFF2 glyph for an icon catalog SVG. For missing/default
+ * Foundry placeholder art, select a meaningful glyph by document type; for
+ * user-provided artwork not in the catalogs, return an empty string so the
+ * original bitmap remains visible rather than replacing it with a generic icon.
+ */
+export function getItemFontGlyph(iconPath, itemType = "") {
+  const path = typeof iconPath === "string" ? iconPath.split("?")[0] : "";
+  const basename = path ? path.split("/").pop().toLowerCase() : "";
+
+  // Foundry/system generic bag art is a placeholder, not a meaningful icon for
+  // a weapon or armor. Prefer a type-appropriate WOFF glyph in these cases.
+  const genericBagPlaceholders = new Set([
+    "item-bag.svg", "pouch.svg", "backpack.svg", "satchel.svg",
+    "swap-bag.svg", "wallet.svg", "treasure-chest.svg"
+  ]);
+  if (genericBagPlaceholders.has(basename) && ["weapon", "armor", "consumable", "tool", "container", "item", "ability", "magic"].includes(itemType)) {
+    return DEFAULT_TYPE_GLYPHS[itemType] ?? "";
+  }
+
+  if (path) {
+    const exact = CATALOG_FONT_GLYPHS.get(path);
+    if (exact) return exact;
+    const fromCatalog = CATALOG_FONT_GLYPHS_BY_BASENAME.get(basename);
+    if (fromCatalog) return fromCatalog;
+    if (!["mystery-man.svg", "icons.svg", ""].includes(basename)) return "";
+  }
+  return DEFAULT_TYPE_GLYPHS[itemType] ?? "";
+}
