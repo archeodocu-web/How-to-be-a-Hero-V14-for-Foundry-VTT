@@ -288,7 +288,8 @@
   "HTBAH.CompactModeOn": "Kompakt-Modus: An - Klicken zum Erweitern",
   "HTBAH.CompactModeOff": "Kompakt-Modus: Aus - Klicken um nur Kopfzeile zu zeigen",
   "HTBAH": {
-    "ItemIcon": "Item icon"
+    "ItemIcon": "Item icon",
+    "RollAbility": "Fähigkeit würfeln"
   },
   "HTBAH.AdditionalControls": "Weitere Optionen",
   "HTBAH.ArmorClass": "Rüstungsklasse",
@@ -633,5 +634,27 @@
   "HTBAH.ContainerItemNotAllowed": "In den Koffer können Gegenstände, Verbrauchsgegenstände, Waffen, Rüstungen und Werkzeuge gelegt werden. Andere Koffer und Fähigkeiten sind nicht zulässig.",
   "HTBAH.ContainerItemCategoryMismatch": "Der Gegenstand muss in die passende Kategorie des Koffers gelegt werden.",
   "HTBAH.ContainerDropHere": "Hier ablegen, um in den Koffer zu verschieben",
-  "HTBAH.ContainerTransferPermission": "Du hast keine Berechtigung, diesen Gegenstand aus dem anderen Charakter zu verschieben."
+  "HTBAH.ContainerTransferPermission": "Du hast keine Berechtigung, diesen Gegenstand aus dem anderen Charakter zu verschieben.",
+  "HTBAH.ContextMenuActionMove": "Verschieben",
+  "HTBAH.MoveItemTitle": "Gegenstand verschieben",
+  "HTBAH.MoveItemPrompt": "Wohin möchtest du „{item}“ verschieben?",
+  "HTBAH.MoveItemDestination": "Zielinventar",
+  "HTBAH.MainInventory": "Hauptinventar",
+  "HTBAH.MoveItemFailed": "Der Gegenstand konnte nicht verschoben werden.",
+  "HTBAH.CONTEXTMENUACTIONMOVE": "Verschieben",
+  "HTBAH.MOVEITEMTITLE": "Gegenstand verschieben",
+  "HTBAH.MOVEITEMPROMPT": "Wohin möchtest du „{item}“ verschieben?",
+  "HTBAH.MOVEITEMDESTINATION": "Zielinventar",
+  "HTBAH.MAININVENTORY": "Hauptinventar",
+  "HTBAH.MOVEITEMFAILED": "Der Gegenstand konnte nicht verschoben werden.",
+  "HTBAH.Magic.AbilitiesHeading": "Magische Fähigkeiten",
+  "HTBAH.Magic.LearnedAbilities": "Angelegte magische Fähigkeiten",
+  "HTBAH.NewMagicAbility": "Magische Fähigkeit anlegen",
+  "HTBAH.EffectEnd": "Wirkung beenden",
+  "HTBAH.EurekaReroll": "Geistesblitz einsetzen – Wurf wiederholen (1 Punkt)",
+  "HTBAH.EurekaRerollResult": "Geistesblitz-Wiederholungswurf",
+  "HTBAH.EurekaRerollUnavailable": "Dieser Wurf kann nicht mit einem Geistesblitz wiederholt werden.",
+  "HTBAH.EurekaNoPoints": "In dieser Kategorie ist kein Geistesblitzpunkt mehr verfügbar.",
+  "HTBAH.EurekaRerollSpent": "{actor}: 1 Geistesblitzpunkt eingesetzt. Verbleibend: {remaining}.",
+  "HTBAH.EurekaRerollFailed": "Der Geistesblitz-Wiederholungswurf ist fehlgeschlagen. Der Punkt wurde zurückerstattet."
 }

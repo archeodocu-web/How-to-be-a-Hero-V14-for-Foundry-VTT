@@ -1,147 +1,90 @@
-## [1.1.19] - 2026-11-21
+## 1.1.41
+- Uses the exact user-provided numbered D20 images for Initiative, selected header skill and skill-roll buttons; no simplified die approximation remains in active roll markup.
+- Enlarges the Initiative D20 separately from the compact skill-row dice and prevents clipped header/skill icons.
+- Reworks the biography layout so long appearance/biography text scrolls inside its own bounded panel without overflowing adjacent content.
+- Gives the move-item dialog a wider layout, more internal padding and larger control spacing.
+- Retains WOFF2 for all non-dice interface and item icons; sword, dagger, rapier, saber, firearms and other key item glyphs use distinctive rebuilt silhouettes.
 
-### Changed
-- Removed the Uses column and per-item uses counter from the character inventory; item quantity is now the single visible stock control.
-- Kept the underlying uses data model and tool-sheet settings for backward compatibility with existing items.
-- Rebalanced inventory column styling and responsive rules after removing Uses.
+## 1.1.40
+- Refined distinct weapon, armor, consumable and equipment glyph artwork in SVG and WOFF2.
+- Replaced tiny/clipped roll markers with the reference-style D20 SVG for skill rolls and initiative.
+- Increased the initiative die presentation while keeping small skill-roll dice compact.
+- Bounded biography and appearance text fields so long text scrolls inside the field.
+- Increased the move-item dialog dimensions and spacing for more comfortable reading.
 
-## [1.1.18] - 2026-11-21
+## 1.1.39
+- Keeps the repaired WOFF2 font for all interface, item and magic icons; dice/initiative roll actions continue using the dedicated SVG die.
+- Makes active-effect and condition controls resolve through the AppV2 custom element exactly once, avoiding duplicate outer action routing.
+- Resolves active effects attached to inventory items as well as actor-level effects when ending an effect.
+- Strengthens the Move Item dialog text, destination selector, options and button contrast for both Foundry native-dialog and ApplicationV2 wrapper layouts.
 
-### Fixed
-- Render the Use action as a normal inline control inside every individual magic ability card.
-- Removed the global `gold-button` class from the per-ability Use button so it no longer inherits fixed bottom-right positioning intended for the floating create button.
-- Kept the floating plus/create button unchanged.
+## 1.1.38
+- Repairs the WOFF2 icon font by clearing invalid reserved TrueType glyph-flag bits and rebuilding the WOFF2 file; the repaired font is browser-loadable.
+- Keeps the dedicated SVG dice symbol for skill rolls and initiative; all other interface, item and magic catalog icons remain WOFF2 glyphs.
+- Adds theme-independent high-contrast styling to the Move Item dialog, including its description, destination selector, options and buttons.
+- Fixes AppV2 effect ownership resolution, preventing undefined actor/effects lookups in the Effects tab context menu.
+- Adds a direct one-click “Wirkung beenden” action for active effects without entering edit mode; round-based magic durations continue to expire through Foundry's combat duration handling.
 
-## 1.1.14
-- Added the existing SVG icon gallery to item editing sheets so players can replace or reset an item icon.
-- Embedded item editing now explicitly follows parent Actor ownership; GM rights are not required for an owned character inventory.
-- Shared the SVG icon catalog between item creation and editing.
+## 1.1.37
+- Unified character-tab panel styling across skills, inventory, effects, magic, and biography.
+- Removed the duplicate vertical offset above the tab content and tightened the sheet layout.
+- Made inventory categories responsive; empty drop targets collapse into compact full-width rows.
+- Restyled the magic tab to use the shared panel headers and added an explicit create-magic-ability action.
+- Restored the standalone dice SVG for skill rolls and initiative.
 
-- Replaced deprecated core.rollMode access with Foundry V14 core.messageMode and ChatMessage.applyMode, retaining a V13 fallback.
-## 1.1.11
-- Modern renderChatMessageHTML + public ContextMenu registration.
-- Correct system ChatMessage flag scope.
+## 1.1.36
+- Routes legacy actor gear and feature list icons through the bundled WOFF2 glyphs, retaining image fallback only for custom artwork.
+- Places the Poe banner on a controlled background layer behind the header and sheet body, with explicit stacking and more visible artwork through the content overlay.
+- Applies consistent item glyph sizing and theme-aware foreground colours to legacy lists.
+- Keeps stored item icon paths, actor data, original tabs and game mechanics unchanged.
 
-## 1.1.10
-- Reworked the damage context action to use the ChatLog's documented `data-message-id` row element directly, matching the V13/V14 ChatMessage context-menu pattern.
-- Added a compatibility fallback that reads damage from existing HTBAH weapon-card content when older messages lack damage flags.
-- Removed the fragile WeakMap/DOM wrapper lookup that could hide the context-menu item when the callback received the outer ChatLog row.
+## 1.1.35
+- Fixed type-aware WOFF2 fallbacks so generic pouch/bag artwork cannot appear in weapon/armor header slots.
+- Added the three previously unregistered item SVGs (skills, sprint, three-friends) to the WOFF2 icon map.
+- Preserved WOFF2 glyphs in the favourites context.
+- Strengthened theme-aware header text contrast and forced chat message text to black on a light chat surface.
+- Kept Handeln/Wissen/Soziales in a fixed three-column layout with horizontal scrolling at narrow widths.
+- Added a dedicated consumables header style while retaining inventory categories and drag/drop/search controls.
 
-## 1.1.9
-- Fix: register the Apply Damage chat context action at module load, before the ChatLog creates its context menu.
-- Fix: bind rendered chat message elements to their ChatMessage documents for reliable context-menu lookup.
-- Feature: snapshot the targeted actor UUIDs into weapon damage messages and apply damage to the target of that attack.
-- Fix: use calculated equipped armor values as well as manually stored armor values when reducing damage.
+## 1.1.34
+- Converts all 171 built-in item SVGs and 10 magic SVGs into individual glyphs in the bundled WOFF2 font, while retaining SVG paths in stored item data for backward compatibility.
+- Uses the WOFF2 glyphs in character inventory, container inventory, magic cards, header slots, favorites, item-creation and item-editing icon pickers.
+- Fixes weapon header icon fallback so uncustomized weapon items show a weapon glyph rather than Foundry's generic bag placeholder.
+- Fixes compact combat text contrast, makes chat text black on a light message surface across Foundry themes, and keeps skill columns aligned while resizing.
+- Presents inventory categories, including consumables, as separate aligned panels without changing search, sorting or drop actions.
 
-## 1.1.8
-- Corrected the Combat Tracker initiative formula to use the same derived Action modifier as character-sheet initiative rolls.
-- Registered the armor-aware chat damage action during system initialization so it is available when the ChatLog constructs its context menu.
-- Updated the ChatMessage context-menu entry to the Foundry V13/V14 ContextMenuEntry API (`label`, `visible`, and `onClick`).
+# How to be a Hero — Changelog
 
-## 1.1.7
-- Added a ChatLog context-menu action to apply rolled damage to one targeted actor after subtracting that actor's armor value.
-- Added confirmation showing rolled damage, armor reduction, final damage, and remaining hit points.
-- Stored final damage totals in chat message flags for weapon rolls and Actor.rollDamage rolls.
-
-# Changelog
-
-## 1.1.6
-- Compact/combat mode keeps clickable Handeln, Wissen and Soziales roll buttons visible.
-- Weapon items are rollable by default and open the damage roll dialog from the header shortcut.
-- Inventory SVGs render as light silhouettes instead of black-on-black images.
-- Context menus and roll-dialog labels use localized text instead of raw HTBAH translation keys.
-
-## 1.1.4
-- Added missing localization aliases and item creation dialog translations.
-- Improved responsive character sheet sizing and typography.
-- Fixed inventory heading spacing and responsive item picker layout.
-
-# CHANGELOG
-
-## 0.5.0
-- renamed talents to skill set (#26)
-- update licence to CC BY-NC-SA 4.0 (#19)
-- switch _action_ and _knowledge_ skill set to allign with official character sheet (#25)
-- Removed unlicenced Dungeons and Dragons Artworks (#36)
-- Renamed _baseattributes_ to _attributes_ on actor data (#27)
-- Added dice icons to rollable items and optimized css in chatcard presentation 
-- Removed Homebrew Inspiration points, as this should be a module (#40)
-- Reanmed _skill_ to _ability_ in internal data structure
-- Refactor Action, Knowledge and Social into single Ability Item Type (#22)
-
-## 1.0.0
-- AppV2 migration completed
-- add credits for icons
-- update roll functionalities
-- v13+ ready
-- add optional mana-bar
-- extensive upgrade for drag&drop functionalities for items
-- add compact-combat mode
-- add parry functionality
-- extensive css updates for actor- and item-sheets
-
-## 1.0.1
-- Hotfix for discovered minor bugs in character sheet (#78)
-
-## 1.1.0
-- Release final version for Foundry 13 (v13.351)
+## 1.1.32
+- Preserves the original sheet structure and all original tabs, including Magic.
+- Restores compact vertical side tabs; no large horizontal main navigation.
+- Applies a restrained spacing reduction to the original layout.
+- Uses the generated WOFF2 icon family for the five existing primary side-tab icons.
+- Updates the existing character banner asset in place.
+- No actor data schema, game rules, or existing feature handlers intentionally changed.
 
 
-## 1.1.5
-- Fixed untranslated HTBAH labels with case-insensitive lookup and clean localized fallbacks.
-- Added German labels for new Action, Knowledge, and Social entries.
-- Restored the character sheet's external tab navigation by allowing window-content overflow.
-- Resized the initiative/header area as a responsive four-column grid so all four slots remain visible.
-
-## [1.1.13] - 2026-11-21
-
-### Fixed
-- Removed the separate Foundry ContextMenu instance from damage application, avoiding its failing close-animation lifecycle.
-- Bound the damage action directly to each ChatMessage HTMLElement supplied by `renderChatMessageHTML`.
-- Added a native HTML right-click menu for damage messages. The damage action does not use `getChatMessageContextOptions`, the Foundry `ContextMenu` class, or the deprecated `renderChatMessage` hook.
-- Added localized error feedback if applying damage fails.
+## 1.1.33
+- Applies a restrained Edgar Allan Poe / Victorian colour treatment to the original character sheet.
+- Replaces the bright tree banner with a moody, misty Victorian city panorama and a low-contrast continuation behind the sheet body.
+- Separates the Handeln, Wissen and Soziales headers more clearly from their underlying ability lists without changing the three-column structure.
+- Uses the WOFF2 interface font for the five compact vertical tabs and the three skill-set headings.
+- Preserves the original vertical side-tab navigation and existing actor data, rules, item types and feature handlers.
 
 
-## [1.1.15] - 2026-11-21
+## 1.1.43
+- Rebuilt from the 1.1.41 baseline; does not include the 1.1.42 roll changes.
+- Standard Failure ability checks alone can offer a right-click Eureka reroll. Critical Failure, Critical Success, and Success are never eligible.
+- Added distinct chat outcome colors and leading exclamation marks for critical outcomes.
+- Reserved fixed space for Eureka counters and the category D20 icons so resizing cannot squeeze them over their labels.
 
-### Added
-- 80 additional original monochrome SVG item silhouettes across the existing weapon, consumable, armor, tool, and item types.
-- Search fields in the item creation and item editing icon galleries.
-- Local SVG assets; no runtime network dependency.
-
-### Unchanged
-- Existing five Item document types and existing inventory layout.
-- Existing damage application, chat context action, and combat logic.
-
-
-## [1.1.16] - 2026-11-21
-
-### Fixed
-- Item sheets can be resized again; removed fixed 570x450 pixel min/max dimensions.
-- The item header icon opens the system SVG gallery instead of the Foundry file browser.
-- Added a separate image-file picker action to preserve normal Item image editing.
-- Replaced the narrow inline SVG list with a larger searchable gallery dialog for existing Items.
-- Improved item sheet flex sizing and typography space at different window sizes.
-
-### Changed
-- Simplified consumable SVG choices to broad categories: potion, vial, food, poison, medicine, and bandage.
-- Old consumable SVG files remain in the package so previously assigned icon paths continue to work.
-- Weapon, armor, tool, and general item icon catalogs remain unchanged.
+## 1.1.44
+- Restore reliable drag-and-drop of weapon Items into the header weapon slot, including importing external/compendium weapons into the actor before assigning them.
+- Display the selected ability name as compact text in the ability header slot, with font size adjusted to the name length.
+- Allow Handeln/Wissen/Soziales category headings to be dragged into the Parade slot; the selected category is displayed with its current modifier and rolls through the parry roll dialog.
+- Keep existing ability-item parry selection compatible and make the slot choices mutually exclusive.
 
 
-## [1.1.17] - 2026-11-21
-
-### Added
-- Added a dedicated Magic tab to character sheets with a character-owned magic ability list and Mana pool display.
-- Added a separate `magic` Item type with configurable mana cost, optional roll, and optional armor effect.
-- Added a local monochrome SVG library for elemental and general magical abilities.
-- Added chat-message actions to deduct mana from the caster and apply configured magic effects to the T-targeted Actor.
-- Added round-based armor effects using Foundry ActiveEffect duration tracking; duration 0 is indefinite until manually removed.
-- Added ten local monochrome magic SVGs for fire, water, air, earth, aether, protection, healing, illusion, telekinesis, and summoning.
-
-### Changed
-- Extended calculated armor to include active magical armor bonuses without overwriting the character's base armor attribute; manual NPC armor is also retained beneath temporary bonuses.
-- Magic effects require exactly one T-targeted character when the ability is used, and the target snapshot is stored with the ChatMessage.
-- Optional magic rolls include their configured roll bonus and show the captured target in the ChatMessage.
-- Added the Magic tab's plus-button flow while leaving the five existing inventory item types unchanged.
-- The Effects tab displays the ActiveEffect's remaining duration label.
+## 1.1.45
+- Fixed Handeln/Wissen/Soziales category drag sources and Parade drop target using capture-phase handlers and a drag-state fallback when Foundry wrappers strip custom MIME data.
+- Added bounded multi-line header labels with adaptive font sizing for long ability and weapon names. Labels wrap within their slot and are clipped to a three-line maximum without crossing borders.

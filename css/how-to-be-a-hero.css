@@ -476,7 +476,7 @@ item-list-controls search .filter-control:hover:not(.disabled),
   height: 300px;
   border-radius: 5px 5px 0 0;
   opacity: 0.95;
-  background: url("../ui/character-sheet-imgs/banner-character-whitetree.webp") no-repeat top center / cover;
+  background: url("../ui/character-sheet-imgs/banner-poe-moonlit.webp") no-repeat top center / cover;
   -webkit-mask-image: linear-gradient(to bottom, black, transparent);
   mask-image: linear-gradient(to bottom, black, transparent);
 }
@@ -529,28 +529,30 @@ item-list-controls search .filter-control:hover:not(.disabled),
 /*  Rollable items                    */
 /* ---------------------------------- */
 
-/* Add d20 indicator for rollable content */
+/* Use the exact D20 cut-out from the user-provided reference image for rollable content. */
 /* Generic rollable indicator for all rollable elements */
 .how-to-be-a-hero .rollable {
   position: relative;
 }
 
 .how-to-be-a-hero .rollable::after {
-  content: "\f6cf";  /* d20 icon */
-  font-family: var(--font-awesome);
-  font-weight: bold;
+  content: "";
+  display: block;
   position: absolute;
-  font-size: 17px;
-  color: var(--htbah-color-gold);
-  text-shadow: 0 0 3px var(--color-shadow-dark);
-  transition: all 0.2s ease;
+  width: 18px;
+  height: 18px;
+  background: url("../ui/icons/dice/d20-face-20.png") center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
   pointer-events: none;
 }
 
 .how-to-be-a-hero .rollable:hover::after {
   opacity: 1;
-  transform: scale(1.1);
-  text-shadow: 0 0 6px var(--htbah-color-gold);
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 4px rgba(176, 88, 136, 0.85));
 }
 
 /* Specific positioning for different contexts */
@@ -597,7 +599,7 @@ item-list-controls search .filter-control:hover:not(.disabled),
   right: 8px;
 }
 
-/* Ensure the d20 icon doesn't appear on rollable controls */
+/* Ensure the roll marker does not appear on rollable controls. */
 .how-to-be-a-hero .item-controls .rollable::after,
 .how-to-be-a-hero .deletion-control.rollable::after,
 .how-to-be-a-hero button.rollable::after {
@@ -2414,19 +2416,39 @@ item-list-controls search .filter-control:hover:not(.disabled),
   text-shadow: 0 0 8px var(--htbah-color-gold);
 }
 
-/* D20 Icon Styling */
-.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .fa-dice-d20 {
-  font-size: 2rem;
-  color: var(--htbah-color-groove);
-  text-shadow: 0 0 8px var(--htbah-shadow-45);
-  transition: all 0.2s ease;
+/* Larger, self-contained 3D initiative die with a pentagram face. */
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(3.2rem, 4.2vw, 4.1rem);
+  height: clamp(3.2rem, 4.2vw, 4.1rem);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .fa-dice-d20:hover {
-  color: var(--htbah-color-gold);
-  transform: scale(1.1);
-  text-shadow: 0 0 12px var(--htbah-color-gold);
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+}
+
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-button:hover:not(:disabled),
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-button:focus-visible {
+  transform: translateY(-2px) scale(1.08);
+  filter: drop-shadow(0 0 7px var(--htbah-color-gold));
+  outline: none;
+}
+
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-button:disabled {
+  cursor: default;
+  opacity: 0.72;
 }
 
 /* Right Column */
@@ -3196,9 +3218,15 @@ item-list-controls search .filter-control:hover:not(.disabled),
   display: none;
 }
 .how-to-be-a-hero.sheet.actor.character .sheet-body .sidebar .card .stats .lozenges .lozenge.rollable:hover .value::before {
-  content: "\f6cf";
-  font-family: var(--font-awesome);
-  text-shadow: 0 0 8px var(--color-shadow-primary);
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.18em;
+  background: url("../ui/icons/dice/d20-face-20.png") center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  filter: drop-shadow(0 0 4px rgba(176, 88, 136, 0.85));
 }
 .how-to-be-a-hero.sheet.actor.character .sheet-body .sidebar .card .meter-group {
   padding: 0 0.5rem;
@@ -3727,7 +3755,7 @@ item-list-controls search .filter-control:hover:not(.disabled),
   display: block;
   width: 100%;
   position: relative;
-  padding-right: 30px;  /* Space for the d20 icon */
+  padding-right: 30px;  /* Space for the roll marker */
 }
 
 /* Adjust the rollable icon positioning specifically for skillSet checks */
@@ -5394,6 +5422,37 @@ item-list-controls search .filter-control:hover:not(.disabled),
   overflow-wrap: anywhere;
   line-height: 1.2;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 0.65vw, 9px);
+}
+
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-value {
+  display: inline-flex;
+  flex: 0 0 clamp(25px, 2.2vw, 31px);
+  width: clamp(25px, 2.2vw, 31px);
+  height: clamp(25px, 2.2vw, 31px);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: #050505;
+  color: #fff;
+  font-family: var(--htbah-font-roboto-condensed);
+  font-size: clamp(11px, 0.88vw, 14px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-button:hover,
@@ -5678,7 +5737,7 @@ item-list-controls search .filter-control:hover:not(.disabled),
   overflow: visible;
   flex: 0 1 55%;
   box-sizing: border-box;
-  padding-right: 30px; /* Reserve a separate lane for the d20 icon. */
+  padding-right: 30px; /* Reserve a separate lane for the roll marker. */
 }
 
 .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .item-name h3 {
@@ -5792,4 +5851,3065 @@ item-list-controls search .filter-control:hover:not(.disabled),
   min-width: 1.5rem;
   text-align: center;
   color: var(--htbah-color-blue-gray-3);
+}
+
+/* Compact, keyboard-friendly inventory destination picker. */
+.htbah-move-item-dialog .htbah-move-item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0.5rem;
+}
+
+.htbah-move-item-dialog .htbah-move-item-form p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.htbah-move-item-dialog .htbah-move-item-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.htbah-move-item-dialog .htbah-move-item-form select {
+  width: 100%;
+  min-height: 2.4rem;
+}
+
+.htbah-move-item-dialog .htbah-move-item-form .form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+
+/* Compact skill-set totals sit in independent circles beside each roll button. */
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 0.6vw, 10px);
+  min-width: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-button {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 148px;
+  margin: 0;
+}
+
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-value {
+  position: static;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  background: #050505;
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+
+/* Roll-result die: SVG only. All other UI and item icons use the WOFF2 font. */
+.fa-dice-d20 {
+  display: inline-block !important;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.18em;
+  color: var(--htbah-color-gold, #c5a873) !important;
+  font-size: inherit;
+}
+
+.fa-dice-d20::before {
+  content: "" !important;
+  display: block !important;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  background: url("../ui/icons/dice/d20-face-20.png") center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+
+.fa-dice-d20.htbah-dice-critical-failure {
+  color: #c65a5a !important;
+}
+
+
+/* User-provided D20 miniature: a dedicated roll target before each ability. */
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button {
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  min-height: 27px;
+  margin: 0;
+  padding: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button img {
+  display: block;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8));
+  transition: transform .15s ease, filter .15s ease;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button:hover img,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button:focus-visible img {
+  transform: scale(1.13);
+  filter: drop-shadow(0 0 4px rgba(194, 164, 104, .95));
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button:focus-visible {
+  outline: 1px solid var(--htbah-color-gold, #c7b68e);
+  outline-offset: 2px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .item-name {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: 0;
+  cursor: default;
+}
+
+
+/* v1.1.32: compact original UI — layout, navigation and functionality preserved. */
+.how-to-be-a-hero.sheet.actor.character .sheet-body .main-content {
+  padding: 17px 18px 20px;
+  gap: 8px;
+}
+.how-to-be-a-hero.sheet.actor.character nav.tabs {
+  gap: 3px;
+}
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item,
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item.active,
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item:hover {
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+}
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item .htbah-font-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .sidebar > * + * {
+  margin-top: 8px;
+}
+.how-to-be-a-hero .tab.inventory .items-section .item {
+  min-height: 34px;
+  padding-block: 2px;
+}
+.how-to-be-a-hero .tab.inventory .items-section .items-header {
+  min-height: 30px;
+}
+@font-face {
+  font-family: "HTBAH Interface & Item Icons";
+  src: url("../fonts/htbah-interface-icons-v1.1.40.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.htbah-font-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  font-family: "HTBAH Interface & Item Icons";
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  speak: never;
+}
+.htbah-font-icon--gear::before { content: "\E000"; }
+.htbah-font-icon--bag::before { content: "\E001"; }
+.htbah-font-icon--bolt::before { content: "\E002"; }
+.htbah-font-icon--wand::before { content: "\E003"; }
+.htbah-font-icon--feather::before { content: "\E004"; }
+.htbah-font-icon--swords::before { content: "\E005"; }
+.htbah-font-icon--sword::before { content: "\E006"; }
+.htbah-font-icon--shield::before { content: "\E007"; }
+.htbah-font-icon--heart::before { content: "\E008"; }
+.htbah-font-icon--hourglass::before { content: "\E009"; }
+.htbah-font-icon--dice::before { content: "\E00A"; }
+.htbah-font-icon--book::before { content: "\E00B"; }
+.htbah-font-icon--book-open::before { content: "\E00C"; }
+.htbah-font-icon--scroll::before { content: "\E00D"; }
+.htbah-font-icon--wrench::before { content: "\E00E"; }
+.htbah-font-icon--search::before { content: "\E00F"; }
+.htbah-font-icon--plus::before { content: "\E010"; }
+.htbah-font-icon--minus::before { content: "\E011"; }
+.htbah-font-icon--edit::before { content: "\E012"; }
+.htbah-font-icon--trash::before { content: "\E013"; }
+.htbah-font-icon--eye::before { content: "\E014"; }
+.htbah-font-icon--person::before { content: "\E015"; }
+.htbah-font-icon--group::before { content: "\E016"; }
+.htbah-font-icon--speech::before { content: "\E017"; }
+.htbah-font-icon--brain::before { content: "\E018"; }
+.htbah-font-icon--hand::before { content: "\E019"; }
+.htbah-font-icon--social::before { content: "\E01A"; }
+.htbah-font-icon--knowledge::before { content: "\E01B"; }
+.htbah-font-icon--action::before { content: "\E01C"; }
+.htbah-font-icon--armor::before { content: "\E01D"; }
+.htbah-font-icon--potion::before { content: "\E01E"; }
+.htbah-font-icon--key::before { content: "\E01F"; }
+.htbah-font-icon--coin::before { content: "\E020"; }
+.htbah-font-icon--map::before { content: "\E021"; }
+.htbah-font-icon--compass::before { content: "\E022"; }
+.htbah-font-icon--lock::before { content: "\E023"; }
+.htbah-font-icon--unlocked::before { content: "\E024"; }
+.htbah-font-icon--arrow-up::before { content: "\E025"; }
+.htbah-font-icon--arrow-down::before { content: "\E026"; }
+.htbah-font-icon--chevron::before { content: "\E027"; }
+.htbah-font-icon--filter::before { content: "\E028"; }
+.htbah-font-icon--sort::before { content: "\E029"; }
+.htbah-font-icon--star::before { content: "\E02A"; }
+.htbah-font-icon--skull::before { content: "\E02B"; }
+.htbah-font-icon--raven::before { content: "\E02C"; }
+.htbah-font-icon--moon::before { content: "\E02D"; }
+.htbah-font-icon--flask::before { content: "\E02E"; }
+.htbah-font-icon--bandage::before { content: "\E02F"; }
+.htbah-font-icon--backpack::before { content: "\E030"; }
+.htbah-font-icon--helmet::before { content: "\E031"; }
+.htbah-font-icon--ring::before { content: "\E032"; }
+.htbah-font-icon--lantern::before { content: "\E033"; }
+.htbah-font-icon--hammer::before { content: "\E034"; }
+.htbah-font-icon--bow::before { content: "\E035"; }
+.htbah-font-icon--crossbow::before { content: "\E036"; }
+.htbah-font-icon--dagger::before { content: "\E037"; }
+.htbah-font-icon--axe::before { content: "\E038"; }
+.htbah-font-icon--staff::before { content: "\E039"; }
+.htbah-font-icon--torch::before { content: "\E03A"; }
+.htbah-font-icon--document::before { content: "\E03B"; }
+.htbah-font-icon--folder::before { content: "\E03C"; }
+.htbah-font-icon--close::before { content: "\E03D"; }
+.htbah-font-icon--check::before { content: "\E03E"; }
+
+
+/* v1.1.33 — Poe/Victorian finish on the original sheet structure.
+   Keeps the three skill-set columns and the original vertical side navigation. */
+.how-to-be-a-hero.sheet.actor.character {
+  --htbah-sheet-header-height: 164px;
+  --htbah-color-black: #111116;
+  --htbah-color-dark: #211f23;
+  --htbah-color-dark-gray: #1d1c22;
+  --htbah-color-blue-gray-1: #29272e;
+  --htbah-color-blue-gray-2: #343139;
+  --htbah-color-blue-gray-3: #6b6262;
+  --htbah-color-iron-gray: #3a3438;
+  --htbah-color-light-gray: #29262c;
+  --htbah-color-blue-white: #f0e8dd;
+  --htbah-color-faint: #b7aa9a;
+  --htbah-color-beige: #ded0bc;
+  --htbah-color-tan: #c9bba8;
+  --htbah-color-gold: #c5a873;
+  --htbah-color-gold-rgb: 197, 168, 115;
+  --htbah-color-maroon: #702c39;
+  --htbah-color-hd-1: #38252d;
+  --htbah-color-hd-2: #682b38;
+  --htbah-color-hd-3: #4a202b;
+  --htbah-color-card: #302d33;
+  --htbah-color-parchment: #36323a;
+  --htbah-background-card: #343139;
+  --htbah-background-parchment: #36323a;
+  --htbah-border-gold: 1px solid rgba(197, 168, 115, .78);
+  --filigree-background-color: #343139;
+  --filigree-border-color: #8d795c;
+  --filigree-drop-shadow: drop-shadow(0 2px 6px rgba(0, 0, 0, .35));
+  --color-text-dark-primary: #f0e8dd;
+  --color-text-dark-secondary: #d3b987;
+  --color-text-dark-5: #d3b987;
+}
+
+/* Poe landscape replaces the overly bright white-tree banner. */
+.how-to-be-a-hero.sheet.actor.character .window-content {
+  background: #1d1c22;
+  color: #f0e8dd;
+}
+.how-to-be-a-hero.sheet.actor.character .window-content::before {
+  height: 310px;
+  opacity: 1;
+  background:
+    linear-gradient(90deg, rgba(20, 20, 25, .78) 0%, rgba(20, 20, 25, .48) 45%, rgba(20, 20, 25, .18) 100%),
+    url("../ui/character-sheet-imgs/banner-poe-moonlit.webp") no-repeat center 45% / cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.92) 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.92) 68%, transparent 100%);
+}
+.how-to-be-a-hero.sheet.actor.character.compact .window-content::before {
+  height: var(--htbah-sheet-header-height);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.82) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.82) 100%);
+}
+
+/* The content gets a quiet, low-contrast continuation of the same atmosphere. */
+.how-to-be-a-hero.sheet.actor.character .sheet-body {
+  background:
+    linear-gradient(rgba(28, 27, 33, .91), rgba(28, 27, 33, .94)),
+    url("../ui/character-sheet-imgs/banner-poe-moonlit.webp") no-repeat center 58% / cover;
+  border-top: 1px solid rgba(197, 168, 115, .34);
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .main-content {
+  padding: 15px 16px 18px;
+  gap: 9px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .sidebar {
+  gap: 10px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .sidebar .card,
+.how-to-be-a-hero.sheet.actor.character .sheet-body .sidebar .card .stats {
+  color: #efe6d9;
+}
+
+/* Three independent Handeln/Wissen/Soziales cards: header and skill rows are
+   visibly separated while retaining the original filigree-box components. */
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container.skillSets {
+  gap: 16px;
+  margin-top: 8px;
+  align-items: flex-start;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category {
+  gap: 12px;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSets.header {
+  display: block;
+  margin: 0;
+  min-height: 50px;
+  --filigree-background-color: linear-gradient(110deg, #39252d 0%, #63303a 58%, #43262e 100%);
+  --filigree-border-color: #c5a873;
+  --filigree-drop-shadow: drop-shadow(0 2px 5px rgba(0,0,0,.42));
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header) {
+  display: block;
+  min-height: 300px;
+  --filigree-background-color: linear-gradient(180deg, rgba(53,49,57,.98), rgba(39,37,43,.98));
+  --filigree-border-color: #71665e;
+  --filigree-drop-shadow: drop-shadow(0 2px 5px rgba(0,0,0,.3));
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details filigree-box > .header-content {
+  min-height: 50px;
+  padding: 7px 12px 6px;
+  align-items: center;
+  border-bottom: 1px solid rgba(223, 195, 145, .24);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details filigree-box > .header-content > h3 {
+  flex: 1 1 56%;
+  margin: 0;
+  flex-direction: row;
+  align-items: center;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details filigree-box > .header-content > h3 > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: #f3e7d4;
+  font-size: 17px;
+  line-height: 1.15;
+  letter-spacing: .02em;
+}
+.how-to-be-a-hero.sheet.actor.character .skillset-heading-icon {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  font-size: 19px;
+  color: #d7bd8c;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details filigree-box > .header-content > .total-column {
+  color: #f4e8d7;
+  border-right-color: rgba(215, 189, 140, .34);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .items-list.skillSet-list {
+  min-height: 300px;
+  padding: 8px 11px 6px;
+  color: #e9dfd2;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .items-list .item {
+  min-height: 29px;
+  margin-bottom: 7px;
+  padding: 3px 4px;
+  border-bottom: 1px solid rgba(205, 190, 171, .18);
+  align-items: center;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .items-list .item:last-of-type {
+  border-bottom: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .items-list .item-name h3 {
+  color: #eee5d9;
+  font-size: 15px;
+  font-weight: 600;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .items-list .item-ability-value,
+.how-to-be-a-hero.sheet.actor.character .tab.details .items-list .item-total {
+  color: #e2d4c2;
+  font-size: 15px;
+  border-right-color: rgba(205, 190, 171, .3);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .items-list .item-control {
+  color: #c6b28f;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .items-list .item-control:hover {
+  color: #f0d7a8;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list .item-create {
+  margin-top: 5px;
+  padding: 6px 4px;
+  color: #d6bd91;
+  border-top: 1px solid rgba(205, 190, 171, .18);
+}
+
+/* Keep the original slim vertical side tabs, but make each tab distinct. */
+.how-to-be-a-hero.sheet.actor.character nav.tabs {
+  top: calc(var(--htbah-sheet-header-height) + 1.2rem);
+  gap: 6px;
+  padding: 5px 0;
+}
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item {
+  width: 44px;
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  margin-left: -10px;
+  padding-right: 11px;
+  background: linear-gradient(100deg, #27252b 0%, #3b3336 100%);
+  color: #d7c6a9;
+  border: 1px solid rgba(154, 129, 89, .65);
+  border-left: 1px solid rgba(154, 129, 89, .35);
+  border-radius: 0 6px 6px 0;
+  box-shadow: 1px 2px 4px rgba(0,0,0,.34);
+}
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item.active,
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item:hover {
+  margin-left: 0;
+  width: 44px;
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  background: linear-gradient(100deg, #552733 0%, #753341 100%);
+  color: #f2e4cd;
+  border-color: #d1b27b;
+  box-shadow: 0 0 5px rgba(197,168,115,.32);
+}
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item::after {
+  inset: 3px 3px 3px 0;
+  border-color: rgba(220, 193, 145, .62);
+  border-radius: 0 4px 4px 0;
+}
+.how-to-be-a-hero.sheet.actor.character nav.tabs > .item .htbah-font-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  font-size: 19px;
+  color: currentColor;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+
+/* Readability for descriptions, controls and labels throughout the sheet. */
+.how-to-be-a-hero.sheet.actor.character .sheet-body,
+.how-to-be-a-hero.sheet.actor.character .sheet-body label,
+.how-to-be-a-hero.sheet.actor.character .sheet-body h3,
+.how-to-be-a-hero.sheet.actor.character .sheet-body .label {
+  color: #ece3d7;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body input,
+.how-to-be-a-hero.sheet.actor.character .sheet-body textarea,
+.how-to-be-a-hero.sheet.actor.character .sheet-body select {
+  color: #f0e8dd;
+  border-color: rgba(190, 166, 128, .48);
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body input:focus,
+.how-to-be-a-hero.sheet.actor.character .sheet-body textarea:focus,
+.how-to-be-a-hero.sheet.actor.character .sheet-body select:focus {
+  border-color: #c5a873;
+  box-shadow: 0 0 0 1px rgba(197,168,115,.22);
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .items-list,
+.how-to-be-a-hero.sheet.actor.character .sheet-body .items-list .item-name {
+  color: #e9dfd2;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .items-list .item-name:hover {
+  color: #f2d9a9;
+}
+
+/* The embedded WOFF2 icon family covers navigation, skills, item and magic catalog artwork. */
+.htbah-font-icon {
+  font-family: "HTBAH Interface & Item Icons" !important;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* -------------------------------------------------------------------------
+   v1.1.34: practical fixes based on in-Foundry screenshots.
+   Keeps the original sheet structure; no new tabs or data fields are added.
+   ------------------------------------------------------------------------- */
+
+/* The three skill-set columns share one grid row. Their headers have a fixed
+   height so the three lists never start at different vertical positions. */
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch !important;
+  justify-content: stretch;
+  gap: clamp(7px, 0.8vw, 14px);
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .center,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .left,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .right {
+  display: flex;
+  flex: initial;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category {
+  display: grid !important;
+  grid-template-rows: 54px minmax(0, 1fr);
+  align-content: stretch;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header {
+  display: block;
+  box-sizing: border-box;
+  height: 54px;
+  min-height: 54px;
+  max-height: 54px;
+  margin: 0 !important;
+  width: 100%;
+  --filigree-background-color: linear-gradient(110deg, #432b32 0%, #713945 58%, #4b2932 100%);
+  --filigree-border-color: #bda273;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header) {
+  display: block;
+  box-sizing: border-box;
+  min-height: 360px;
+  height: 100%;
+  margin: 0;
+  width: 100%;
+  --filigree-background-color: linear-gradient(180deg, rgba(47,45,51,.98), rgba(34,33,39,.98));
+  --filigree-border-color: #766b62;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header > .header-content {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 54px;
+  min-height: 54px;
+  max-height: 54px;
+  padding: 5px 10px;
+  margin: 0;
+  border-bottom: 1px solid rgba(226, 205, 168, .34);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header > .header-content > h3 {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header > .header-content > h3 > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  width: auto;
+  color: #f5ead8 !important;
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header .total-column {
+  flex: 0 0 48px;
+  width: 48px;
+  color: #fff0dd !important;
+  border-right: 1px solid rgba(226, 205, 168, .34);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .eureka-column {
+  min-width: 0;
+  flex: 0 0 auto;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header) .skillSet-list {
+  box-sizing: border-box;
+  min-height: 350px;
+  height: 100%;
+  padding: 8px 9px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list > .item {
+  display: flex;
+  align-items: center;
+  min-height: 29px;
+  margin: 0 0 5px;
+  gap: 4px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list > .item .item-name,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list > .item .item-ability-value,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list > .item .item-total,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list > .item .item-controls {
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  .how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container {
+    gap: 6px;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header) .skillSet-list {
+    padding-inline: 5px;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list .item-name h3 {
+    font-size: 13px;
+  }
+}
+
+/* Make item categories separate, aligned panels. Consumables get their own
+   clearly labelled card without altering the existing search/filter logic. */
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .inventory-element {
+  gap: 10px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  grid-auto-flow: row;
+  align-items: start;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+  overflow: auto;
+  padding: 2px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 5px 7px 7px;
+  border: 1px solid rgba(190, 163, 122, .52);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(55,51,57,.96), rgba(37,36,42,.98));
+  box-shadow: 0 2px 6px rgba(0,0,0,.24);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header {
+  min-height: 30px;
+  border: 1px solid rgba(190, 163, 122, .5);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #452a32, #713641);
+  color: #fff0dd;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section[data-type="consumable"] .items-header,
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section[data-inventory-category="consumable"] .items-header {
+  background: linear-gradient(90deg, #51313a, #7d3c45);
+  border-color: #c99e80;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-list {
+  min-width: 0;
+  padding: 3px 1px 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item {
+  min-height: 34px;
+  padding: 3px 2px;
+  margin: 0;
+  border-bottom: 1px solid rgba(220, 207, 190, .16);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item:last-child {
+  border-bottom: 0;
+}
+
+/* Use the font glyph instead of a catalog SVG wherever the glyph mapping exists. */
+.how-to-be-a-hero .item-font-icon {
+  display: inline-flex;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 4px;
+  color: #c9ab77;
+  font-size: 25px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.55));
+}
+.how-to-be-a-hero .header-item-font-icon {
+  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  align-items: center;
+  justify-content: center;
+  color: #e4c995;
+  font-size: 42px;
+}
+.how-to-be-a-hero .magic-font-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  color: #d7bc8d;
+  font-size: 35px;
+}
+.htbah-item-gallery-font-icon {
+  width: 34px;
+  height: 34px;
+  font-size: 30px;
+  color: #c9ab77;
+}
+
+/* The compact roll buttons were inheriting the dark parchment variable as
+   foreground. Force a readable foreground regardless of Foundry theme. */
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-button,
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-label {
+  color: #fff5e8 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.75);
+}
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-button {
+  background: linear-gradient(90deg, #4a2932, #753744) !important;
+  border: 1px solid #c5a873 !important;
+}
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-value {
+  background: #101014 !important;
+  color: #fff !important;
+  border-color: #e5d6bb !important;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-header,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .drop,
+.how-to-be-a-hero.sheet.actor.character .sheet-body .label,
+.how-to-be-a-hero.sheet.actor.character .sheet-body label {
+  color: #f1e7d8;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body input,
+.how-to-be-a-hero.sheet.actor.character .sheet-body textarea,
+.how-to-be-a-hero.sheet.actor.character .sheet-body select {
+  color: #f4ebdf;
+  background-color: #2a282e;
+}
+
+/* Foundry light theme: switch the sheet panels and all text to a light surface
+   with dark ink. Selected burgundy controls remain white-on-burgundy. */
+body.theme-light .how-to-be-a-hero.sheet.actor.character,
+.theme-light .how-to-be-a-hero.sheet.actor.character {
+  --htbah-color-black: #201d1a;
+  --htbah-color-dark: #f4f0e9;
+  --htbah-color-dark-gray: #f4f0e9;
+  --htbah-color-blue-gray-1: #e5dfd5;
+  --htbah-color-blue-gray-2: #fffdf8;
+  --htbah-color-blue-gray-3: #8d8174;
+  --htbah-color-iron-gray: #e7e0d6;
+  --htbah-color-light-gray: #f9f6f0;
+  --htbah-color-blue-white: #211e1a;
+  --htbah-color-faint: #71685f;
+  --htbah-color-beige: #25211d;
+  --htbah-color-tan: #3f3933;
+  --htbah-color-gold: #8b6a36;
+  --htbah-color-gold-rgb: 139, 106, 54;
+  --htbah-color-card: #fffdf8;
+  --htbah-color-parchment: #fffdf8;
+  --htbah-background-card: #fffdf8;
+  --htbah-background-parchment: #fffdf8;
+  --color-text-dark-primary: #211e1a;
+  --color-text-dark-secondary: #51483d;
+  --filigree-background-color: #fffdf8;
+  --filigree-border-color: #9c8154;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .window-content,
+.theme-light .how-to-be-a-hero.sheet.actor.character .window-content {
+  background: #f3efe8 !important;
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-body,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-body {
+  background: linear-gradient(rgba(247,243,235,.94), rgba(247,243,235,.96)),
+              url("../ui/character-sheet-imgs/banner-poe-moonlit.webp") no-repeat center 58% / cover !important;
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-body :is(h1,h2,h3,h4,label,p,span,div,a,li),
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-body :is(h1,h2,h3,h4,label,p,span,div,a,li) {
+  color: #211e1a;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-body :is(input,textarea,select),
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-body :is(input,textarea,select) {
+  color: #211e1a !important;
+  background: #fffdf8 !important;
+  border-color: #9a8b79 !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header),
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header) {
+  --filigree-background-color: #fffdf8;
+  --filigree-border-color: #a28a62;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list .item-name h3,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list .item-name h3,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list .item-ability-value,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list .item-ability-value,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list .item-total,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list .item-total {
+  color: #25211d !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-button,
+.theme-light .how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-button {
+  background: #fffdf8 !important;
+  color: #211e1a !important;
+  text-shadow: none !important;
+  border-color: #92764b !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-label,
+.theme-light .how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-label {
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-value,
+.theme-light .how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-value {
+  background: #fffdf8 !important;
+  color: #211e1a !important;
+  border-color: #92764b !important;
+}
+
+/* Chat is deliberately independent of the selected Foundry theme: chat text
+   and message content are always black on a light message surface. */
+#chat .chat-log .message,
+#chat .chat-log .message :is(p,span,div,h1,h2,h3,strong,em,a,small,time),
+#chat .chat-log .message-content,
+#chat .chat-log .message-header,
+#chat .chat-log .message-sender,
+#chat .chat-log .message-metadata {
+  color: #111 !important;
+}
+#chat .chat-log .message,
+#chat .chat-log .message-content {
+  background-color: #faf8f3 !important;
+}
+#chat .chat-log .message a {
+  color: #164b78 !important;
+  text-decoration: underline;
+}
+
+
+/* Light theme panels also switch their burgundy section headings to pale
+   surfaces, so the enforced dark text remains high-contrast. */
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header {
+  --filigree-background-color: linear-gradient(110deg, #f1e7d8 0%, #e8dccb 100%);
+  --filigree-border-color: #9c8154;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header .header-content > h3 > a,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header .header-content > h3 > a,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header .total-column,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header .total-column {
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section {
+  background: #fffdf8 !important;
+  border-color: #a28a62;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header {
+  background: #eee5d8 !important;
+  border-color: #a28a62 !important;
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-name,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-name .title,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-name,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-name .title {
+  color: #211e1a !important;
+}
+
+/* SVG catalog items are embedded as real glyphs in the WOFF2 font. */
+.htbah-font-icon--item-3d-hammer::before { content: "\E100"; }
+.htbah-font-icon--item-abacus::before { content: "\E101"; }
+.htbah-font-icon--item-alarm-clock::before { content: "\E102"; }
+.htbah-font-icon--item-amulet::before { content: "\E103"; }
+.htbah-font-icon--item-antidote::before { content: "\E104"; }
+.htbah-font-icon--item-apple::before { content: "\E105"; }
+.htbah-font-icon--item-armor-vest::before { content: "\E106"; }
+.htbah-font-icon--item-arrow::before { content: "\E107"; }
+.htbah-font-icon--item-axe::before { content: "\E108"; }
+.htbah-font-icon--item-backpack::before { content: "\E109"; }
+.htbah-font-icon--item-balance-scale::before { content: "\E10A"; }
+.htbah-font-icon--item-bandage::before { content: "\E10B"; }
+.htbah-font-icon--item-barrel::before { content: "\E10C"; }
+.htbah-font-icon--item-bedroll::before { content: "\E10D"; }
+.htbah-font-icon--item-bell::before { content: "\E10E"; }
+.htbah-font-icon--item-bellows::before { content: "\E10F"; }
+.htbah-font-icon--item-binoculars::before { content: "\E110"; }
+.htbah-font-icon--item-blowpipe::before { content: "\E111"; }
+.htbah-font-icon--item-book-cover::before { content: "\E112"; }
+.htbah-font-icon--item-book::before { content: "\E113"; }
+.htbah-font-icon--item-boots::before { content: "\E114"; }
+.htbah-font-icon--item-bottle::before { content: "\E115"; }
+.htbah-font-icon--item-bow::before { content: "\E116"; }
+.htbah-font-icon--item-box::before { content: "\E117"; }
+.htbah-font-icon--item-bracers::before { content: "\E118"; }
+.htbah-font-icon--item-bread::before { content: "\E119"; }
+.htbah-font-icon--item-buckler::before { content: "\E11A"; }
+.htbah-font-icon--item-candle::before { content: "\E11B"; }
+.htbah-font-icon--item-carrot::before { content: "\E11C"; }
+.htbah-font-icon--item-chain-coif::before { content: "\E11D"; }
+.htbah-font-icon--item-chainmail::before { content: "\E11E"; }
+.htbah-font-icon--item-cheese::before { content: "\E11F"; }
+.htbah-font-icon--item-chest-armor::before { content: "\E120"; }
+.htbah-font-icon--item-chicken-leg::before { content: "\E121"; }
+.htbah-font-icon--item-chisel::before { content: "\E122"; }
+.htbah-font-icon--item-cloak::before { content: "\E123"; }
+.htbah-font-icon--item-coin-stack::before { content: "\E124"; }
+.htbah-font-icon--item-coin::before { content: "\E125"; }
+.htbah-font-icon--item-compass::before { content: "\E126"; }
+.htbah-font-icon--item-cooking-pot::before { content: "\E127"; }
+.htbah-font-icon--item-corn::before { content: "\E128"; }
+.htbah-font-icon--item-crate::before { content: "\E129"; }
+.htbah-font-icon--item-crossbow::before { content: "\E12A"; }
+.htbah-font-icon--item-crown::before { content: "\E12B"; }
+.htbah-font-icon--item-cuirass::before { content: "\E12C"; }
+.htbah-font-icon--item-dagger::before { content: "\E12D"; }
+.htbah-font-icon--item-dart::before { content: "\E12E"; }
+.htbah-font-icon--item-dice::before { content: "\E12F"; }
+.htbah-font-icon--item-dried-herbs::before { content: "\E130"; }
+.htbah-font-icon--item-face-mask::before { content: "\E131"; }
+.htbah-font-icon--item-feather::before { content: "\E132"; }
+.htbah-font-icon--item-fish::before { content: "\E133"; }
+.htbah-font-icon--item-fishing-rod::before { content: "\E134"; }
+.htbah-font-icon--item-flail::before { content: "\E135"; }
+.htbah-font-icon--item-flask::before { content: "\E136"; }
+.htbah-font-icon--item-flintlock-pistol::before { content: "\E137"; }
+.htbah-font-icon--item-flute::before { content: "\E138"; }
+.htbah-font-icon--item-food::before { content: "\E139"; }
+.htbah-font-icon--item-gauntlet::before { content: "\E13A"; }
+.htbah-font-icon--item-gear::before { content: "\E13B"; }
+.htbah-font-icon--item-gem::before { content: "\E13C"; }
+.htbah-font-icon--item-globe::before { content: "\E13D"; }
+.htbah-font-icon--item-goblet::before { content: "\E13E"; }
+.htbah-font-icon--item-grapes::before { content: "\E13F"; }
+.htbah-font-icon--item-greaves::before { content: "\E140"; }
+.htbah-font-icon--item-halberd::before { content: "\E141"; }
+.htbah-font-icon--item-hammer-tool::before { content: "\E142"; }
+.htbah-font-icon--item-hand-axe::before { content: "\E143"; }
+.htbah-font-icon--item-hand-mirror::before { content: "\E144"; }
+.htbah-font-icon--item-helmet-horned::before { content: "\E145"; }
+.htbah-font-icon--item-helmet::before { content: "\E146"; }
+.htbah-font-icon--item-herb::before { content: "\E147"; }
+.htbah-font-icon--item-honey-jar::before { content: "\E148"; }
+.htbah-font-icon--item-hood::before { content: "\E149"; }
+.htbah-font-icon--item-horn::before { content: "\E14A"; }
+.htbah-font-icon--item-horseshoe::before { content: "\E14B"; }
+.htbah-font-icon--item-hourglass::before { content: "\E14C"; }
+.htbah-font-icon--item-inkwell::before { content: "\E14D"; }
+.htbah-font-icon--item-javelin::before { content: "\E14E"; }
+.htbah-font-icon--item-journal::before { content: "\E14F"; }
+.htbah-font-icon--item-katana::before { content: "\E150"; }
+.htbah-font-icon--item-key::before { content: "\E151"; }
+.htbah-font-icon--item-knee-pads::before { content: "\E152"; }
+.htbah-font-icon--item-knife::before { content: "\E153"; }
+.htbah-font-icon--item-lantern::before { content: "\E154"; }
+.htbah-font-icon--item-leather-armor::before { content: "\E155"; }
+.htbah-font-icon--item-leather-gloves::before { content: "\E156"; }
+.htbah-font-icon--item-letter::before { content: "\E157"; }
+.htbah-font-icon--item-lockpick::before { content: "\E158"; }
+.htbah-font-icon--item-lute::before { content: "\E159"; }
+.htbah-font-icon--item-mace::before { content: "\E15A"; }
+.htbah-font-icon--item-magnifying-glass::before { content: "\E15B"; }
+.htbah-font-icon--item-map::before { content: "\E15C"; }
+.htbah-font-icon--item-meat-leg::before { content: "\E15D"; }
+.htbah-font-icon--item-medicine-jar::before { content: "\E15E"; }
+.htbah-font-icon--item-mortar-pestle::before { content: "\E15F"; }
+.htbah-font-icon--item-mug::before { content: "\E160"; }
+.htbah-font-icon--item-mushroom::before { content: "\E161"; }
+.htbah-font-icon--item-music-box::before { content: "\E162"; }
+.htbah-font-icon--item-musket::before { content: "\E163"; }
+.htbah-font-icon--item-necklace::before { content: "\E164"; }
+.htbah-font-icon--item-needle-thread::before { content: "\E165"; }
+.htbah-font-icon--item-oil-flask::before { content: "\E166"; }
+.htbah-font-icon--item-padlock::before { content: "\E167"; }
+.htbah-font-icon--item-pauldrons::before { content: "\E168"; }
+.htbah-font-icon--item-pear::before { content: "\E169"; }
+.htbah-font-icon--item-pickaxe::before { content: "\E16A"; }
+.htbah-font-icon--item-pistol::before { content: "\E16B"; }
+.htbah-font-icon--item-playing-cards::before { content: "\E16C"; }
+.htbah-font-icon--item-pliers::before { content: "\E16D"; }
+.htbah-font-icon--item-pocket-watch::before { content: "\E16E"; }
+.htbah-font-icon--item-poison::before { content: "\E16F"; }
+.htbah-font-icon--item-potion-ball::before { content: "\E170"; }
+.htbah-font-icon--item-potion::before { content: "\E171"; }
+.htbah-font-icon--item-pouch::before { content: "\E172"; }
+.htbah-font-icon--item-prayer-beads::before { content: "\E173"; }
+.htbah-font-icon--item-quarterstaff::before { content: "\E174"; }
+.htbah-font-icon--item-quill-ink::before { content: "\E175"; }
+.htbah-font-icon--item-quilted-armor::before { content: "\E176"; }
+.htbah-font-icon--item-quiver::before { content: "\E177"; }
+.htbah-font-icon--item-rapier::before { content: "\E178"; }
+.htbah-font-icon--item-revolver::before { content: "\E179"; }
+.htbah-font-icon--item-ring::before { content: "\E17A"; }
+.htbah-font-icon--item-robe::before { content: "\E17B"; }
+.htbah-font-icon--item-rope::before { content: "\E17C"; }
+.htbah-font-icon--item-ruler::before { content: "\E17D"; }
+.htbah-font-icon--item-saber::before { content: "\E17E"; }
+.htbah-font-icon--item-saddle::before { content: "\E17F"; }
+.htbah-font-icon--item-salve-jar::before { content: "\E180"; }
+.htbah-font-icon--item-satchel::before { content: "\E181"; }
+.htbah-font-icon--item-saw::before { content: "\E182"; }
+.htbah-font-icon--item-scale-armor::before { content: "\E183"; }
+.htbah-font-icon--item-scissors::before { content: "\E184"; }
+.htbah-font-icon--item-scroll::before { content: "\E185"; }
+.htbah-font-icon--item-sewing-kit::before { content: "\E186"; }
+.htbah-font-icon--item-sextant::before { content: "\E187"; }
+.htbah-font-icon--item-sharp-axe::before { content: "\E188"; }
+.htbah-font-icon--item-shield::before { content: "\E189"; }
+.htbah-font-icon--item-shovel::before { content: "\E18A"; }
+.htbah-font-icon--item-skills::before { content: "\E18B"; }
+.htbah-font-icon--item-slingshot::before { content: "\E18C"; }
+.htbah-font-icon--item-soap::before { content: "\E18D"; }
+.htbah-font-icon--item-spear::before { content: "\E18E"; }
+.htbah-font-icon--item-spectacles::before { content: "\E18F"; }
+.htbah-font-icon--item-sprint::before { content: "\E190"; }
+.htbah-font-icon--item-spyglass::before { content: "\E191"; }
+.htbah-font-icon--item-stew-bowl::before { content: "\E192"; }
+.htbah-font-icon--item-swap-bag::before { content: "\E193"; }
+.htbah-font-icon--item-sword::before { content: "\E194"; }
+.htbah-font-icon--item-syringe::before { content: "\E195"; }
+.htbah-font-icon--item-talisman::before { content: "\E196"; }
+.htbah-font-icon--item-telescope::before { content: "\E197"; }
+.htbah-font-icon--item-tent::before { content: "\E198"; }
+.htbah-font-icon--item-test-tube::before { content: "\E199"; }
+.htbah-font-icon--item-thermometer::before { content: "\E19A"; }
+.htbah-font-icon--item-three-friends::before { content: "\E19B"; }
+.htbah-font-icon--item-throwing-knife::before { content: "\E19C"; }
+.htbah-font-icon--item-tongs::before { content: "\E19D"; }
+.htbah-font-icon--item-toolbox::before { content: "\E19E"; }
+.htbah-font-icon--item-torch::before { content: "\E19F"; }
+.htbah-font-icon--item-treasure-chest::before { content: "\E1A0"; }
+.htbah-font-icon--item-trident::before { content: "\E1A1"; }
+.htbah-font-icon--item-vial::before { content: "\E1A2"; }
+.htbah-font-icon--item-wall-clock::before { content: "\E1A3"; }
+.htbah-font-icon--item-wallet::before { content: "\E1A4"; }
+.htbah-font-icon--item-war-hammer::before { content: "\E1A5"; }
+.htbah-font-icon--item-war-pick::before { content: "\E1A6"; }
+.htbah-font-icon--item-waterskin::before { content: "\E1A7"; }
+.htbah-font-icon--item-whip::before { content: "\E1A8"; }
+.htbah-font-icon--item-white-book::before { content: "\E1A9"; }
+.htbah-font-icon--item-wrench::before { content: "\E1AA"; }
+.htbah-font-icon--magic-aether::before { content: "\E1AB"; }
+.htbah-font-icon--magic-air::before { content: "\E1AC"; }
+.htbah-font-icon--magic-earth::before { content: "\E1AD"; }
+.htbah-font-icon--magic-fire::before { content: "\E1AE"; }
+.htbah-font-icon--magic-healing::before { content: "\E1AF"; }
+.htbah-font-icon--magic-illusion::before { content: "\E1B0"; }
+.htbah-font-icon--magic-magic-shield::before { content: "\E1B1"; }
+.htbah-font-icon--magic-summoning::before { content: "\E1B2"; }
+.htbah-font-icon--magic-telekinesis::before { content: "\E1B3"; }
+.htbah-font-icon--magic-water::before { content: "\E1B4"; }
+
+
+/* v1.1.34 follow-up: all catalog inventory/magic illustrations now resolve to
+   individual SVG-derived WOFF2 glyphs; these rules size the compact previews. */
+.how-to-be-a-hero .initiative-font-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  font-size: 30px;
+  color: #e6d2ab;
+}
+.how-to-be-a-hero .htbah-create-item-font-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  color: #c6a36e;
+}
+.how-to-be-a-hero .htbah-item-sheet-preview {
+  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  color: #c7a779;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.4));
+}
+.how-to-be-a-hero .htbah-item-sheet-preview[hidden],
+.how-to-be-a-hero [data-item-icon-preview][hidden] { display: none !important; }
+
+/* Prevent the three original skill columns from changing order or height when
+   the sheet becomes narrow: preserve a three-column grid and scroll only the
+   skill area if the available width cannot hold all three columns. */
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container {
+  grid-template-columns: repeat(3, minmax(215px, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  align-items: stretch !important;
+  align-content: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: auto;
+  min-height: 100%;
+  scrollbar-width: thin;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .center,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .left,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .right,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category {
+  align-self: stretch;
+  min-height: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header > .header-content {
+  min-height: 54px;
+  height: 54px;
+  max-height: 54px;
+}
+
+/* Dark-mode combat quick actions: always light ink on a dark burgundy field. */
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control,
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-button,
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-control .compact-skillset-button * {
+  color: #fff6e8 !important;
+}
+/* Ensure all compact header labels have their own contrast, including labels
+   that are not interactive buttons. */
+.how-to-be-a-hero.sheet.actor.character.compact .sheet-header .header-stat-column .stat-header,
+.how-to-be-a-hero.sheet.actor.character.compact .sheet-header .header-stat-column .stat-content,
+.how-to-be-a-hero.sheet.actor.character.compact .compact-skillset-label {
+  color: #fff6e8 !important;
+}
+
+/* Chat area: fixed light message cards and black text in either Foundry theme. */
+#chat-log,
+#chat .chat-log,
+#chat-log .message,
+#chat .chat-log .message,
+#chat-log .chat-message,
+#chat .chat-log .chat-message {
+  background: #faf8f3 !important;
+  color: #111 !important;
+}
+#chat-log *,
+#chat .chat-log *,
+#chat-log .message *,
+#chat .chat-log .message *,
+#chat-log .chat-message *,
+#chat .chat-log .chat-message *,
+#chat-form,
+#chat-form * {
+  color: #111 !important;
+}
+#chat-log a,
+#chat .chat-log a,
+#chat-form a {
+  color: #164b78 !important;
+  text-decoration: underline;
+}
+#chat-form textarea,
+#chat-form input {
+  color: #111 !important;
+  background: #fff !important;
+}
+
+/* Light theme uses dark ink on pale skill/inventory panels. Burgundy accent
+   headings switch to a pale surface above, so no dark-on-dark text appears. */
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list *,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list * {
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-section .item,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-section .item *,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-section .item,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-section .item * {
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .htbah-create-item-font-icon,
+.theme-light .how-to-be-a-hero.sheet.actor.character .htbah-create-item-font-icon,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .htbah-item-sheet-preview,
+.theme-light .how-to-be-a-hero.sheet.actor.character .htbah-item-sheet-preview {
+  color: #8a6536;
+}
+
+.how-to-be-a-hero .ability-roll-font-icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  color: #d7bc8c;
+  font-size: 17px;
+}
+
+
+/* v1.1.35 corrective pass: deterministic icon font and contrast behaviour. */
+.htbah-font-icon,
+.htbah-font-icon::before {
+  font-family: "HTBAH Interface & Item Icons" !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  -webkit-font-smoothing: antialiased;
+  speak: never;
+}
+
+/* Header slot content must never inherit an invisible theme foreground. */
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column {
+  background: rgba(22, 21, 24, .84);
+  border: 1px solid rgba(198, 167, 112, .64);
+  border-radius: 5px;
+  padding: 5px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-header,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .drop,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item .item-name,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item .item-remove {
+  color: #fff5e8 !important;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .drop {
+  background: rgba(8, 8, 10, .72);
+  border-color: #c6a770;
+  opacity: 1;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item {
+  background: rgba(8, 8, 10, .8);
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item img,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item .header-item-font-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/* Keep item catalog glyphs visible even when the item image is an SVG path. */
+.how-to-be-a-hero .items-list .item .item-name .item-font-icon,
+.how-to-be-a-hero .items-list .item .item-name .item-font-icon::before {
+  font-family: "HTBAH Interface & Item Icons" !important;
+  font-size: 25px;
+  line-height: 1;
+}
+.how-to-be-a-hero .header-item-font-icon,
+.how-to-be-a-hero .header-item-font-icon::before {
+  font-family: "HTBAH Interface & Item Icons" !important;
+}
+
+/* The three skill columns remain three fixed peers at every sheet width. The
+   details panel itself scrolls horizontally when the available width is too
+   small, preventing the columns from stacking or drifting vertically. */
+.how-to-be-a-hero.sheet.actor.character .tab.details {
+  overflow-x: auto !important;
+  overflow-y: auto;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(230px, 1fr)) !important;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 10px;
+  width: max(100%, 708px);
+  min-width: 708px;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+  align-items: stretch !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .center,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .left,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > .right {
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  min-width: 230px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container .skillSet-category {
+  display: grid !important;
+  grid-template-rows: 54px minmax(0, 1fr) !important;
+  gap: 8px;
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container .skillSet-category > filigree-box.skillSets.header,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container .skillSet-category > filigree-box.skillSets.header > .header-content {
+  height: 54px !important;
+  min-height: 54px !important;
+  max-height: 54px !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container .skillSet-category > filigree-box.skillSets:not(.header) {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Inventory type sections stay visually separate; consumables get their own
+   distinct header without changing the existing list/drop/search controls. */
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .inventory-category--consumable .items-header {
+  background: linear-gradient(90deg, rgba(91, 48, 55, .96), rgba(61, 39, 45, .96));
+  border-color: #c6a770;
+  color: #fff4e6;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .inventory-category--consumable .items-header * {
+  color: #fff4e6 !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .inventory-category--weapon .items-header,
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .inventory-category--armor .items-header,
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .inventory-category--tool .items-header {
+  background: rgba(65, 58, 61, .98);
+  color: #f3e7d4;
+}
+
+/* Light theme: dark ink on pale header slots and pale panels. */
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column {
+  background: rgba(250, 247, 241, .96);
+  border-color: #9c8154;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-header,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .drop,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item .item-name,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item .item-remove,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-header,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .drop,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item .item-name,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item .item-remove {
+  color: #211e1a !important;
+  text-shadow: none !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .drop,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .drop {
+  background: #fffdf8;
+  border-color: #92764b;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item,
+.theme-light .how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item {
+  background: #fffdf8;
+}
+
+/* Chat messages and composer are always black-on-light regardless of Foundry
+   theme, including roll/result content in nested message blocks. */
+#chat .chat-log,
+#chat #chat-log,
+#chat .chat-log .message,
+#chat #chat-log .message,
+#chat .chat-log .message .message-content,
+#chat .chat-log .message .message-header,
+#chat .chat-log .message .message-content * {
+  color: #111 !important;
+  background-color: #faf8f3 !important;
+}
+#chat #chat-form,
+#chat #chat-form textarea,
+#chat #chat-form input {
+  color: #111 !important;
+  background: #fff !important;
+}
+#chat #chat-form button {
+  color: #111 !important;
+}
+
+
+/* v1.1.36 — make the generated WOFF2 assets the actual display source for
+   every built-in item icon surface, and keep the Poe banner behind sheet UI. */
+.how-to-be-a-hero.sheet.actor.character .window-content {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+.how-to-be-a-hero.sheet.actor.character .window-content::before {
+  z-index: 0;
+  pointer-events: none;
+  height: 320px;
+  opacity: 1;
+  background-image:
+    linear-gradient(90deg, rgba(17, 16, 20, .58) 0%, rgba(17, 16, 20, .24) 58%, rgba(17, 16, 20, .08) 100%),
+    url("../ui/character-sheet-imgs/banner-poe-moonlit.webp");
+  background-repeat: no-repeat;
+  background-position: center 43%;
+  background-size: cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.94) 64%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.94) 64%, transparent 100%);
+}
+.how-to-be-a-hero.sheet.actor.character.compact .window-content::before {
+  height: var(--htbah-sheet-header-height);
+  background-position: center 47%;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header,
+.how-to-be-a-hero.sheet.actor.character .sheet-body {
+  position: relative;
+  z-index: 1;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body {
+  background:
+    linear-gradient(rgba(28, 27, 33, .78), rgba(28, 27, 33, .86)),
+    url("../ui/character-sheet-imgs/banner-poe-moonlit.webp") center 58% / cover no-repeat;
+}
+
+/* WOFF2 item glyphs use one consistent box in legacy item/feature lists too. */
+.how-to-be-a-hero .item-image .item-font-icon,
+.how-to-be-a-hero .item-image .item-font-icon::before {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--htbah-color-gold, #c6a36e);
+}
+.how-to-be-a-hero .item-image img[hidden] { display: none !important; }
+.how-to-be-a-hero .htbah-font-icon { font-family: "HTBAH Interface & Item Icons" !important; }
+.how-to-be-a-hero .htbah-font-icon::before { font-family: "HTBAH Interface & Item Icons" !important; }
+
+/* Keep item catalog glyphs visible against both Foundry themes. */
+body.theme-light .how-to-be-a-hero .item-font-icon,
+body.theme-light .how-to-be-a-hero .item-font-icon::before,
+.theme-light .how-to-be-a-hero .item-font-icon,
+.theme-light .how-to-be-a-hero .item-font-icon::before {
+  color: #76552d !important;
+}
+body.theme-dark .how-to-be-a-hero .item-font-icon,
+body.theme-dark .how-to-be-a-hero .item-font-icon::before,
+.theme-dark .how-to-be-a-hero .item-font-icon,
+.theme-dark .how-to-be-a-hero .item-font-icon::before {
+  color: #dfc28f !important;
+}
+
+
+/* v1.1.37 — consistent panels, compact content alignment and responsive inventory.
+   These overrides keep the existing Foundry tab structure and document actions. */
+.how-to-be-a-hero.sheet.actor.character .sheet-body {
+  position: relative;
+  min-height: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .main-content {
+  top: 0 !important; /* sheet-body already follows the header; do not offset it twice */
+  left: 0;
+  right: 0;
+  height: 100%;
+  padding: 12px 14px 14px !important;
+  gap: 9px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .main-content .tab-body {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 0 2px 2px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-body .main-content .tab-body > .tab {
+  min-width: 0;
+  min-height: 100%;
+  height: 100%;
+  padding: 2px;
+  overflow: auto;
+}
+
+/* One shared surface language for every content tab. */
+.how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section),
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.top, .middle, .bottom) {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid rgba(190, 163, 122, .58);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(53, 49, 56, .97), rgba(35, 33, 39, .98));
+  color: #eee5d9;
+  box-shadow: 0 2px 6px rgba(0,0,0,.22);
+}
+.how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section) > .items-header,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.middle, .bottom) > h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  margin: 0;
+  padding: 5px 9px;
+  border: 1px solid rgba(190, 163, 122, .62);
+  border-radius: 4px;
+  background: linear-gradient(100deg, #432a32 0%, #713844 58%, #4b2932 100%);
+  color: #fff0dd;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section) > .items-header :is(h3, .item-name, .item-header),
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.middle, .bottom) > h3 * {
+  color: #fff0dd !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section) > .item-list,
+.how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section) > .conditions-list {
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,.22);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header) {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,.18);
+}
+
+/* Skills: all three columns use a common grid row, even when the window narrows. */
+.how-to-be-a-hero.sheet.actor.character .tab.details {
+  overflow: auto !important;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(230px, 1fr)) !important;
+  align-items: stretch !important;
+  align-content: stretch;
+  gap: 9px;
+  width: max(100%, 708px);
+  min-width: 708px;
+  min-height: 100%;
+  height: 100%;
+  margin: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container > :is(.center, .left, .right) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  align-self: stretch;
+  min-width: 0;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category {
+  display: grid !important;
+  grid-template-rows: 46px minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  align-self: stretch;
+  gap: 7px;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header > .header-content {
+  box-sizing: border-box;
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header) {
+  min-height: 0 !important;
+  height: 100%;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets:not(.header) .skillSet-list {
+  min-height: 0 !important;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 8px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-list > .item {
+  min-width: 0;
+  min-height: 28px;
+  margin-bottom: 3px;
+}
+
+/* Inventory: populated sections form a compact two-column grid; empty drop
+   targets collapse to slim full-width rows instead of creating blank cards. */
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .inventory-element {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-flow: row dense;
+  grid-auto-rows: max-content;
+  align-items: start;
+  align-content: start;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  overflow: auto;
+  padding: 2px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  min-width: 0;
+  width: 100%;
+  height: max-content;
+  margin: 0;
+  padding: 5px 7px 6px;
+  break-inside: avoid;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section:not(:has(.item-list > .item)) {
+  grid-column: 1 / -1;
+  min-height: 34px;
+  padding: 3px 7px;
+  background: rgba(42, 39, 45, .76);
+  box-shadow: none;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section:not(:has(.item-list > .item)) .item-list {
+  display: none;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header {
+  min-height: 29px;
+  flex: 0 0 auto;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-list {
+  min-width: 0;
+  padding: 3px 1px 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item {
+  display: flex;
+  min-width: 0;
+  min-height: 32px;
+  gap: 5px;
+  padding: 2px 1px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-name {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  align-items: center;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-name .title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-quantity {
+  flex: 0 0 auto;
+  min-width: 70px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .item-controls {
+  flex: 0 0 auto;
+  min-width: 34px;
+}
+@media (max-width: 760px) {
+  .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section:not(:has(.item-list > .item)) {
+    grid-column: 1;
+  }
+}
+
+/* Effects, conditions and biography use the same content cards and headings. */
+.how-to-be-a-hero.sheet.actor.character .tab.effects .effects-list,
+.how-to-be-a-hero.sheet.actor.character .tab.effects > .items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.effects .items-section .items-header {
+  min-height: 31px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto minmax(130px, .7fr) minmax(190px, 1fr);
+  gap: 9px;
+  min-width: 0;
+  min-height: 100%;
+  height: 100%;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .top {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 7px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .middle,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .bottom {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 7px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .middle > h3,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .bottom > h3 {
+  flex: 0 0 31px;
+  width: 100%;
+  margin-bottom: 7px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography textarea.untext,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .middle > p,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .bottom > p {
+  flex: 1 1 auto;
+  min-height: 100px;
+  width: 100%;
+  margin: 0;
+  resize: vertical;
+  overflow: auto;
+  border: 1px solid rgba(190, 163, 122, .45);
+  border-radius: 4px;
+  padding: 8px;
+  background: rgba(28, 26, 31, .62);
+  color: #eee5d9;
+}
+@media (max-width: 760px) {
+  .how-to-be-a-hero.sheet.actor.character .tab.biography .biography {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(130px, auto) minmax(190px, auto);
+    height: auto;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .top {
+    grid-column: 1;
+  }
+}
+
+/* Magic: the mana field and the created-abilities list now use the same panel
+   header, border, surface, spacing and typography as the other tabs. */
+.how-to-be-a-hero.sheet.actor.character .tab.magic {
+  overflow: auto;
+  padding: 2px;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  min-height: 100%;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 5px 7px 7px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-section > .items-header {
+  flex: 0 0 auto;
+  margin-bottom: 7px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-pool-content {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 3px 4px 1px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-pool-label {
+  color: #e8dccb;
+  font-size: 12px;
+  font-weight: 600;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-mana-value {
+  margin-left: auto;
+  color: #fff0dd;
+  font-weight: 700;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-tab__mana-track {
+  height: 12px;
+  border: 1px solid rgba(190, 163, 122, .48);
+  border-radius: 6px;
+  background: #17151a;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-tab__mana-track span {
+  background: linear-gradient(90deg, #355a83, #6c8fb0);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid rgba(190, 163, 122, .4);
+  border-radius: 5px;
+  background: rgba(39, 36, 42, .94);
+  color: #eee5d9;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card__icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(17, 16, 20, .8);
+  border: 1px solid rgba(190, 163, 122, .35);
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card__icon img {
+  max-width: 30px;
+  max-height: 30px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card__details,
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card__actions {
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-create-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 3px 8px;
+  border: 1px solid #c5a873;
+  border-radius: 4px;
+  background: #30252b;
+  color: #fff0dd;
+  font-size: 11px;
+  line-height: 1.1;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-tab__empty {
+  padding: 13px 10px;
+  border: 1px dashed rgba(190, 163, 122, .5);
+  border-radius: 4px;
+  background: rgba(39, 36, 42, .6);
+  color: #ddd0bf;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-pool-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card__actions {
+    grid-column: 2;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* The roll die is deliberately a standalone SVG, not an item-font glyph. */
+.how-to-be-a-hero .dice-roll-icon {
+  --icon-size: 19px;
+  --icon-fill: #d7bd8c;
+  color: #d7bd8c;
+  display: inline-flex;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  align-items: center;
+  justify-content: center;
+}
+.how-to-be-a-hero .dice-roll-icon svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  fill: currentColor;
+}
+.how-to-be-a-hero .ability-roll-button {
+  display: inline-flex;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 1px solid rgba(190, 163, 122, .48);
+  border-radius: 4px;
+  background: rgba(26, 24, 29, .9);
+  color: #d7bd8c;
+}
+.how-to-be-a-hero .ability-roll-button:hover,
+.how-to-be-a-hero .ability-roll-button:focus-visible {
+  border-color: #d7bd8c;
+  background: #4a2d37;
+}
+body.theme-light .how-to-be-a-hero .dice-roll-icon,
+.theme-light .how-to-be-a-hero .dice-roll-icon {
+  --icon-fill: #76552d;
+  color: #76552d;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section),
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section),
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.top, .middle, .bottom),
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.top, .middle, .bottom) {
+  background: #fffdf8 !important;
+  border-color: #aa9168 !important;
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section) > .items-header,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section) > .items-header,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.middle, .bottom) > h3,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.middle, .bottom) > h3 {
+  background: linear-gradient(100deg, #eee4d5, #e6d9c7) !important;
+  border-color: #aa9168 !important;
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section) > .items-header *,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab :is(.items-section.card, .magic-section) > .items-header *,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.middle, .bottom) > h3 *,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.middle, .bottom) > h3 * {
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-tab__empty,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-tab__empty {
+  background: #f7f2e9 !important;
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-pool-label,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-pool-label,
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-mana-value,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-mana-value {
+  color: #211e1a !important;
+}
+
+
+/* Container-based responsive rules: the sheet may be resized inside a wide
+   Foundry viewport, so viewport media queries alone are not sufficient. */
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .inventory-element,
+.how-to-be-a-hero.sheet.actor.character .tab.magic .magic-tab,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography {
+  container-type: inline-size;
+}
+@container (max-width: 700px) {
+  .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section:not(:has(.item-list > .item)) {
+    grid-column: 1;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-pool-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.magic .magic-ability-card__actions {
+    grid-column: 2;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.biography .biography {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(120px, auto) minmax(180px, auto);
+    height: auto;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .top {
+    grid-column: 1;
+  }
+}
+
+
+/* Every inventory type shares the same header treatment; categories differ by
+   content and icon, not by unrelated panel colors. */
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header {
+  background: linear-gradient(100deg, #432a32 0%, #713844 58%, #4b2932 100%) !important;
+  border: 1px solid rgba(190, 163, 122, .62) !important;
+  color: #fff0dd !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header * {
+  color: #fff0dd !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header {
+  background: linear-gradient(100deg, #eee4d5, #e6d9c7) !important;
+  border-color: #aa9168 !important;
+  color: #211e1a !important;
+}
+body.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header *,
+.theme-light .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section .items-header * {
+  color: #211e1a !important;
+}
+
+
+/* Masonry-like two-column inventory flow: each category keeps its own natural
+   height, so short weapons/armor panels no longer leave half-empty grid rows. */
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list {
+  display: block !important;
+  column-count: 2;
+  column-gap: 9px;
+  column-fill: balance;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: visible !important;
+  padding: 2px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section {
+  display: inline-flex !important;
+  vertical-align: top;
+  width: 100%;
+  margin: 0 0 9px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list > .items-section:not(:has(.item-list > .item)) {
+  min-height: 34px;
+  padding: 3px 7px;
+}
+@container (max-width: 700px) {
+  .how-to-be-a-hero.sheet.actor.character .tab.inventory .items-list.inventory-list {
+    column-count: 1;
+  }
+}
+
+
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-button .initiative-die-svg {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  --icon-size: 44px;
+}
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-button .initiative-die-svg svg {
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.55));
+}
+
+
+/* v1.1.38 — keep the move-item dialog legible in both Foundry themes.
+   Use a deliberately dark dialog surface so native select/options never inherit
+   an unreadable foreground/background combination from the current theme. */
+.htbah-move-item-dialog,
+dialog.htbah-move-item-dialog {
+  color-scheme: dark !important;
+  color: #f4ecdf !important;
+  background: #211f23 !important;
+  border: 1px solid #a48b68 !important;
+  --color-text-dark-primary: #f4ecdf;
+  --color-text-light-primary: #f4ecdf;
+  --color-text-light-highlight: #ffffff;
+  --input-background-color: #121116;
+  --input-text-color: #ffffff;
+}
+.htbah-move-item-dialog::backdrop,
+dialog.htbah-move-item-dialog::backdrop {
+  background: rgba(0, 0, 0, .72);
+}
+.htbah-move-item-dialog .window-header,
+.htbah-move-item-dialog .window-content,
+.htbah-move-item-dialog .htbah-move-item-form {
+  color: #f4ecdf !important;
+  background: #211f23 !important;
+}
+.htbah-move-item-dialog .window-header .window-title,
+.htbah-move-item-dialog .htbah-move-item-form p,
+.htbah-move-item-dialog .htbah-move-item-form label {
+  color: #f4ecdf !important;
+  opacity: 1 !important;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.htbah-move-item-dialog .htbah-move-item-form select,
+.htbah-move-item-dialog .htbah-move-item-form select:focus {
+  color: #ffffff !important;
+  background: #121116 !important;
+  border: 1px solid #a48b68 !important;
+  min-height: 2.55rem;
+  font-size: 14px;
+  opacity: 1 !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form select option {
+  color: #ffffff !important;
+  background: #29262d !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form button {
+  color: #fff8ed !important;
+  background: #56303b !important;
+  border: 1px solid #b89a70 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  min-height: 2.45rem;
+  padding: .45rem .8rem;
+}
+.htbah-move-item-dialog .htbah-move-item-form button[data-action="cancel"] {
+  color: #f4ecdf !important;
+  background: #343139 !important;
+  border-color: #777078 !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form button:focus-visible,
+.htbah-move-item-dialog .htbah-move-item-form select:focus-visible {
+  outline: 2px solid #d6b77d !important;
+  outline-offset: 2px;
+}
+
+.how-to-be-a-hero.sheet.actor.character .tab.effects .effect-controls .effect-end-control {
+  color: #d7a2a0 !important;
+  opacity: 1 !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.effects .effect-controls .effect-end-control:hover,
+.how-to-be-a-hero.sheet.actor.character .tab.effects .effect-controls .effect-end-control:focus-visible {
+  color: #fff0dd !important;
+  background: #713945 !important;
+  outline: 1px solid #d6b77d;
+  outline-offset: 1px;
+}
+
+
+/* v1.1.39 — robust high-contrast Move Item dialog across Foundry V13/V14 DOM variants. */
+:is(dialog, .window-app).htbah-move-item-dialog {
+  color-scheme: dark !important;
+  color: #f4ecdf !important;
+  background: #211f23 !important;
+  border: 1px solid #a48b68 !important;
+  --color-text-dark-primary: #f4ecdf !important;
+  --color-text-light-primary: #f4ecdf !important;
+  --color-text-light-highlight: #ffffff !important;
+  --input-background-color: #121116 !important;
+  --input-text-color: #ffffff !important;
+}
+:is(dialog, .window-app).htbah-move-item-dialog :is(header, .window-header, .window-content, section, form, p, label, footer, span, strong) {
+  color: #f4ecdf !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+:is(dialog, .window-app).htbah-move-item-dialog :is(input, select, textarea) {
+  color: #ffffff !important;
+  background-color: #121116 !important;
+  border: 1px solid #a48b68 !important;
+  opacity: 1 !important;
+}
+:is(dialog, .window-app).htbah-move-item-dialog select option {
+  color: #ffffff !important;
+  background-color: #29262d !important;
+}
+:is(dialog, .window-app).htbah-move-item-dialog button {
+  color: #fff8ed !important;
+  background: #56303b !important;
+  border: 1px solid #b89a70 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  min-height: 2.45rem;
+}
+:is(dialog, .window-app).htbah-move-item-dialog button[data-action="cancel"] {
+  color: #f4ecdf !important;
+  background: #343139 !important;
+  border-color: #777078 !important;
+}
+:is(dialog, .window-app).htbah-move-item-dialog :is(button, select, input, textarea):focus-visible {
+  outline: 2px solid #d6b77d !important;
+  outline-offset: 2px;
+}
+
+
+/* v1.1.39 — route the common legacy UI icon classes through the repaired WOFF2 font.
+   The dedicated d20 selectors are deliberately excluded and continue to use rollable-ico.svg. */
+.how-to-be-a-hero :is(
+  .fa-cog, .fa-gear, .fa-suitcase, .fa-briefcase, .fa-bolt,
+  .fa-wand-magic-sparkles, .fa-feather, .fa-swords, .fa-sword,
+  .fa-shield, .fa-shield-halved, .fa-heart, .fa-heart-crack,
+  .fa-hourglass, .fa-book, .fa-book-open, .fa-scroll, .fa-wrench,
+  .fa-search, .fa-plus, .fa-minus, .fa-edit, .fa-pencil, .fa-pen-to-square,
+  .fa-trash, .fa-eye, .fa-user, .fa-user-circle, .fa-image-portrait,
+  .fa-users, .fa-group, .fa-comment, .fa-message, .fa-brain,
+  .fa-handshake, .fa-hand, .fa-key, .fa-coins, .fa-coin, .fa-map,
+  .fa-compass, .fa-lock, .fa-lock-open, .fa-arrow-up, .fa-arrow-down,
+  .fa-chevron-right, .fa-chevron-down, .fa-caret-right, .fa-caret-down,
+  .fa-filter, .fa-sort, .fa-arrow-down-short-wide, .fa-star, .fa-skull,
+  .fa-moon, .fa-flask, .fa-bandage, .fa-backpack, .fa-helmet-safety,
+  .fa-ring, .fa-lantern, .fa-hammer, .fa-bow, .fa-crossbow, .fa-dagger,
+  .fa-axe, .fa-staff, .fa-torch, .fa-file, .fa-file-lines, .fa-passport,
+  .fa-folder, .fa-times, .fa-xmark, .fa-circle-xmark, .fa-close,
+  .fa-check, .fa-toggle-on, .fa-toggle-off, .fa-arrow-right
+)::before {
+  font-family: "HTBAH Interface & Item Icons" !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  speak: never;
+}
+.how-to-be-a-hero :is(.fa-cog, .fa-gear)::before { content: "\E000" !important; }
+.how-to-be-a-hero :is(.fa-suitcase, .fa-briefcase)::before { content: "\E030" !important; }
+.how-to-be-a-hero .fa-bolt::before { content: "\E002" !important; }
+.how-to-be-a-hero .fa-wand-magic-sparkles::before { content: "\E003" !important; }
+.how-to-be-a-hero .fa-feather::before { content: "\E004" !important; }
+.how-to-be-a-hero .fa-swords::before { content: "\E005" !important; }
+.how-to-be-a-hero .fa-sword::before { content: "\E006" !important; }
+.how-to-be-a-hero :is(.fa-shield, .fa-shield-halved)::before { content: "\E007" !important; }
+.how-to-be-a-hero :is(.fa-heart, .fa-heart-crack)::before { content: "\E008" !important; }
+.how-to-be-a-hero .fa-hourglass::before { content: "\E009" !important; }
+.how-to-be-a-hero .fa-book::before { content: "\E00B" !important; }
+.how-to-be-a-hero .fa-book-open::before { content: "\E00C" !important; }
+.how-to-be-a-hero .fa-scroll::before { content: "\E00D" !important; }
+.how-to-be-a-hero .fa-wrench::before { content: "\E00E" !important; }
+.how-to-be-a-hero .fa-search::before { content: "\E00F" !important; }
+.how-to-be-a-hero .fa-plus::before { content: "\E010" !important; }
+.how-to-be-a-hero .fa-minus::before { content: "\E011" !important; }
+.how-to-be-a-hero :is(.fa-edit, .fa-pencil, .fa-pen-to-square)::before { content: "\E012" !important; }
+.how-to-be-a-hero .fa-trash::before { content: "\E013" !important; }
+.how-to-be-a-hero .fa-eye::before { content: "\E014" !important; }
+.how-to-be-a-hero :is(.fa-user, .fa-user-circle, .fa-image-portrait)::before { content: "\E015" !important; }
+.how-to-be-a-hero :is(.fa-users, .fa-group)::before { content: "\E016" !important; }
+.how-to-be-a-hero :is(.fa-comment, .fa-message)::before { content: "\E017" !important; }
+.how-to-be-a-hero .fa-brain::before { content: "\E018" !important; }
+.how-to-be-a-hero :is(.fa-handshake, .fa-hand)::before { content: "\E019" !important; }
+.how-to-be-a-hero .fa-key::before { content: "\E01F" !important; }
+.how-to-be-a-hero :is(.fa-coins, .fa-coin)::before { content: "\E020" !important; }
+.how-to-be-a-hero .fa-map::before { content: "\E021" !important; }
+.how-to-be-a-hero .fa-compass::before { content: "\E022" !important; }
+.how-to-be-a-hero .fa-lock::before { content: "\E023" !important; }
+.how-to-be-a-hero .fa-lock-open::before { content: "\E024" !important; }
+.how-to-be-a-hero .fa-arrow-up::before { content: "\E025" !important; }
+.how-to-be-a-hero .fa-arrow-down::before { content: "\E026" !important; }
+.how-to-be-a-hero :is(.fa-chevron-right, .fa-chevron-down, .fa-caret-right, .fa-caret-down, .fa-arrow-right)::before { content: "\E027" !important; }
+.how-to-be-a-hero .fa-filter::before { content: "\E028" !important; }
+.how-to-be-a-hero :is(.fa-sort, .fa-arrow-down-short-wide)::before { content: "\E029" !important; }
+.how-to-be-a-hero .fa-star::before { content: "\E02A" !important; }
+.how-to-be-a-hero .fa-skull::before { content: "\E02B" !important; }
+.how-to-be-a-hero .fa-moon::before { content: "\E02D" !important; }
+.how-to-be-a-hero .fa-flask::before { content: "\E02E" !important; }
+.how-to-be-a-hero .fa-bandage::before { content: "\E02F" !important; }
+.how-to-be-a-hero .fa-backpack::before { content: "\E030" !important; }
+.how-to-be-a-hero .fa-helmet-safety::before { content: "\E031" !important; }
+.how-to-be-a-hero .fa-ring::before { content: "\E032" !important; }
+.how-to-be-a-hero .fa-lantern::before { content: "\E033" !important; }
+.how-to-be-a-hero .fa-hammer::before { content: "\E034" !important; }
+.how-to-be-a-hero .fa-bow::before { content: "\E035" !important; }
+.how-to-be-a-hero .fa-crossbow::before { content: "\E036" !important; }
+.how-to-be-a-hero .fa-dagger::before { content: "\E037" !important; }
+.how-to-be-a-hero .fa-axe::before { content: "\E038" !important; }
+.how-to-be-a-hero .fa-staff::before { content: "\E039" !important; }
+.how-to-be-a-hero .fa-torch::before { content: "\E03A" !important; }
+.how-to-be-a-hero :is(.fa-file, .fa-file-lines, .fa-passport)::before { content: "\E03B" !important; }
+.how-to-be-a-hero .fa-folder::before { content: "\E03C" !important; }
+.how-to-be-a-hero :is(.fa-times, .fa-xmark, .fa-circle-xmark, .fa-close, .fa-toggle-off)::before { content: "\E03D" !important; }
+.how-to-be-a-hero :is(.fa-check, .fa-toggle-on)::before { content: "\E03E" !important; }
+
+
+/* v1.1.40 — D20 badges stay inside the header cards and are no longer clipped. */
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content {
+  overflow: visible !important;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .header-item {
+  position: relative;
+  overflow: visible !important;
+  min-height: 66px;
+  justify-content: center;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .header-item.rollable::after {
+  top: 2px !important;
+  right: 2px !important;
+  width: 21px !important;
+  height: 24px !important;
+  z-index: 5;
+  background-image: url("../ui/icons/dice/d20-face-20.png");
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .stat-content .header-item.rollable:hover::after {
+  background-image: url("../ui/icons/dice/d20-face-1.png");
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column .header-item .header-item-font-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  font-size: 41px;
+}
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-button {
+  width: clamp(3.75rem, 5vw, 4.5rem) !important;
+  height: clamp(4rem, 5.2vw, 4.9rem) !important;
+  min-width: 3.75rem;
+  min-height: 4rem;
+}
+.how-to-be-a-hero .dice-roll-icon {
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+}
+.how-to-be-a-hero .htbah-d20-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 30px;
+  flex: 0 0 26px;
+  line-height: 0;
+}
+.how-to-be-a-hero .htbah-d20-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.68));
+  transition: opacity .12s ease, transform .12s ease;
+}
+.how-to-be-a-hero .htbah-d20-icon .htbah-d20-face--hover { opacity: 0; }
+.how-to-be-a-hero .htbah-d20-icon:hover .htbah-d20-face--hover,
+.how-to-be-a-hero button:hover .htbah-d20-icon .htbah-d20-face--hover,
+.how-to-be-a-hero button:focus-visible .htbah-d20-icon .htbah-d20-face--hover { opacity: 1; }
+.how-to-be-a-hero .htbah-d20-icon:hover .htbah-d20-face--idle,
+.how-to-be-a-hero button:hover .htbah-d20-icon .htbah-d20-face--idle,
+.how-to-be-a-hero button:focus-visible .htbah-d20-icon .htbah-d20-face--idle { opacity: 0; }
+.how-to-be-a-hero .initiative-die-button .htbah-d20-icon--initiative {
+  width: 54px;
+  height: 61px;
+  flex: 0 0 54px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button {
+  position: static !important;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 30px;
+  min-width: 28px;
+  min-height: 30px;
+  padding: 1px;
+  overflow: visible;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button .htbah-d20-icon {
+  width: 24px;
+  height: 27px;
+  flex-basis: 24px;
+}
+
+/* Biography: long text scrolls inside its own bounded field instead of growing outside the card. */
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .middle,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .bottom {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .middle textarea.untext,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .middle p {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 108px;
+  height: 108px;
+  max-height: 108px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .bottom textarea.untext,
+.how-to-be-a-hero.sheet.actor.character .tab.biography .bottom p {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 180px;
+  height: clamp(180px, 30vh, 340px);
+  max-height: 340px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: var(--htbah-font-roboto);
+  font-size: 14px;
+  line-height: 1.55;
+  resize: vertical;
+  margin: 0;
+}
+
+/* Move-item dialog gets comfortable dimensions and padding, not edge-to-edge controls. */
+.htbah-move-item-dialog,
+dialog.htbah-move-item-dialog {
+  width: min(560px, calc(100vw - 32px)) !important;
+  min-width: min(520px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  max-height: calc(100vh - 40px) !important;
+  box-sizing: border-box;
+}
+.htbah-move-item-dialog .window-content {
+  padding: 1rem 1.1rem 1.1rem !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form {
+  padding: .55rem !important;
+  gap: 1rem !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form p {
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  margin: 0 0 .25rem !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.htbah-move-item-dialog .htbah-move-item-form label {
+  font-size: 14px !important;
+  margin-bottom: .12rem;
+}
+.htbah-move-item-dialog .htbah-move-item-form select {
+  min-height: 48px !important;
+  padding: .55rem .75rem !important;
+  font-size: 15px !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form .form-footer {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem !important;
+  margin-top: .2rem !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form button {
+  min-width: 0;
+  min-height: 46px !important;
+  padding: .6rem .8rem !important;
+  font-size: 14px !important;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .htbah-move-item-dialog, dialog.htbah-move-item-dialog {
+    min-width: 0 !important;
+    width: calc(100vw - 24px) !important;
+  }
+}
+
+
+/* v1.1.41 — use the user's actual numbered D20 artwork for all roll actions. */
+.how-to-be-a-hero .htbah-d20-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 30px;
+  flex: 0 0 26px;
+  line-height: 0;
+  vertical-align: middle;
+  overflow: visible;
+}
+.how-to-be-a-hero .htbah-d20-icon img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.72));
+  transition: opacity .12s ease, transform .12s ease;
+}
+.how-to-be-a-hero .htbah-d20-icon .htbah-d20-face--hover { opacity: 0; }
+.how-to-be-a-hero .htbah-d20-icon:hover .htbah-d20-face--hover,
+.how-to-be-a-hero button:hover .htbah-d20-icon .htbah-d20-face--hover,
+.how-to-be-a-hero button:focus-visible .htbah-d20-icon .htbah-d20-face--hover { opacity: 1; }
+.how-to-be-a-hero .htbah-d20-icon:hover .htbah-d20-face--idle,
+.how-to-be-a-hero button:hover .htbah-d20-icon .htbah-d20-face--idle,
+.how-to-be-a-hero button:focus-visible .htbah-d20-icon .htbah-d20-face--idle { opacity: 0; }
+
+/* Initiative gets a visibly larger D20 than the compact skill-row action. */
+.how-to-be-a-hero.sheet.actor .sheet-header .header-stat-column .initiative-die-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px !important;
+  min-width: 76px !important;
+  height: 78px !important;
+  min-height: 78px !important;
+  padding: 2px !important;
+  overflow: visible !important;
+}
+.how-to-be-a-hero .initiative-die-button .htbah-d20-icon--initiative {
+  width: 68px;
+  height: 75px;
+  flex: 0 0 68px;
+}
+/* Selected ability in the header is a roll action, so it displays the same D20. */
+.how-to-be-a-hero.sheet.actor.character .sheet-header [data-slot="ability"] .header-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header [data-slot="ability"] .htbah-d20-icon--header {
+  width: 46px;
+  height: 52px;
+  flex: 0 0 46px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header [data-slot="ability"] .header-item.rollable::after {
+  display: none !important;
+}
+/* Keep the small skill-row D20 fully inside its button; no clipping at 26px. */
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item {
+  align-items: center;
+  min-height: 32px;
+  overflow: visible;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button {
+  display: inline-flex;
+  flex: 0 0 31px;
+  width: 31px;
+  min-width: 31px;
+  height: 32px;
+  min-height: 32px;
+  padding: 2px;
+  margin: 0 2px 0 0;
+  overflow: visible;
+  align-items: center;
+  justify-content: center;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-list > .item .ability-roll-button .htbah-d20-icon {
+  width: 26px;
+  height: 29px;
+  flex: 0 0 26px;
+}
+
+/* Biography: content stays inside bounded, scrollable panels when the text grows. */
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto minmax(115px, .8fr) minmax(165px, 1fr);
+  gap: 9px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  align-content: stretch;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .top {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.middle, .bottom) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > :is(.middle, .bottom) > h3 {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .middle :is(textarea.untext, p),
+.how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .bottom :is(textarea.untext, p) {
+  display: block;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: 100%;
+  margin: 0;
+  padding: 8px;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+@container (max-width: 700px) {
+  .how-to-be-a-hero.sheet.actor.character .tab.biography .biography {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(115px, .8fr) minmax(165px, 1fr) !important;
+    height: 100%;
+    min-height: 0;
+  }
+  .how-to-be-a-hero.sheet.actor.character .tab.biography .biography > .top {
+    grid-column: 1;
+  }
+}
+
+/* The move dialog has more breathing room in either Foundry theme. */
+.htbah-move-item-dialog,
+dialog.htbah-move-item-dialog {
+  inline-size: min(620px, calc(100vw - 32px)) !important;
+  width: min(620px, calc(100vw - 32px)) !important;
+  min-inline-size: min(560px, calc(100vw - 32px)) !important;
+  min-width: min(560px, calc(100vw - 32px)) !important;
+  max-inline-size: calc(100vw - 32px) !important;
+  max-width: calc(100vw - 32px) !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px !important;
+  width: 100%;
+  min-width: 0;
+  padding: 18px 20px 20px !important;
+  box-sizing: border-box;
+}
+.htbah-move-item-dialog .htbah-move-item-form p {
+  margin: 0 !important;
+  padding: 2px 0 4px;
+  color: #f4ecdf !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  overflow-wrap: anywhere;
+}
+.htbah-move-item-dialog .htbah-move-item-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+}
+.htbah-move-item-dialog .htbah-move-item-form label {
+  color: #f4ecdf !important;
+  font-size: 14px !important;
+  line-height: 1.4;
+}
+.htbah-move-item-dialog .htbah-move-item-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px !important;
+  padding: 10px 12px !important;
+  font-size: 15px !important;
+  box-sizing: border-box;
+}
+.htbah-move-item-dialog .htbah-move-item-form .form-footer {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px !important;
+  margin: 2px 0 0 !important;
+}
+.htbah-move-item-dialog .htbah-move-item-form .form-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 48px !important;
+  padding: 9px 12px !important;
+  font-size: 14px !important;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .htbah-move-item-dialog,
+  dialog.htbah-move-item-dialog {
+    inline-size: calc(100vw - 24px) !important;
+    width: calc(100vw - 24px) !important;
+    min-inline-size: 0 !important;
+    min-width: 0 !important;
+  }
+  .htbah-move-item-dialog .htbah-move-item-form {
+    padding: 14px !important;
+  }
+}
+
+/* Header roll D20 sizing is shared by character and NPC actor sheets. */
+.how-to-be-a-hero.sheet.actor .sheet-header [data-slot="ability"] .htbah-d20-icon--header {
+  width: 46px;
+  height: 52px;
+  flex: 0 0 46px;
+}
+.how-to-be-a-hero.sheet.actor .sheet-header [data-slot="ability"] .header-item.rollable::after {
+  display: none !important;
+}
+
+
+/* -------------------------------------------------------------------------
+   v1.1.43: restrained corrections requested from the v1.1.41 baseline.
+   ------------------------------------------------------------------------- */
+
+/* Chat roll outcomes: the chat log has a global black-text rule, so these
+   four specific outcomes intentionally take precedence. */
+#chat-log .htbah-roll-outcome,
+#chat .chat-log .htbah-roll-outcome {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+#chat-log .htbah-roll-outcome--critical-failure,
+#chat .chat-log .htbah-roll-outcome--critical-failure {
+  color: #fff !important;
+  background: #b91c1c !important;
+}
+#chat-log .htbah-roll-outcome--failure,
+#chat .chat-log .htbah-roll-outcome--failure {
+  color: #fff !important;
+  background: #b45309 !important;
+}
+#chat-log .htbah-roll-outcome--success,
+#chat .chat-log .htbah-roll-outcome--success {
+  color: #245c35 !important;
+  background: #d9f2df !important;
+}
+#chat-log .htbah-roll-outcome--critical-success,
+#chat .chat-log .htbah-roll-outcome--critical-success {
+  color: #fff !important;
+  background: #14532d !important;
+}
+
+/* The three category headers are a fixed three-part layout: label, category
+   modifier, Eureka points. The Eureka control has a reserved width and cannot
+   be compressed away when the sheet is resized or reopened. */
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header > .header-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 28px 88px !important;
+  grid-template-areas: "label total eureka";
+  align-items: center !important;
+  column-gap: 2px;
+  min-width: 0;
+  padding-inline: 6px !important;
+  overflow: visible !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header > .header-content > h3 {
+  grid-area: label;
+  display: flex !important;
+  flex: none !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  width: 100%;
+  margin: 0 !important;
+  overflow: visible;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header > .header-content > h3 > a.skillSet-check {
+  display: flex !important;
+  align-items: center;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding: 0 18px 0 0 !important;
+  gap: 5px;
+  overflow: visible;
+  white-space: nowrap;
+  font-size: clamp(11px, .78vw, 14px) !important;
+  line-height: 1.1 !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-check.rollable::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: 1px !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  background: url("../ui/icons/dice/d20-face-20.png") center / contain no-repeat !important;
+  color: transparent !important;
+  font-family: inherit !important;
+  text-shadow: none !important;
+  pointer-events: none;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-check.rollable:hover::after,
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .skillSet-check.rollable:focus-visible::after {
+  transform: translateY(-50%) scale(1.06) !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header .total-column {
+  grid-area: total;
+  display: flex !important;
+  flex: none !important;
+  align-items: center;
+  justify-content: center;
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 24px;
+  border-right: 1px solid rgba(226, 205, 168, .34);
+  font-size: 13px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header .spacer-column {
+  display: none !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category > filigree-box.skillSets.header .eureka-column {
+  grid-area: eureka;
+  display: grid !important;
+  grid-template-columns: 29px 8px 22px 18px;
+  align-items: center;
+  justify-content: end;
+  column-gap: 2px;
+  flex: none !important;
+  width: 88px !important;
+  min-width: 88px !important;
+  max-width: 88px !important;
+  height: 26px;
+  margin: 0;
+  overflow: visible !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .eureka-column > .eureka-value {
+  display: block !important;
+  flex: none !important;
+  width: 29px !important;
+  min-width: 29px !important;
+  max-width: 29px !important;
+  margin: 0 !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .eureka-column > .eureka-value > input {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 29px !important;
+  min-width: 29px !important;
+  max-width: 29px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 1px !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 20px !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .eureka-column > .delimiter {
+  display: block !important;
+  flex: none !important;
+  width: 8px !important;
+  min-width: 8px !important;
+  margin: 0 !important;
+  text-align: center;
+  font-size: 12px !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .eureka-column > .eureka-max {
+  display: block !important;
+  flex: none !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  text-align: center;
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .eureka-column > .eureka-icon {
+  display: flex !important;
+  flex: none !important;
+  align-items: center;
+  justify-content: center;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillSet-category .eureka-column > .eureka-icon .htbah-font-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 14px;
+}
+
+/* The three columns keep a 230px minimum so the fixed Eureka control and
+   reserved category D20 never collapse over the heading text. */
+@media (max-width: 900px) {
+  .how-to-be-a-hero.sheet.actor.character .tab.details .skillSets-container {
+    grid-template-columns: repeat(3, minmax(230px, 1fr)) !important;
+    min-width: 708px !important;
+  }
+}
+
+
+/* v1.1.44 — header slot labels and dependable drag targets. */
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot] .stat-content {
+  min-width: 0;
+  width: 100%;
+  padding: 3px 4px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot] .header-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 6px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot] .header-item .header-slot-name {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--header-name-size, 11px);
+  line-height: 1.08;
+  font-weight: 700;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="ability"] .header-item {
+  gap: 2px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="weapon"] .header-item .header-item-font-icon,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="weapon"] .header-item img,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="parry"] .header-item .header-item-font-icon,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="parry"] .header-item img {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  max-width: 22px;
+  max-height: 22px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1;
+  object-fit: contain;
+  box-shadow: none;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="parry"] .header-item .header-slot-value {
+  flex: 0 0 auto;
+  min-width: 20px;
+  padding: 2px 4px;
+  border: 1px solid var(--htbah-color-gold);
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1.1;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot].dragover .stat-content {
+  outline: 2px solid var(--htbah-color-gold);
+  outline-offset: -2px;
+  background: rgba(167, 119, 62, .18);
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot] .stat-content .drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.how-to-be-a-hero.sheet.actor.character .skillSet-check[draggable="true"] {
+  cursor: grab;
+}
+.how-to-be-a-hero.sheet.actor.character .skillSet-check[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.how-to-be-a-hero.sheet.actor.character .sheet-header [data-slot="parry"] .header-item[data-skillset]::after {
+  display: none !important;
+}
+
+
+/* v1.1.45 — robust category-to-Parade drag and bounded multi-line slot labels. */
+.how-to-be-a-hero.sheet.actor.character .skillSet-check[draggable="true"] {
+  cursor: grab;
+  -webkit-user-drag: element;
+  user-select: none;
+}
+.how-to-be-a-hero.sheet.actor.character .skillSet-check[draggable="true"]:active {
+  cursor: grabbing;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot] .header-item {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+  height: auto;
+  max-height: 52px;
+  padding: 3px 5px;
+  gap: 3px;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot] .header-slot-name {
+  display: -webkit-box;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 3.12em;
+  font-size: clamp(8px, var(--header-name-size, 10px), 12px);
+  line-height: 1.04;
+  text-align: center;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+  text-overflow: clip;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="ability"] .header-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1px;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="ability"] .header-slot-name {
+  flex: 1 1 auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="weapon"] .header-item,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="parry"] .header-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="weapon"] .header-slot-name,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="parry"] .header-slot-name {
+  flex: 1 1 0;
+  width: auto;
+  max-width: calc(100% - 22px);
+  text-align: center;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="weapon"] .header-item-font-icon,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="weapon"] .header-item img,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="parry"] .header-item-font-icon,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot="parry"] .header-item img {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  min-width: 18px;
+  object-fit: contain;
+}
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot] .stat-content,
+.how-to-be-a-hero.sheet.actor.character .sheet-header .header-stat-column[data-slot] .stat-content .drop {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }

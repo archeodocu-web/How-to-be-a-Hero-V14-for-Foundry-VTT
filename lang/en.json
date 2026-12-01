@@ -303,7 +303,8 @@
   "HTBAH.CompactModeOn": "Compact Mode: On - Click to expand sheet",
   "HTBAH.CompactModeOff": "Compact Mode: Off - Click to show header only",
   "HTBAH": {
-    "ItemIcon": "Item icon"
+    "ItemIcon": "Item icon",
+    "RollAbility": "Roll ability"
   },
   "HTBAH.AdditionalControls": "More options",
   "HTBAH.ArmorClass": "Armor Class",
@@ -651,5 +652,27 @@
   "HTBAH.ContainerItemNotAllowed": "Only items, consumables, weapons, armor, and tools can be placed in a suitcase. Other suitcases and abilities are not allowed.",
   "HTBAH.ContainerItemCategoryMismatch": "The item must be placed in the matching suitcase category.",
   "HTBAH.ContainerDropHere": "Drop here to move into the suitcase",
-  "HTBAH.ContainerTransferPermission": "You do not have permission to move this item from the other character."
+  "HTBAH.ContainerTransferPermission": "You do not have permission to move this item from the other character.",
+  "HTBAH.ContextMenuActionMove": "Move",
+  "HTBAH.MoveItemTitle": "Move Item",
+  "HTBAH.MoveItemPrompt": "Where would you like to move “{item}”?",
+  "HTBAH.MoveItemDestination": "Destination inventory",
+  "HTBAH.MainInventory": "Main inventory",
+  "HTBAH.MoveItemFailed": "The item could not be moved.",
+  "HTBAH.CONTEXTMENUACTIONMOVE": "Move",
+  "HTBAH.MOVEITEMTITLE": "Move Item",
+  "HTBAH.MOVEITEMPROMPT": "Where would you like to move “{item}”?",
+  "HTBAH.MOVEITEMDESTINATION": "Destination inventory",
+  "HTBAH.MAININVENTORY": "Main inventory",
+  "HTBAH.MOVEITEMFAILED": "The item could not be moved.",
+  "HTBAH.Magic.AbilitiesHeading": "Magical Abilities",
+  "HTBAH.Magic.LearnedAbilities": "Created Magical Abilities",
+  "HTBAH.NewMagicAbility": "Create Magic Ability",
+  "HTBAH.EffectEnd": "End effect",
+  "HTBAH.EurekaReroll": "Spend Eureka – reroll check (1 point)",
+  "HTBAH.EurekaRerollResult": "Eureka reroll",
+  "HTBAH.EurekaRerollUnavailable": "This roll cannot be rerolled with Eureka.",
+  "HTBAH.EurekaNoPoints": "No Eureka point is available in this category.",
+  "HTBAH.EurekaRerollSpent": "{actor}: spent 1 Eureka point. Remaining: {remaining}.",
+  "HTBAH.EurekaRerollFailed": "The Eureka reroll failed. The point was refunded."
 }
