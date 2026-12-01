@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Shield">
+<title>Shield</title>
+<path fill="currentColor" d="M 72 57 Q 256 8 440 57 L 421 294 Q 396 399 256 486 Q 116 399 91 294 Z"/>
+<path fill="currentColor" d="M 104 87 Q 256 47 408 87 L 391 285 Q 370 370 256 441 Q 142 370 121 285 Z"/>
+<path fill="currentColor" d="M 238 88 L 274 88 L 274 403 L 238 403 Z"/>
+<path fill="currentColor" d="M 111 228 L 401 228 L 401 264 L 111 264 Z"/>
+<path fill="currentColor" d="M 256 143 Q 303 164 303 211 Q 303 258 256 278 Q 209 258 209 211 Q 209 164 256 143 Z"/>
+</svg>

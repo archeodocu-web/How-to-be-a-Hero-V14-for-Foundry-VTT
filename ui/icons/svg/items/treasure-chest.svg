@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Schatztruhe"><g fill="currentColor"><path d="M7 24 H57 V57 H7 Z"/><path d="M7 24 C7 5 57 5 57 24 Z"/><path d="M28 24 H36 V42 H28 Z M25 40 H39 V48 H25 Z"/><path d="M5 53 H59 V61 H5 Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Treasure Chest">
+<title>Treasure Chest</title>
+<path fill="currentColor" d="M 67 192 Q 69 83 256 56 Q 443 83 445 192 L 445 410 L 67 410 Z"/>
+<path fill="currentColor" d="M 86 191 Q 93 107 256 83 Q 419 107 426 191 L 426 224 L 86 224 Z"/>
+<path fill="currentColor" d="M 85 230 L 427 230 L 427 398 L 85 398 Z"/>
+<path fill="currentColor" d="M 121 126 L 157 119 L 157 397 L 121 397 Z"/>
+<path fill="currentColor" d="M 356 119 L 392 126 L 392 397 L 356 397 Z"/>
+<path fill="currentColor" d="M 239 227 L 273 227 L 273 316 L 239 316 Z"/>
+<path fill="currentColor" d="M 220 262 L 292 262 L 292 315 L 220 315 Z"/>
+<path fill="currentColor" d="M 59 191 L 453 191 L 453 229 L 59 229 Z"/>
+</svg>

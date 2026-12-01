@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pistol">
+<title>Pistol</title>
+<path fill="currentColor" d="M 52 125 L 420 125 L 448 141 L 448 171 L 315 171 L 292 190 L 282 245 L 253 343 L 202 343 L 220 213 L 244 164 L 52 164 Z"/>
+<path fill="currentColor" d="M 80 99 L 375 99 L 375 127 L 80 127 Z"/>
+<path fill="currentColor" d="M 350 83 L 390 83 L 390 104 L 350 104 Z"/>
+<path fill="currentColor" d="M 268 171 Q 291 178 302 203 L 296 234 L 272 234 L 278 205 Q 274 191 258 190 Z"/>
+<path fill="currentColor" d="M 289 178 L 315 178 L 315 198 L 289 198 Z"/>
+<path fill="currentColor" d="M 205 210 L 239 210 L 230 256 L 206 256 Z"/>
+<path fill="currentColor" d="M 203 258 Q 232 246 258 258 Q 272 280 258 299 L 239 299 Q 248 278 235 273 L 215 281 Z"/>
+</svg>

@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Muskete"><path fill="currentColor" fill-rule="evenodd" d="M3 17 L56 12 L58 18 L12 25 L17 51 L10 53 L4 26 Z M41 9 L59 7 L60 13 L42 16 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Musket">
+<title>Musket</title>
+<path fill="currentColor" d="M 28 152 L 436 152 L 463 169 L 463 187 L 28 187 Z"/>
+<path fill="currentColor" d="M 32 186 L 195 186 L 218 207 L 204 243 L 173 274 L 111 267 L 76 226 L 32 226 Z"/>
+<path fill="currentColor" d="M 410 145 L 466 145 L 478 158 L 478 179 L 410 179 Z"/>
+<path fill="currentColor" d="M 203 186 L 231 186 L 231 220 L 203 220 Z"/>
+<path fill="currentColor" d="M 232 182 L 258 182 L 258 206 L 232 206 Z"/>
+<path fill="currentColor" d="M 188 226 L 207 226 L 205 256 L 187 256 Z"/>
+<path fill="currentColor" d="M 266 167 L 288 167 L 288 196 L 266 196 Z"/>
+</svg>

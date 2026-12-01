@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Speer"><path fill="currentColor" fill-rule="evenodd" d="M29 18 L35 18 L39 62 L25 62 Z M32 1 L46 21 L32 17 L18 21 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Spear">
+<title>Spear</title>
+<path fill="currentColor" d="M 241 28 Q 256 12 271 28 L 348 166 L 307 245 L 256 289 L 205 245 L 164 166 Z"/>
+<path fill="currentColor" d="M 256 71 L 279 197 L 256 251 L 233 197 Z"/>
+<path fill="currentColor" d="M 247 245 L 265 245 L 275 488 L 237 488 Z"/>
+<path fill="currentColor" d="M 233 468 L 279 468 L 285 493 L 227 493 Z"/>
+</svg>

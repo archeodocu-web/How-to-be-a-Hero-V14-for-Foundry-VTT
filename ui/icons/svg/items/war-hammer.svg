@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kriegshammer"><path fill="currentColor" fill-rule="evenodd" d="M28 22 H36 L40 62 H24 Z M8 5 H56 V24 H8 Z M15 9 V20 H49 V9 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="War Hammer">
+<title>War Hammer</title>
+<path fill="currentColor" d="M 227 68 L 290 68 L 290 426 L 227 426 Z"/>
+<path fill="currentColor" d="M 82 86 L 358 86 L 389 111 L 389 194 L 352 217 L 160 217 L 160 187 L 82 187 Z"/>
+<path fill="currentColor" d="M 389 111 L 445 144 L 389 177 Z"/>
+<path fill="currentColor" d="M 107 103 L 151 103 L 151 170 L 107 170 Z"/>
+<path fill="currentColor" d="M 214 426 L 303 426 L 314 472 L 203 472 Z"/>
+</svg>

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Phiole"><path fill="currentColor" fill-rule="evenodd" d="M25 3 H39 V12 H37 V20 L48 37 V56 H16 V37 L27 20 V12 H25 Z M20 40 H44 V51 H20 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vial">
+<title>Vial</title>
+<path fill="currentColor" d="M 218 51 L 294 51 L 294 146 L 335 207 L 335 418 Q 335 458 295 458 L 217 458 Q 177 458 177 418 L 177 207 L 218 146 Z"/>
+<path fill="currentColor" d="M 214 24 L 298 24 L 298 64 L 214 64 Z"/>
+<path fill="currentColor" d="M 204 11 L 308 11 L 308 34 L 204 34 Z"/>
+<path fill="currentColor" d="M 191 263 L 321 263 L 321 399 Q 321 438 284 438 L 228 438 Q 191 438 191 399 Z"/>
+<path fill="currentColor" d="M 192 283 L 320 283 L 320 300 L 192 300 Z"/>
+</svg>

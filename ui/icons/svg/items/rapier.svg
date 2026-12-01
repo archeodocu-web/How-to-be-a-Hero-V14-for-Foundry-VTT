@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rapier"><path fill="currentColor" fill-rule="evenodd" d="M29 3 L35 3 L39 43 L33 49 L27 43 Z M21 39 L43 39 L45 44 L19 44 Z M28 45 L36 45 L32 62 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rapier">
+<title>Rapier</title>
+<path fill="currentColor" d="M 251 36 L 261 36 L 270 354 L 256 385 L 242 354 Z"/>
+<path fill="currentColor" d="M 254 62 L 259 62 L 260 334 L 256 350 L 252 334 Z"/>
+<path fill="currentColor" d="M 174 353 Q 205 330 239 356 L 256 374 L 273 356 Q 307 330 338 353 L 324 377 Q 291 395 256 390 Q 221 395 188 377 Z"/>
+<path fill="currentColor" d="M 184 357 Q 164 389 193 421 Q 220 448 256 441 Q 292 448 319 421 Q 348 389 328 357 L 306 366 Q 321 395 299 411 Q 280 427 256 422 Q 232 427 213 411 Q 191 395 206 366 Z"/>
+<path fill="currentColor" d="M 232 416 L 280 416 L 275 479 L 237 479 Z"/>
+<path fill="currentColor" d="M 221 477 L 291 477 L 307 496 L 205 496 Z"/>
+</svg>

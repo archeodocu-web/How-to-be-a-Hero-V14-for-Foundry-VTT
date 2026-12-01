@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Potion">
+<title>Potion</title>
+<path fill="currentColor" d="M 216 50 L 296 50 L 296 129 Q 372 168 383 262 L 383 381 Q 383 444 320 455 L 192 455 Q 129 444 129 381 L 129 262 Q 140 168 216 129 Z"/>
+<path fill="currentColor" d="M 213 30 L 299 30 L 299 67 L 213 67 Z"/>
+<path fill="currentColor" d="M 207 18 L 305 18 L 305 40 L 207 40 Z"/>
+<path fill="currentColor" d="M 146 288 Q 256 321 366 288 L 366 378 Q 366 421 318 430 L 194 430 Q 146 421 146 378 Z"/>
+<path fill="currentColor" d="M 160 295 Q 256 323 352 295 L 349 316 Q 256 346 163 316 Z"/>
+</svg>
