@@ -1,7 +1,7 @@
 import { HowToBeAHeroActor } from '../documents/actor.mjs';
 import { HowToBeAHeroDragDropHandler } from '../helpers/drag-drop-handler.mjs';
 import { initializeCustomElements } from '../components/_module.mjs';
-import { ITEM_ICON_CATALOG, getItemFontGlyph } from '../helpers/item-icons.mjs';
+import { ITEM_ICON_CATALOG, getItemFontGlyph, getItemIconGroups } from '../helpers/item-icons.mjs';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -104,7 +104,14 @@ class NameInputDialog extends foundry.applications.api.HandlebarsApplicationMixi
     return {
       defaultName: this.defaultName,
       showItemPicker: this.itemPicker,
-      iconCatalog: ITEM_ICON_CATALOG.map(icon => ({ ...icon, fontGlyph: getItemFontGlyph(icon.path, icon.type) })),
+      iconGroups: getItemIconGroups().map(group => ({
+        ...group,
+        label: game.i18n.localize(group.labelKey),
+        icons: group.icons.map(icon => ({
+          ...icon,
+          fontGlyph: getItemFontGlyph(icon.path, icon.type)
+        }))
+      })),
       categories: [
         { type: "weapon", label: game.i18n.localize("HTBAH.CreateCategoryWeapon") },
         { type: "consumable", label: game.i18n.localize("HTBAH.CreateCategoryConsumable") },
@@ -124,23 +131,28 @@ class NameInputDialog extends foundry.applications.api.HandlebarsApplicationMixi
 
     const categoryButtons = this.element.querySelectorAll('[data-item-type]');
     const iconButtons = this.element.querySelectorAll('[data-icon-path]');
+    const iconGroupSections = this.element.querySelectorAll('[data-icon-group]');
     const iconSearch = this.element.querySelector('[data-create-icon-search]');
     const updateSelection = () => {
       const query = (iconSearch?.value || '').trim().toLocaleLowerCase(game.i18n.lang || undefined);
       categoryButtons.forEach(button => button.classList.toggle("active", button.dataset.itemType === this.selectedType));
       iconButtons.forEach(button => {
         const name = (button.dataset.iconName || button.getAttribute('aria-label') || '').toLocaleLowerCase(game.i18n.lang || undefined);
+        const groupLabel = (button.dataset.iconGroupLabel || '').toLocaleLowerCase(game.i18n.lang || undefined);
         const typeMatches = button.dataset.iconType === this.selectedType;
-        const searchMatches = !query || name.includes(query);
+        const searchMatches = !query || name.includes(query) || groupLabel.includes(query);
         button.hidden = !(typeMatches && searchMatches);
         button.classList.toggle("selected", button.dataset.iconPath === this.selectedIcon);
         button.setAttribute("aria-pressed", String(button.dataset.iconPath === this.selectedIcon));
+      });
+      iconGroupSections.forEach(section => {
+        section.hidden = ![...section.querySelectorAll('[data-icon-path]')].some(button => !button.hidden);
       });
     };
     categoryButtons.forEach(button => button.addEventListener("click", () => {
       this.selectedType = button.dataset.itemType;
       if (iconSearch) iconSearch.value = "";
-      const firstIcon = ITEM_ICON_CATALOG.find(icon => icon.type === this.selectedType);
+      const firstIcon = getItemIconGroups(this.selectedType).flatMap(group => group.icons)[0];
       this.selectedIcon = firstIcon?.path ?? "";
       const nameInput = this.element.querySelector('input[name="name"]');
       if (this.selectedType === "container" && nameInput && !nameInput.value.trim()) {
@@ -937,11 +949,22 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
   _prepareItemContext(item) {
     const ctx = {};
 
-    // Prepare equip context
+    // Weapons use their own action: the sword control selects the active
+    // weapon in the top header slot. Armor keeps the existing equipped flag,
+    // which is what contributes to the character's armor value.
     if (["weapon", "armor"].includes(item.type) && !item.system?.containerId) {
-      const isEquipped = item.system.equipped || false;
+      const isWeapon = item.type === "weapon";
+      const activeWeaponId = isWeapon
+        ? this.document.getFlag("how-to-be-a-hero", "headerWeapon")
+        : null;
+      const isEquipped = isWeapon
+        ? activeWeaponId === item.id
+        : Boolean(item.system.equipped);
       ctx.equip = {
         applicable: true,
+        kind: item.type,
+        action: isWeapon ? "equipWeapon" : "equipArmor",
+        active: isEquipped,
         cls: isEquipped ? "active" : "",
         title: isEquipped ? "HTBAH.Unequip" : "HTBAH.Equip",
         disabled: false
@@ -1165,8 +1188,8 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
     this.element.querySelectorAll('li.item[data-item-id], .container-inventory-panel li.item[data-item-id]').forEach(li => {
       if (!li.classList.contains('inventory-header')) {
         li.setAttribute('draggable', true);
-        li.addEventListener('dragstart', this.dragDropHandler.onDragStart.bind(this.dragDropHandler), false);
-        li.addEventListener('dragend', this.dragDropHandler.onDragEnd.bind(this.dragDropHandler), false);
+        li.addEventListener('dragstart', this.dragDropHandler.onDragStart.bind(this.dragDropHandler), true);
+        li.addEventListener('dragend', this.dragDropHandler.onDragEnd.bind(this.dragDropHandler), true);
       }
     });
 
@@ -1385,7 +1408,7 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
   /**
    * Handle item actions (edit, delete, roll, etc.)
    */
-  _onItemAction(event, target) {
+  async _onItemAction(event, target) {
     const itemId = target.closest("[data-item-id]")?.dataset.itemId;
     const action = target.dataset.subAction || target.dataset.action;
     const item = this.document.items.get(itemId);
@@ -1406,9 +1429,31 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
         // item roll workflow as the other roll controls (bonus dialog + D100).
         if (item) return item.roll();
         break;
-      case "equip":
-        if (item && !item.system?.containerId && ['weapon', 'armor'].includes(item.type)) {
-          item.update({ "system.equipped": !item.system.equipped });
+      case "equipWeapon": {
+        if (!item || item.type !== "weapon" || item.system?.containerId) return;
+        if (!this.document.isOwner && !game.user.isGM) return;
+
+        const activeWeaponId = this.document.getFlag("how-to-be-a-hero", "headerWeapon");
+        if (activeWeaponId === item.id) {
+          await item.update({ "system.equipped": false });
+          await this.document.unsetFlag("how-to-be-a-hero", "headerWeapon");
+          return;
+        }
+        return this._setHeaderItem("weapon", item.id);
+      }
+      case "equipArmor":
+        if (item && item.type === "armor" && !item.system?.containerId
+          && (this.document.isOwner || game.user.isGM)) {
+          return item.update({ "system.equipped": !item.system.equipped });
+        }
+        break;
+      case "equip": // Backwards-compatible path for older rendered controls.
+        if (item && !item.system?.containerId && item.type === "weapon") {
+          return this._setHeaderItem("weapon", item.id);
+        }
+        if (item && !item.system?.containerId && item.type === "armor"
+          && (this.document.isOwner || game.user.isGM)) {
+          return item.update({ "system.equipped": !item.system.equipped });
         }
         break;
     }
@@ -1520,6 +1565,13 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
     if (action === "removeParry") {
       await this.document.unsetFlag("how-to-be-a-hero", "headerParrySkillSet");
     }
+    if (action === "removeWeapon") {
+      const activeWeaponId = this.document.getFlag("how-to-be-a-hero", "headerWeapon");
+      const activeWeapon = activeWeaponId ? this.document.items.get(activeWeaponId) : null;
+      if (activeWeapon?.type === "weapon" && activeWeapon.system?.equipped) {
+        await activeWeapon.update({ "system.equipped": false });
+      }
+    }
     return this.document.unsetFlag("how-to-be-a-hero", flagKey);
   }
 
@@ -1557,7 +1609,22 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       return false;
     }
     
-    // Set the appropriate flag
+    // A weapon selected for the header is also considered equipped. Replacing
+    // the selected weapon clears the previous header weapon's equipped state.
+    if (slot === "weapon") {
+      const previousWeaponId = this.document.getFlag("how-to-be-a-hero", "headerWeapon");
+      if (previousWeaponId && previousWeaponId !== itemId) {
+        const previousWeapon = this.document.items.get(previousWeaponId);
+        if (previousWeapon?.type === "weapon" && previousWeapon.system?.equipped) {
+          await previousWeapon.update({ "system.equipped": false });
+        }
+      }
+      if (!item.system?.equipped) {
+        await item.update({ "system.equipped": true });
+      }
+    }
+
+    // Set the appropriate flag.
     let flagKey;
     if (slot === "ability") flagKey = "headerAbility";
     else if (slot === "weapon") flagKey = "headerWeapon";

@@ -1,5 +1,5 @@
 import { HowToBeAHeroItem } from '../documents/item.mjs';
-import { ITEM_ICON_CATALOG, getItemFontGlyph } from '../helpers/item-icons.mjs';
+import { getItemFontGlyph, getItemIconGroups } from '../helpers/item-icons.mjs';
 import { MAGIC_ICON_CATALOG } from '../helpers/magic-icons.mjs';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -138,7 +138,7 @@ export class HowToBeAHeroItemSheet extends HandlebarsApplicationMixin(foundry.ap
 
   _getAvailableIcons(type = this.document.type) {
     if (type === "magic") return MAGIC_ICON_CATALOG;
-    return ITEM_ICON_CATALOG.filter(icon => icon.type === type);
+    return getItemIconGroups(type).flatMap(group => group.icons);
   }
 
   /** @override */
@@ -400,51 +400,79 @@ export class HowToBeAHeroItemSheet extends HandlebarsApplicationMixin(foundry.ap
     });
     toolbar.append(search, resetButton);
 
-    const grid = document.createElement("div");
-    grid.className = "htbah-item-icon-picker__grid";
+    const groups = this.document.type === "magic"
+      ? [{ id: "magic", label: game.i18n.localize("HTBAH.IconGroup.Magic"), icons }]
+      : getItemIconGroups(this.document.type).map(group => ({
+          ...group,
+          label: game.i18n.localize(group.labelKey)
+        }));
+
+    const groupsContainer = document.createElement("div");
+    groupsContainer.className = "htbah-item-icon-picker__groups";
     const selectedPath = this.document.system?.icon ?? "";
 
-    for (const icon of icons) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "htbah-icon-choice";
-      button.dataset.iconName = icon.name;
-      button.classList.toggle("selected", icon.path === selectedPath);
-      button.setAttribute("aria-pressed", String(icon.path === selectedPath));
-      button.title = icon.name;
+    for (const group of groups) {
+      const section = document.createElement("section");
+      section.className = "htbah-item-icon-picker__group";
+      section.dataset.iconGroupLabel = group.label;
+      const heading = document.createElement("h3");
+      heading.textContent = group.label;
+      const groupGrid = document.createElement("div");
+      groupGrid.className = "htbah-item-icon-picker__grid";
 
-      const glyph = getItemFontGlyph(icon.path, icon.type);
-      if (glyph) {
-        const iconPreview = document.createElement("span");
-        iconPreview.className = `htbah-font-icon htbah-item-gallery-font-icon htbah-font-icon--${glyph}`;
-        iconPreview.setAttribute("aria-hidden", "true");
-        button.append(iconPreview);
-      } else {
-        const image = document.createElement("img");
-        image.src = icon.path;
-        image.alt = "";
-        image.loading = "lazy";
-        button.append(image);
+      for (const icon of group.icons) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "htbah-icon-choice";
+        button.dataset.iconName = icon.name;
+        button.dataset.iconGroupLabel = group.label;
+        button.classList.toggle("selected", icon.path === selectedPath);
+        button.setAttribute("aria-pressed", String(icon.path === selectedPath));
+        button.title = icon.name;
+
+        const glyph = getItemFontGlyph(icon.path, icon.type);
+        if (glyph) {
+          const iconPreview = document.createElement("span");
+          iconPreview.className = `htbah-font-icon htbah-item-gallery-font-icon htbah-font-icon--${glyph}`;
+          iconPreview.setAttribute("aria-hidden", "true");
+          button.append(iconPreview);
+        } else {
+          const image = document.createElement("img");
+          image.src = icon.path;
+          image.alt = "";
+          image.loading = "lazy";
+          button.append(image);
+        }
+        const label = document.createElement("span");
+        label.textContent = icon.name;
+        button.append(label);
+        button.addEventListener("click", async () => {
+          await this._saveItemIcon(icon.path);
+          dialog.close();
+        });
+        groupGrid.append(button);
       }
-      const label = document.createElement("span");
-      label.textContent = icon.name;
-      button.append(label);
-      button.addEventListener("click", async () => {
-        await this._saveItemIcon(icon.path);
-        dialog.close();
-      });
-      grid.append(button);
+
+      section.append(heading, groupGrid);
+      groupsContainer.append(section);
     }
 
     search.addEventListener("input", () => {
       const query = search.value.trim().toLocaleLowerCase(game.i18n.lang || undefined);
-      grid.querySelectorAll("button").forEach(button => {
-        const name = (button.dataset.iconName || "").toLocaleLowerCase(game.i18n.lang || undefined);
-        button.hidden = Boolean(query) && !name.includes(query);
+      groupsContainer.querySelectorAll(".htbah-item-icon-picker__group").forEach(section => {
+        let visibleCount = 0;
+        section.querySelectorAll("button").forEach(button => {
+          const name = (button.dataset.iconName || "").toLocaleLowerCase(game.i18n.lang || undefined);
+          const groupLabel = (button.dataset.iconGroupLabel || "").toLocaleLowerCase(game.i18n.lang || undefined);
+          button.hidden = Boolean(query) && !name.includes(query) && !groupLabel.includes(query);
+          if (!button.hidden) visibleCount++;
+        });
+        section.hidden = visibleCount === 0;
       });
     });
 
-    panel.append(header, toolbar, grid);
+    panel.append(header, toolbar, groupsContainer);
+
     dialog.append(panel);
     dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();

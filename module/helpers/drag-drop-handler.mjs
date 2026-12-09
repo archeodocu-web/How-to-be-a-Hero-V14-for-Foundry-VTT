@@ -4,7 +4,14 @@ let currentDragSource = null;
 export class HowToBeAHeroDragDropHandler {
     constructor(sheet) {
       this.sheet = sheet;
-      this.actor = sheet.actor;
+      this.actor = sheet.document ?? sheet.actor ?? null;
+    }
+
+    _getActor() {
+      // ActorSheetV2 exposes the authoritative document; refresh the cached
+      // reference because the legacy sheet.actor alias is not always ready.
+      this.actor = this.sheet?.document ?? this.sheet?.actor ?? this.actor ?? null;
+      return this.actor;
     }
   
     /**
@@ -133,6 +140,7 @@ export class HowToBeAHeroDragDropHandler {
       game.tooltip.deactivate();
 
       const source = event.currentTarget;
+      const actor = this._getActor();
       const skillSetId = source?.dataset?.dragSkillset
         || source?.dataset?.skillset
         || source?.closest?.('[data-drag-skillset]')?.dataset?.dragSkillset
@@ -142,8 +150,7 @@ export class HowToBeAHeroDragDropHandler {
       // Use the sheet document as the authoritative source (ActorSheetV2's
       // actor alias is not guaranteed to be populated in every Foundry build).
       if (skillSetId && ["action", "knowledge", "social"].includes(String(skillSetId))) {
-        const actor = this.sheet?.document ?? this.actor;
-        const sourceActorId = actor?.id ?? this.actor?.id ?? null;
+        const sourceActorId = actor?.id ?? null;
         currentDragSource = { actorId: sourceActorId, skillSetId };
         document.querySelectorAll('.how-to-be-a-hero.sheet.actor').forEach(sheet => sheet.classList.add('dragging-item'));
         const payload = { type: "HTBAHSkillSet", subtype: "category", skillSetId: String(skillSetId), sourceActorId };
@@ -157,21 +164,27 @@ export class HowToBeAHeroDragDropHandler {
         return;
       }
 
-      const item = this.actor?.items?.get(source.dataset.itemId);
-      if (!item) return;
-
-      currentDragSource = { actorId: this.actor.id, itemId: item.id };
-      document.querySelectorAll('.how-to-be-a-hero.sheet.actor').forEach(sheet => sheet.classList.add('dragging-item'));
+      const itemSource = source?.closest?.('li.item[data-item-id]') ?? source;
+      const itemId = itemSource?.dataset?.itemId ?? source?.dataset?.itemId;
+      const item = actor?.items?.get(itemId);
+      if (!item || !actor) return;
 
       const dragData = {
         type: "Item",
         uuid: item.uuid,
         data: item.toObject(),
-        sourceActorId: this.actor.id
+        sourceActorId: actor.id
       };
-      event.dataTransfer.effectAllowed = "copyMove";
-      event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
-      event.dataTransfer.setData("application/json", JSON.stringify(dragData));
+      // Keep our own payload as a fallback in case Foundry or a drag/drop
+      // module rewrites application/json/text/plain during the same drag.
+      currentDragSource = { actorId: actor.id, itemId: item.id, dragData };
+      document.querySelectorAll('.how-to-be-a-hero.sheet.actor').forEach(sheet => sheet.classList.add('dragging-item'));
+
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = "copyMove";
+        event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+        event.dataTransfer.setData("application/json", JSON.stringify(dragData));
+      }
     }
     
     /**
@@ -217,8 +230,10 @@ export class HowToBeAHeroDragDropHandler {
     async onDrop(event) {
       event.preventDefault();
       event.stopPropagation();
+      const actor = this._getActor();
+      if (!actor) return false;
 
-      console.log("onDrop called - currentDragSource:", currentDragSource, "target actor:", this.actor.id);
+      console.log("onDrop called - currentDragSource:", currentDragSource, "target actor:", actor.id);
 
       // Remove dragging class from all actor sheets to hide dropzone indicators
       document.querySelectorAll('.how-to-be-a-hero.sheet.actor').forEach(sheet => {
@@ -257,6 +272,21 @@ export class HowToBeAHeroDragDropHandler {
           skillSetId: dragSource.skillSetId,
           sourceActorId: dragSource.actorId
         };
+      }
+
+      // Item payloads receive the same fallback protection as the Parade skill
+      // categories. This specifically preserves own-Actor weapon drags to the
+      // top Waffe slot when a wrapper strips Foundry's serialized payload.
+      if (dragSource?.dragData?.type === "Item") {
+        if (!data || data.type !== "Item") {
+          data = dragSource.dragData;
+        } else {
+          data = {
+            ...dragSource.dragData,
+            ...data,
+            sourceActorId: data.sourceActorId ?? dragSource.actorId
+          };
+        }
       }
 
       if (!data) {

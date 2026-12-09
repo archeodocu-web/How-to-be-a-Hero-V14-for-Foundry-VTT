@@ -8913,3 +8913,228 @@ dialog.htbah-move-item-dialog {
   box-sizing: border-box;
   overflow: hidden;
 }
+
+
+/* v1.1.46 — keep the Wissen/Handeln/Soziales heading glyphs inside the
+   category header. The icon is a fixed flex item and may never overflow its
+   heading or the sheet viewport. */
+.how-to-be-a-hero.sheet.actor.character .tab.details
+.skillSet-category > filigree-box.skillSets.header > .header-content > h3 {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details
+.skillSet-category > filigree-box.skillSets.header > .header-content > h3 > a.skillSet-check {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  padding-left: 2px !important;
+  padding-right: 18px !important;
+  gap: 5px !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillset-heading-icon {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  flex: 0 0 19px !important;
+  width: 19px !important;
+  min-width: 19px !important;
+  max-width: 19px !important;
+  height: 19px !important;
+  margin: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  overflow: hidden !important;
+}
+
+
+/* v1.1.47 — semantic umbrella groups in both item-icon pickers. */
+.htbah-create-icon-groups {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  max-height: min(340px, 42vh);
+  min-height: 120px;
+  overflow-y: auto;
+  padding: .2rem .25rem;
+  overscroll-behavior: contain;
+}
+.htbah-create-icon-group,
+.htbah-item-icon-picker__group {
+  min-width: 0;
+  padding-top: .35rem;
+  border-top: 1px solid rgba(198, 167, 112, .35);
+}
+.htbah-create-icon-group[hidden],
+.htbah-item-icon-picker__group[hidden] {
+  display: none !important;
+}
+.htbah-create-icon-group h4,
+.htbah-item-icon-picker__group h3 {
+  margin: 0 0 .35rem;
+  color: var(--color-warm-2, #c6a770);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+.htbah-create-icon-groups .htbah-icon-grid {
+  max-height: none;
+  overflow: visible;
+  padding: .1rem;
+}
+.htbah-item-icon-picker__groups {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: .55rem;
+  min-height: 0;
+  overflow: auto;
+  padding: .15rem;
+  overscroll-behavior: contain;
+}
+.htbah-item-icon-picker__group .htbah-item-icon-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  align-content: start;
+  gap: .45rem;
+  min-height: 0;
+  padding: .2rem;
+  overflow: visible;
+}
+.htbah-item-icon-picker__group .htbah-icon-choice[hidden] {
+  display: none !important;
+}
+.htbah-item-icon-picker__groups img {
+  filter: invert(1);
+}
+
+/* Keep skill-set header icons inside the label area and outside the D20 hit area. */
+.how-to-be-a-hero.sheet.actor.character .tab.details
+.skillSet-category > filigree-box.skillSets.header > .header-content > h3 {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details
+.skillSet-category > filigree-box.skillSets.header > .header-content > h3 > a.skillSet-check {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  padding-left: 2px !important;
+  padding-right: 20px !important;
+  gap: 5px !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillset-heading-icon {
+  position: static !important;
+  display: inline-flex !important;
+  flex: 0 0 19px !important;
+  width: 19px !important;
+  min-width: 19px !important;
+  max-width: 19px !important;
+  height: 19px !important;
+  margin: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  vertical-align: middle !important;
+}
+
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillset-heading-label {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+
+/* v1.1.48 — clearer skill-set labels and more legible roll dice. */
+.how-to-be-a-hero.sheet.actor.character .tab.details
+.skillSet-category > filigree-box.skillSets.header > .header-content > h3 > a.skillSet-check {
+  padding-left: 9px !important;
+  padding-right: 25px !important;
+  gap: 8px !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details .skillset-heading-icon {
+  flex: 0 0 23px !important;
+  width: 23px !important;
+  min-width: 23px !important;
+  max-width: 23px !important;
+  height: 23px !important;
+  font-size: 19px !important;
+  color: #e2c995 !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .9));
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details
+.skillSet-category .skillSet-check.rollable::after {
+  right: 1px !important;
+  width: 21px !important;
+  height: 21px !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .9));
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details
+.skillSet-list > .item .ability-roll-button {
+  flex: 0 0 33px !important;
+  width: 33px !important;
+  min-width: 33px !important;
+  height: 35px !important;
+  min-height: 35px !important;
+}
+.how-to-be-a-hero.sheet.actor.character .tab.details
+.skillSet-list > .item .ability-roll-button .htbah-d20-icon {
+  width: 29px !important;
+  height: 32px !important;
+  flex-basis: 29px !important;
+}
+
+/* Distinct equipment actions: sword selects the active header weapon;
+   shield continues to toggle armor values only. */
+.how-to-be-a-hero.sheet.actor.character .inventory-list .htbah-equip-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  min-width: 25px;
+  height: 25px;
+  min-height: 25px;
+  padding: 2px;
+  border: 1px solid rgba(198, 167, 112, .35);
+  border-radius: 4px;
+  color: #cbb98e;
+  background: rgba(25, 22, 27, .7);
+  cursor: pointer;
+}
+.how-to-be-a-hero.sheet.actor.character .inventory-list .htbah-equip-control .htbah-font-icon,
+.how-to-be-a-hero.sheet.actor.character .inventory-list .htbah-equip-control > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+}
+.how-to-be-a-hero.sheet.actor.character .inventory-list .htbah-equip-control--weapon {
+  color: #e4c78c;
+}
+.how-to-be-a-hero.sheet.actor.character .inventory-list .htbah-equip-control--weapon.active,
+.how-to-be-a-hero.sheet.actor.character .inventory-list .htbah-equip-control--armor.active {
+  border-color: #e1c28a;
+  color: #f0d7a3;
+  background: rgba(117, 82, 42, .38);
+  box-shadow: inset 0 0 0 1px rgba(225, 194, 138, .18), 0 0 5px rgba(225, 194, 138, .28);
+}
+.how-to-be-a-hero.sheet.actor.character .inventory-list .htbah-equip-control:hover,
+.how-to-be-a-hero.sheet.actor.character .inventory-list .htbah-equip-control:focus-visible {
+  border-color: #e6ca94;
+  color: #f4dfb2;
+  outline: none;
+  box-shadow: 0 0 5px rgba(225, 194, 138, .42);
+}

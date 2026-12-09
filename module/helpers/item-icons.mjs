@@ -1033,7 +1033,14 @@ export const ITEM_ICON_CATALOG = [
     "name": "Gruppe",
     "path": "systems/how-to-be-a-hero/ui/icons/svg/items/three-friends.svg",
     "slug": "three-friends"
-  }
+  },
+  { "type": "consumable", "name": "Medizinbeutel", "path": "systems/how-to-be-a-hero/ui/icons/svg/items/medical-kit.svg", "slug": "medical-kit" },
+  { "type": "consumable", "name": "Tabletten", "path": "systems/how-to-be-a-hero/ui/icons/svg/items/pills.svg", "slug": "pills" },
+  { "type": "tool", "name": "Stethoskop", "path": "systems/how-to-be-a-hero/ui/icons/svg/items/stethoscope.svg", "slug": "stethoscope" },
+  { "type": "tool", "name": "Skalpell", "path": "systems/how-to-be-a-hero/ui/icons/svg/items/scalpel.svg", "slug": "scalpel" },
+  { "type": "tool", "name": "Schraubendreher", "path": "systems/how-to-be-a-hero/ui/icons/svg/items/screwdriver.svg", "slug": "screwdriver" },
+  { "type": "tool", "name": "Brecheisen", "path": "systems/how-to-be-a-hero/ui/icons/svg/items/crowbar.svg", "slug": "crowbar" },
+  { "type": "item", "name": "Allgemeiner Gegenstand", "path": "systems/how-to-be-a-hero/ui/icons/svg/items/misc-item.svg", "slug": "misc-item" },
 ];
 
 
@@ -1066,6 +1073,11 @@ const DEFAULT_TYPE_GLYPHS = Object.freeze({
   magic: "magic-fire"
 });
 
+const SVG_ONLY_ICON_BASENAMES = new Set([
+  "medical-kit.svg", "pills.svg", "stethoscope.svg", "scalpel.svg",
+  "screwdriver.svg", "crowbar.svg", "misc-item.svg"
+]);
+
 /**
  * Return the exact WOFF2 glyph for an icon catalog SVG. For missing/default
  * Foundry placeholder art, select a meaningful glyph by document type; for
@@ -1075,6 +1087,7 @@ const DEFAULT_TYPE_GLYPHS = Object.freeze({
 export function getItemFontGlyph(iconPath, itemType = "") {
   const path = typeof iconPath === "string" ? iconPath.split("?")[0] : "";
   const basename = path ? path.split("/").pop().toLowerCase() : "";
+  if (SVG_ONLY_ICON_BASENAMES.has(basename)) return "";
 
   // Foundry/system generic bag art is a placeholder, not a meaningful icon for
   // a weapon or armor. Prefer a type-appropriate WOFF glyph in these cases.
@@ -1094,4 +1107,128 @@ export function getItemFontGlyph(iconPath, itemType = "") {
     if (!["mystery-man.svg", "icons.svg", ""].includes(basename)) return "";
   }
   return DEFAULT_TYPE_GLYPHS[itemType] ?? "";
+}
+
+
+/**
+ * Presentation-only umbrella groups for the item icon pickers.
+ * This is separate from the Foundry document type; selecting an icon group
+ * never changes an Item's data schema or game mechanics.
+ */
+const HIDDEN_FROM_ITEM_PICKER = new Set([
+  "apple", "bread", "carrot", "cheese", "chicken-leg", "corn", "fish",
+  "grapes", "meat-leg", "mushroom", "pear", "stew-bowl", "honey-jar"
+]);
+
+const ICON_GROUP_DEFINITIONS = [
+  {
+    id: "medicine", type: "consumable", labelKey: "HTBAH.IconGroup.Medicine",
+    slugs: ["medical-kit", "pills", "syringe", "bandage", "medicine-jar", "antidote",
+      "potion", "vial", "salve-jar"]
+  },
+  {
+    id: "alchemy", type: "consumable", labelKey: "HTBAH.IconGroup.Alchemy",
+    slugs: ["test-tube", "potion-ball", "poison", "flask", "herb", "dried-herbs"]
+  },
+  {
+    id: "food", type: "consumable", labelKey: "HTBAH.IconGroup.Food",
+    slugs: ["food"]
+  },
+  {
+    id: "workshop-tools", type: "tool", labelKey: "HTBAH.IconGroup.WorkshopTools",
+    slugs: ["hammer-tool", "3d-hammer", "wrench", "screwdriver", "pliers", "saw",
+      "scissors", "lockpick", "tongs", "chisel", "crowbar",
+      "needle-thread", "sewing-kit", "gear", "padlock", "toolbox", "quill-ink"]
+  },
+  {
+    id: "medical-tools", type: "tool", labelKey: "HTBAH.IconGroup.MedicalTools",
+    slugs: ["stethoscope", "thermometer", "scalpel", "mortar-pestle"]
+  },
+  {
+    id: "measuring-tools", type: "tool", labelKey: "HTBAH.IconGroup.MeasuringTools",
+    slugs: ["binoculars", "telescope", "spyglass", "compass", "magnifying-glass",
+      "balance-scale", "abacus", "ruler", "sextant", "globe"]
+  },
+  {
+    id: "field-tools", type: "tool", labelKey: "HTBAH.IconGroup.FieldTools",
+    slugs: ["fishing-rod", "pickaxe", "shovel", "rope", "bellows", "lantern",
+      "torch", "candle", "cooking-pot"]
+  },
+  {
+    id: "documents", type: "item", labelKey: "HTBAH.IconGroup.Documents",
+    slugs: ["scroll", "letter", "book", "book-cover", "white-book", "journal",
+      "map", "inkwell"]
+  },
+  {
+    id: "valuables", type: "item", labelKey: "HTBAH.IconGroup.Valuables",
+    slugs: ["coin", "coin-stack", "gem", "ring", "necklace", "amulet",
+      "crown", "talisman", "prayer-beads"]
+  },
+  {
+    id: "storage", type: "item", labelKey: "HTBAH.IconGroup.Storage",
+    slugs: ["pouch", "backpack", "satchel", "wallet", "treasure-chest",
+      "crate", "barrel", "box", "swap-bag"]
+  },
+  {
+    id: "general-items", type: "item", labelKey: "HTBAH.IconGroup.GeneralItems",
+    slugs: ["misc-item", "alarm-clock", "pocket-watch", "wall-clock", "hourglass",
+      "flute", "lute", "music-box", "playing-cards", "dice", "goblet", "mug",
+      "bell", "horn", "hand-mirror", "spectacles", "three-friends", "key",
+      "bottle", "quiver", "tent", "bedroll", "saddle", "horseshoe", "feather"]
+  },
+  {
+    id: "containers", type: "container", labelKey: "HTBAH.IconGroup.Containers",
+    slugs: ["container", "swap-bag"]
+  },
+  { id: "weapons", type: "weapon", labelKey: "HTBAH.IconGroup.Weapons", slugs: [] },
+  { id: "armor", type: "armor", labelKey: "HTBAH.IconGroup.Armor", slugs: [] },
+  { id: "abilities", type: "ability", labelKey: "HTBAH.IconGroup.Abilities", slugs: [] }
+];
+
+/**
+ * Return categorized, picker-visible icons. With no itemType, return all groups
+ * for the create-item dialog. Future uncategorized entries are placed in a
+ * fallback group rather than disappearing from the menu.
+ */
+export function getItemIconGroups(itemType = null) {
+  const available = ITEM_ICON_CATALOG.filter(icon =>
+    !HIDDEN_FROM_ITEM_PICKER.has(icon.slug) && (!itemType || icon.type === itemType)
+  );
+  const used = new Set();
+  const groups = [];
+
+  for (const definition of ICON_GROUP_DEFINITIONS) {
+    if (itemType && definition.type !== itemType) continue;
+    const icons = available.filter(icon =>
+      icon.type === definition.type &&
+      (!definition.slugs.length || definition.slugs.includes(icon.slug)) &&
+      !used.has(icon.slug)
+    );
+    if (!icons.length) continue;
+    for (const icon of icons) used.add(icon.slug);
+    groups.push({ id: definition.id, type: definition.type, labelKey: definition.labelKey, icons });
+  }
+
+  const fallbackLabels = {
+    weapon: "HTBAH.IconGroup.Weapons",
+    armor: "HTBAH.IconGroup.Armor",
+    consumable: "HTBAH.IconGroup.OtherConsumables",
+    tool: "HTBAH.IconGroup.OtherTools",
+    item: "HTBAH.IconGroup.GeneralItems",
+    container: "HTBAH.IconGroup.Containers",
+    ability: "HTBAH.IconGroup.Abilities"
+  };
+  const types = itemType ? [itemType] : ["weapon", "armor", "consumable", "tool", "item", "container", "ability"];
+  for (const type of types) {
+    const icons = available.filter(icon => icon.type === type && !used.has(icon.slug));
+    if (!icons.length) continue;
+    groups.push({
+      id: `other-${type}`, type,
+      labelKey: fallbackLabels[type] || "HTBAH.IconGroup.GeneralItems",
+      icons
+    });
+    for (const icon of icons) used.add(icon.slug);
+  }
+
+  return groups;
 }
