@@ -13,16 +13,23 @@
     <h3>{{localize "HTBAH.SelectItemIcon"}}</h3>
     <input type="search" class="htbah-icon-search" data-create-icon-search
            placeholder="{{localize 'HTBAH.SearchIcons'}}" aria-label="{{localize 'HTBAH.SearchIcons'}}">
-    <div class="htbah-icon-grid">
-      {{#each iconCatalog}}
-      <button type="button" class="htbah-icon-choice" data-icon-type="{{type}}" data-icon-path="{{path}}" data-icon-name="{{name}}" title="{{name}}" aria-label="{{name}}" aria-pressed="false">
-        {{#if fontGlyph}}
-        <span class="htbah-font-icon htbah-create-item-font-icon htbah-font-icon--{{fontGlyph}}" aria-hidden="true"></span>
-        {{else}}
-        <img src="{{path}}" alt="" loading="lazy">
-        {{/if}}
-        <span>{{name}}</span>
-      </button>
+    <div class="htbah-create-icon-groups">
+      {{#each iconGroups}}
+      <section class="htbah-create-icon-group" data-icon-group="{{id}}" data-icon-group-label="{{label}}">
+        <h4>{{label}}</h4>
+        <div class="htbah-icon-grid">
+          {{#each icons}}
+          <button type="button" class="htbah-icon-choice" data-icon-type="{{type}}" data-icon-path="{{path}}" data-icon-name="{{name}}" data-icon-group-label="{{../label}}" title="{{name}}" aria-label="{{name}}" aria-pressed="false">
+            {{#if fontGlyph}}
+            <span class="htbah-font-icon htbah-create-item-font-icon htbah-font-icon--{{fontGlyph}}" aria-hidden="true"></span>
+            {{else}}
+            <img src="{{path}}" alt="" loading="lazy">
+            {{/if}}
+            <span>{{name}}</span>
+          </button>
+          {{/each}}
+        </div>
+      </section>
       {{/each}}
     </div>
   </div>
