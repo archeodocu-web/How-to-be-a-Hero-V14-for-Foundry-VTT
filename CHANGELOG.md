@@ -1,4 +1,19 @@
-## 1.1.41
+## v1.1.48
+- Split weapon activation from armor equipping: a sword control selects the active weapon and shows it in the header; the shield control continues to update armor equipment values.
+- Keep equip controls visible to Actor owners in both play and edit modes, alongside the edit/delete controls in edit mode.
+- Hardened inventory-to-header drag-and-drop by using one row-level drag source and retaining an internal Item payload fallback when Foundry or a module rewrites the serialized transfer data.
+- Improved the visibility and spacing of the Handeln, Wissen and Soziales heading icons and enlarged the skill-roll D20 markers slightly.
+- Left the Parade slot, its Handeln/Wissen/Soziales selection, and all parry roll handling unchanged.
+
+## v1.1.47
+- Reorganized item-icon selection into localized umbrella groups, separate from Foundry Item types.
+- Added seven local SVG icons: medical kit, pills, stethoscope, scalpel, screwdriver, crowbar, and a general-purpose item.
+- Grouped medical supplies separately from food; food now uses one general food icon instead of many individual food icons in the picker.
+- Added more detailed tool groups for workshop, medical, measuring/research, and field tools.
+- Applied the category icon containment correction to the Wissen/Handeln/Soziales headings.
+- Kept legacy food icon entries available to existing documents while hiding them from new picker selections.
+
+## v1.1.46\n- Fixed Wissen/Handeln/Soziales heading icons so they stay inside the category header.\n- Expanded the item icon picker to expose the full non-magic icon catalog for all ordinary item types.\n\n## 1.1.41
 - Uses the exact user-provided numbered D20 images for Initiative, selected header skill and skill-roll buttons; no simplified die approximation remains in active roll markup.
 - Enlarges the Initiative D20 separately from the compact skill-row dice and prevents clipped header/skill icons.
 - Reworks the biography layout so long appearance/biography text scrolls inside its own bounded panel without overflowing adjacent content.
